@@ -1,14 +1,14 @@
 {
-  "last_updated": "2026-12-29 21:22 SGT",
-  "count": 267,
+  "last_updated": "2026-12-29 21:47 SGT",
+  "count": 334,
   "models": [
     {
       "model": "( 1 )",
-      "segment": "Sports/GT",
-      "price_min": 177888,
-      "price_max": 183888,
-      "incl_coe": false,
-      "url": "https://www.sgcarmart.com/new-cars/info/21690/toyota-gr86/reviews"
+      "segment": "JLR-Direct",
+      "price_min": 489888,
+      "price_max": 493888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21936/land-rover-defender-110-plug-in-hybrid/reviews"
     },
     {
       "model": "( 10 )",
@@ -97,6 +97,624 @@
       "price_max": 231388,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/21873/byd-sealion-7-electric/reviews"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe 2.0",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 306999,
+      "price_max": 306999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe 2.0 First Edition",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 377999,
+      "price_max": 377999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe 2.0 R-Dynamic",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 358888,
+      "price_max": 358888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe 2.0 R-Dynamic Black",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 384888,
+      "price_max": 384888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe 3.0 V6",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 378999,
+      "price_max": 378999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe 3.0 V6 (380PS)",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 419999,
+      "price_max": 419999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe 3.0 V6 R-Dynamic (380PS)",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 418999,
+      "price_max": 418999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe R 5.0 V8",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 541999,
+      "price_max": 541999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe S 3.0 V6",
+      "parent_model": "( 2014 - 2026 ) Jaguar F-TYPE Coupe",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 425999,
+      "price_max": 425999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11463/jaguar-f-type-coupe"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 2.0 Prestige",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 226999,
+      "price_max": 226999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 2.0 Prestige (200PS)",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 192999,
+      "price_max": 192999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 2.0 Prestige (250PS)",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 272999,
+      "price_max": 272999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 2.0 R-Dynamic S",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 198888,
+      "price_max": 198888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 2.0 R-Sport",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 225999,
+      "price_max": 225999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 2.0 R-Sport (200PS)",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 238999,
+      "price_max": 238999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 2.0 R-Sport (250PS)",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 276999,
+      "price_max": 276999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 2.0 SE",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 299999,
+      "price_max": 299999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 3.0 V6 Supercharged S",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 298999,
+      "price_max": 298999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2015 - 2025 ) Jaguar XF 3.0 V6 Supercharged S (380PS)",
+      "parent_model": "( 2015 - 2025 ) Jaguar XF",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 302999,
+      "price_max": 302999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11789/jaguar-xf"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 2.0 Prestige",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 235999,
+      "price_max": 235999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 2.0 R-Dynamic S",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 238888,
+      "price_max": 238888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 2.0 R-Dynamic SE",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 368999,
+      "price_max": 368999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 2.0 R-Sport",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 245999,
+      "price_max": 245999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 2.0 SE",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 349999,
+      "price_max": 349999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 3.0 V6 Supercharged Portfolio",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 312999,
+      "price_max": 312999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 3.0 V6 Supercharged Prestige",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 284999,
+      "price_max": 284999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 3.0 V6 Supercharged R-Sport",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 304999,
+      "price_max": 304999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 3.0 V6 Supercharged S",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 345999,
+      "price_max": 345999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 5.0 V8 S/C SVR",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 413999,
+      "price_max": 413999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 5.0 V8 SVR",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 410888,
+      "price_max": 410888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2016 - 2025 ) Jaguar F-PACE 5.0 V8 SVR Edition 1988",
+      "parent_model": "( 2016 - 2025 ) Jaguar F-PACE",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 458888,
+      "price_max": 458888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/11879/jaguar-f-pace"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 Dynamic HSE",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 361888,
+      "price_max": 361888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 R-Dynamic HSE",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 361888,
+      "price_max": 361888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 R-Dynamic S",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 298888,
+      "price_max": 298888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 R-Dynamic S Special Edition",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 405999,
+      "price_max": 405999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 S",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 298888,
+      "price_max": 298888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 Si4",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 274999,
+      "price_max": 274999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 Si4 R Dynamic",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 299999,
+      "price_max": 299999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 Si4 R Dynamic SE",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 294999,
+      "price_max": 294999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 Si4 R Dynamic Style Pack",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 300999,
+      "price_max": 300999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 Si4 R-Dynamic S",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 313999,
+      "price_max": 313999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 2.0 Si4 R-Dynamic S Style Pack",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 371999,
+      "price_max": 371999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 3.0 Si6 First Edition",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 407999,
+      "price_max": 407999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 3.0 Si6 HSE",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 372999,
+      "price_max": 372999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 3.0 Si6 HSE R Dynamic",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 380999,
+      "price_max": 380999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2017 - 2025 ) Land Rover Range Rover Velar 3.0 Si6 R Dynamic",
+      "parent_model": "( 2017 - 2025 ) Land Rover Range Rover Velar",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 344999,
+      "price_max": 344999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12179/land-rover-range-rover-velar"
+    },
+    {
+      "model": "( 2018 - 2024 ) Jaguar E-PACE Mild Hybrid 1.5 SE",
+      "parent_model": "( 2018 - 2024 ) Jaguar E-PACE Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 148888,
+      "price_max": 148888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12894/jaguar-e-pace-mild-hybrid"
+    },
+    {
+      "model": "( 2018 - 2026 ) Land Rover Discovery 2.0 SE 7-Seater",
+      "parent_model": "( 2018 - 2026 ) Land Rover Discovery",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 500999,
+      "price_max": 500999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12211/land-rover-discovery"
+    },
+    {
+      "model": "( 2018 - 2026 ) Land Rover Discovery 2.0 Si4 HSE 7-Seater",
+      "parent_model": "( 2018 - 2026 ) Land Rover Discovery",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 365999,
+      "price_max": 365999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12211/land-rover-discovery"
+    },
+    {
+      "model": "( 2018 - 2026 ) Land Rover Discovery 2.0 Si4 SE 7-Seater",
+      "parent_model": "( 2018 - 2026 ) Land Rover Discovery",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 321999,
+      "price_max": 321999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12211/land-rover-discovery"
+    },
+    {
+      "model": "( 2018 - 2026 ) Land Rover Discovery 3.0 V6 Supercharged HSE 7-Seater",
+      "parent_model": "( 2018 - 2026 ) Land Rover Discovery",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 374999,
+      "price_max": 374999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12211/land-rover-discovery"
+    },
+    {
+      "model": "( 2019 - 2026 ) Jaguar I-PACE Electric",
+      "segment": "JLR-Direct",
+      "price_min": 389888,
+      "price_max": 389888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12441/jaguar-i-pace-electric"
+    },
+    {
+      "model": "( 2020 - 2025 ) Land Rover Defender 110 2.0 P300 SE 6-Seater",
+      "parent_model": "( 2020 - 2025 ) Land Rover Defender 110",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 363999,
+      "price_max": 363999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12750/land-rover-defender-110"
+    },
+    {
+      "model": "( 2020 - 2025 ) Land Rover Defender 110 2.0 S 5-Seater",
+      "parent_model": "( 2020 - 2025 ) Land Rover Defender 110",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 440999,
+      "price_max": 440999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12750/land-rover-defender-110"
+    },
+    {
+      "model": "( 2020 - 2025 ) Land Rover Defender 110 2.0 SE 5-Seater",
+      "parent_model": "( 2020 - 2025 ) Land Rover Defender 110",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 299888,
+      "price_max": 299888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12750/land-rover-defender-110"
+    },
+    {
+      "model": "( 2020 - 2025 ) Land Rover Defender 110 5.0 Carpathian Edition 5-Seater",
+      "parent_model": "( 2020 - 2025 ) Land Rover Defender 110",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 643888,
+      "price_max": 643888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12750/land-rover-defender-110"
+    },
+    {
+      "model": "( 2020 - 2025 ) Land Rover Defender 110 5.0 V8 5-Seater",
+      "parent_model": "( 2020 - 2025 ) Land Rover Defender 110",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 627888,
+      "price_max": 627888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12750/land-rover-defender-110"
+    },
+    {
+      "model": "( 2020 - 2026 ) Land Rover Discovery Sport Mild Hybrid 2.0 R Dynamic S 7-Seater",
+      "parent_model": "( 2020 - 2026 ) Land Rover Discovery Sport Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 199888,
+      "price_max": 199888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12649/land-rover-discovery-sport-mild-hybrid"
+    },
+    {
+      "model": "( 2020 - 2026 ) Land Rover Discovery Sport Mild Hybrid 2.0 R Dynamic SE 7-Seater",
+      "parent_model": "( 2020 - 2026 ) Land Rover Discovery Sport Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 211888,
+      "price_max": 211888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12649/land-rover-discovery-sport-mild-hybrid"
+    },
+    {
+      "model": "( 2020 - 2026 ) Land Rover Discovery Sport Mild Hybrid 2.0 S 7-Seater",
+      "parent_model": "( 2020 - 2026 ) Land Rover Discovery Sport Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 199888,
+      "price_max": 199888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/12649/land-rover-discovery-sport-mild-hybrid"
+    },
+    {
+      "model": "( 2020 - 2026 ) Land Rover Discovery Sport Mild Hybrid 2.0 SE 7-Seater",
+      "parent_model": "( 2020 - 2026 ) Land Rover Discovery Sport Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 269999,
+      "price_max": 269999,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12649/land-rover-discovery-sport-mild-hybrid"
+    },
+    {
+      "model": "( 2023 - 2025 ) Land Rover Defender 90 Mild Hybrid 3.0 75th Limited Edition",
+      "parent_model": "( 2023 - 2025 ) Land Rover Defender 90 Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 372888,
+      "price_max": 372888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/21755/land-rover-defender-90-mild-hybrid"
     },
     {
       "model": "( 21 )",
@@ -995,8 +1613,10 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22090/jaecoo-8-plug-in-hybrid"
     },
     {
-      "model": "Jaguar F-PACE Plug-in Hybrid",
-      "segment": "SUV",
+      "model": "Jaguar F-PACE Plug-in Hybrid 2.0 R-Dynamic S",
+      "parent_model": "Jaguar F-PACE Plug-in Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
       "price_min": 389888,
       "price_max": 389888,
       "incl_coe": true,
@@ -1075,56 +1695,118 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22209/lamborghini-temerario-spyder-plug-in-hybrid"
     },
     {
-      "model": "Land Rover Defender 110 Mild Hybrid",
-      "segment": "SUV",
+      "model": "Land Rover Defender 110 Mild Hybrid 4.4 OCTA Black",
+      "parent_model": "Land Rover Defender 110 Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
       "price_min": 966888,
       "price_max": 966888,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/12991/land-rover-defender-110-mild-hybrid"
     },
     {
-      "model": "Land Rover Defender 110 Plug-in Hybrid",
-      "segment": "SUV",
-      "price_min": 489888,
+      "model": "Land Rover Defender 110 Plug-in Hybrid 2.0 Trophy Edition 1 5-Seater",
+      "parent_model": "Land Rover Defender 110 Plug-in Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 493888,
       "price_max": 493888,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/21936/land-rover-defender-110-plug-in-hybrid"
     },
     {
-      "model": "Land Rover Defender 130",
-      "segment": "SUV",
+      "model": "Land Rover Defender 110 Plug-in Hybrid 2.0 X-Dynamic HSE 5-Seater",
+      "parent_model": "Land Rover Defender 110 Plug-in Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 489888,
+      "price_max": 489888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21936/land-rover-defender-110-plug-in-hybrid"
+    },
+    {
+      "model": "Land Rover Defender 130 5.0 LWB X-Dynamic HSE 8-seater",
+      "parent_model": "Land Rover Defender 130",
+      "is_trim": true,
+      "segment": "JLR-Trim",
       "price_min": 534888,
       "price_max": 534888,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/21971/land-rover-defender-130"
     },
     {
-      "model": "Land Rover Range Rover Evoque Mild Hybrid",
-      "segment": "SUV",
+      "model": "Land Rover Range Rover Evoque Mild Hybrid 1.5 S",
+      "parent_model": "Land Rover Range Rover Evoque Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
       "price_min": 326888,
+      "price_max": 326888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/12453/land-rover-range-rover-evoque-mild-hybrid"
+    },
+    {
+      "model": "Land Rover Range Rover Evoque Mild Hybrid 1.5 S Premium Pack",
+      "parent_model": "Land Rover Range Rover Evoque Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 339888,
       "price_max": 339888,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/12453/land-rover-range-rover-evoque-mild-hybrid"
     },
     {
-      "model": "Land Rover Range Rover Plug-in Hybrid",
-      "segment": "SUV",
-      "price_min": 846888,
+      "model": "Land Rover Range Rover Mild Hybrid",
+      "segment": "JLR-Direct",
+      "price_min": 326888,
+      "price_max": 966888,
+      "incl_coe": false,
+      "url": "https://www.sgcarmart.com/new-cars/info/21587/land-rover-range-rover-mild-hybrid"
+    },
+    {
+      "model": "Land Rover Range Rover Plug-in Hybrid 3.0 Autobiography SWB",
+      "parent_model": "Land Rover Range Rover Plug-in Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 903888,
       "price_max": 903888,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/21708/land-rover-range-rover-plug-in-hybrid"
     },
     {
-      "model": "Land Rover Range Rover Sport Mild Hybrid",
-      "segment": "SUV",
-      "price_min": 570888,
+      "model": "Land Rover Range Rover Plug-in Hybrid 3.0 HSE SWB",
+      "parent_model": "Land Rover Range Rover Plug-in Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 846888,
+      "price_max": 846888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21708/land-rover-range-rover-plug-in-hybrid"
+    },
+    {
+      "model": "Land Rover Range Rover Sport Mild Hybrid 3.0 Dynamic HSE",
+      "parent_model": "Land Rover Range Rover Sport Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 657888,
       "price_max": 657888,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/21674/land-rover-range-rover-sport-mild-hybrid"
     },
     {
-      "model": "Land Rover Range Rover Velar Mild Hybrid",
-      "segment": "SUV",
+      "model": "Land Rover Range Rover Sport Mild Hybrid 3.0 S",
+      "parent_model": "Land Rover Range Rover Sport Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
+      "price_min": 570888,
+      "price_max": 570888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21674/land-rover-range-rover-sport-mild-hybrid"
+    },
+    {
+      "model": "Land Rover Range Rover Velar Mild Hybrid 3.0 S",
+      "parent_model": "Land Rover Range Rover Velar Mild Hybrid",
+      "is_trim": true,
+      "segment": "JLR-Trim",
       "price_min": 466888,
       "price_max": 466888,
       "incl_coe": true,
@@ -1764,11 +2446,11 @@
     },
     {
       "model": "Promo",
-      "segment": "Sports/GT",
-      "price_min": 206900,
-      "price_max": 206900,
+      "segment": "JLR-Direct",
+      "price_min": 389888,
+      "price_max": 389888,
       "incl_coe": true,
-      "url": "https://www.sgcarmart.com/new-cars/info/21531/skoda-octavia-rs/promo"
+      "url": "https://www.sgcarmart.com/new-cars/info/21969/jaguar-f-pace-plug-in-hybrid/promo"
     },
     {
       "model": "Proton e.MAS 7 Electric",
