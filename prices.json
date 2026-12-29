@@ -1,5 +1,39 @@
 {
-  "last_updated": "2026-12-29 18:03 SGT",
+  "last_updated": "2026-12-29 18:29 SGT",
   "count": 0,
+  "diagnostics": [
+    {
+      "mode": "http",
+      "segment": "SUV",
+      "status": 403,
+      "title": "Just a moment...",
+      "raw_links": 0,
+      "parsed": 0
+    },
+    {
+      "mode": "http",
+      "segment": "Sports/GT",
+      "status": 403,
+      "title": "Just a moment...",
+      "raw_links": 0,
+      "parsed": 0
+    },
+    {
+      "mode": "stealth",
+      "segment": "SUV",
+      "status": 403,
+      "title": "Just a moment...",
+      "raw_links": 0,
+      "parsed": 0
+    },
+    {
+      "mode": "stealth",
+      "segment": "Sports/GT",
+      "status": 403,
+      "title": "Just a moment...",
+      "raw_links": 0,
+      "parsed": 0
+    }
+  ],
   "models": []
 }
