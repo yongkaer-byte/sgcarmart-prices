@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JLR Competitive Pricing & LTA Volume Studio — Singapore (Live Sgcarmart Sync)</title>
+  <title>JLR Competitive Pricing &amp; LTA Volume Studio — Singapore (Live Sgcarmart Sync)</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js via CDN -->
@@ -77,7 +77,7 @@
       <!-- Row 1: Brand Identity + Workspace Tabs + Live Feed Status & Actions -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian font-bold text-sm shadow-lg shadow-gold-500/20">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian font-bold text-sm shadow-lg shadow-gold-500/20 shrink-0">
             JLR
           </div>
           <div>
@@ -108,7 +108,7 @@
             class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface hover:bg-surfaceHover border border-line text-[11px] transition-colors">
             <span id="feedStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
             <span id="feedStatusText" class="text-slate-200 font-medium">Offline / Snapshot</span>
-            <span id="feedMatchBadge" class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-obsidian border border-line text-[10px] font-mono text-gold-300">0 / 0</span>
+            <span id="feedMatchBadge" class="px-1.5 py-0.5 rounded bg-obsidian border border-line text-[10px] font-mono text-gold-300">0 matched / 0 in feed</span>
           </button>
 
           <button id="quickSyncBtn" onclick="fetchLiveFeed({ apply: true, silent: false })"
@@ -197,7 +197,7 @@
     <!-- ===================================================================== -->
     <section id="workspacePricing" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-      <!-- LEFT RAIL: WEARNES JLR ANCHORS (13 Active Trims) -->
+      <!-- LEFT RAIL: WEARNES JLR ANCHORS -->
       <aside class="lg:col-span-4 xl:col-span-3 space-y-3">
         <div class="panel rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2 mb-3">
@@ -212,7 +212,7 @@
           </div>
 
           <!-- Anchor List -->
-          <div id="jlrAnchorList" class="space-y-3 max-h-[calc(100vh-230px)] overflow-y-auto pr-1">
+          <div id="jlrAnchorList" class="space-y-3 lg:max-h-[calc(100vh-230px)] lg:overflow-y-auto pr-1">
             <!-- Rendered via JS -->
           </div>
         </div>
@@ -229,18 +229,19 @@
                 <span id="anchorHouseBadge" class="text-[11px] uppercase tracking-widest font-semibold text-gold-400"></span>
                 <span id="anchorPowertrainBadge" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"></span>
                 <span id="anchorTierBadge" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-obsidian text-slate-300 border border-line"></span>
-                <span id="anchorSourceBadge" class="px-2 py-0.5 rounded-md text-[10px] font-mono"></span>
-                <a id="anchorSgcarmartLink" href="https://www.sgcarmart.com/new-cars/listing/search?make=land-rover" target="_blank" rel="noopener noreferrer"
+                <span id="anchorSourceBadge" class="inline-flex items-center gap-1"></span>
+                <a id="anchorSgcarmartLink" href="https://www.sgcarmart.com/new-cars/listing/land%20rover" target="_blank" rel="noopener noreferrer"
                   class="text-[11px] text-gold-300 hover:underline inline-flex items-center gap-1">
                   Sgcarmart ↗
                 </a>
               </div>
               <h2 id="anchorTitle" class="text-xl sm:text-2xl font-semibold text-white"></h2>
               <p id="anchorSubtitle" class="text-xs text-slate-400"></p>
+              <p id="anchorMatchedFeedRow" class="text-[11px] text-emerald-400/90 font-mono hidden"></p>
             </div>
 
             <!-- Inline Editable Anchor Price -->
-            <div class="bg-obsidian border border-gold-500/40 rounded-xl p-3.5 min-w-[230px]">
+            <div class="bg-obsidian border border-gold-500/40 rounded-xl p-3.5 min-w-[240px]">
               <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400 mb-1">
                 <span>Anchor OTR Price</span>
                 <span id="anchorBasisLabel" class="text-gold-400">Incl. COE</span>
@@ -254,6 +255,26 @@
                 <span id="anchorVsAvgDelta" class="text-slate-400"></span>
                 <span class="text-[10px] text-slate-500">Click price to edit</span>
               </div>
+            </div>
+          </div>
+
+          <!-- Competitor Delta Summary KPIs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-line/70">
+            <div class="bg-obsidian/80 border border-line rounded-xl px-3 py-2">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Rival Avg OTR</div>
+              <div id="kpiRivalAvg" class="text-sm font-mono font-bold text-white tabular-nums mt-0.5">—</div>
+            </div>
+            <div class="bg-obsidian/80 border border-line rounded-xl px-3 py-2">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">JLR vs Avg</div>
+              <div id="kpiJlrVsAvg" class="text-sm font-mono font-bold tabular-nums mt-0.5">—</div>
+            </div>
+            <div class="bg-obsidian/80 border border-line rounded-xl px-3 py-2">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Lowest Rival</div>
+              <div id="kpiLowestRival" class="text-sm font-mono font-bold text-slate-200 tabular-nums mt-0.5 truncate">—</div>
+            </div>
+            <div class="bg-obsidian/80 border border-line rounded-xl px-3 py-2">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Highest Rival</div>
+              <div id="kpiHighestRival" class="text-sm font-mono font-bold text-slate-200 tabular-nums mt-0.5 truncate">—</div>
             </div>
           </div>
 
@@ -296,7 +317,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h3 id="pricingChartTitle" class="text-sm font-semibold text-white">Price Ladder vs. Shortlisted Rivals</h3>
-              <p id="pricingChartSubtitle" class="text-xs text-slate-400">Champagne-gold bar highlights the active Wearnes JLR anchor</p>
+              <p id="pricingChartSubtitle" class="text-xs text-slate-400">Champagne-gold bar highlights the active Wearnes JLR anchor • Sorted by price with % delta</p>
             </div>
             <div class="inline-flex bg-obsidian border border-line rounded-xl p-1 text-xs">
               <button data-chart="ladder" onclick="setPricingChartTab('ladder')"
@@ -325,7 +346,10 @@
               <h3 class="text-sm font-semibold text-white">Shortlisted Competitors</h3>
               <p id="shortlistCountLabel" class="text-xs text-slate-400"></p>
             </div>
-            <span class="text-[11px] text-slate-500">Click any rival's price to edit inline • × removes from this anchor's shortlist</span>
+            <div class="flex items-center gap-2">
+              <input id="shortlistSearchInput" type="text" oninput="renderPricingStudio()" placeholder="Filter rivals..."
+                class="bg-obsidian border border-line rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-gold-400 w-36 sm:w-48" />
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -419,7 +443,7 @@
         </div>
       </div>
 
-      <!-- Chart 1: Price vs Volume Bubble Chart (Full Width) -->
+      <!-- Chart 1: Price vs Volume Bubble Chart -->
       <div class="panel rounded-2xl p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
@@ -435,7 +459,6 @@
 
       <!-- Row: AMD vs PI Pressure + Powertrain Shift -->
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <!-- AMD vs PI Pressure & Watchlist -->
         <div class="xl:col-span-6 panel rounded-2xl p-5 space-y-4">
           <div>
             <h3 class="text-sm font-semibold text-white">AMD vs. Parallel Importer (PI) Pressure</h3>
@@ -455,10 +478,9 @@
           </div>
         </div>
 
-        <!-- Powertrain Shift Tracker -->
         <div class="xl:col-span-6 panel rounded-2xl p-5 space-y-4">
           <div>
-            <h3 class="text-sm font-semibold text-white">Powertrain Shift Tracker (ICE vs MHEV vs PHEV vs EV)</h3>
+            <h3 class="text-sm font-semibold text-white">Powertrain Shift Tracker (ICE/MHEV vs PHEV vs EV)</h3>
             <p class="text-xs text-slate-400">Monthly registration mix tracking electrification momentum across luxury brands</p>
           </div>
           <div class="relative h-[335px] w-full">
@@ -479,7 +501,7 @@
       <div class="px-5 py-4 border-b border-line flex items-center justify-between">
         <div>
           <h2 class="text-base font-semibold text-gold-300">Live Sgcarmart Feed &amp; Smart Paste Sync</h2>
-          <p class="text-xs text-slate-400">Auto-sync from GitHub Actions <code class="font-mono text-emerald-400">prices.json</code> or paste directly from Sgcarmart / Wearnes pricelists</p>
+          <p class="text-xs text-slate-400">Trim-aware matching from GitHub <code class="font-mono text-emerald-400">prices.json</code> or direct paste from Sgcarmart / Wearnes pricelists</p>
         </div>
         <button onclick="closeModal('syncModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfaceHover">✕</button>
       </div>
@@ -511,7 +533,7 @@
                   class="px-3.5 py-2 rounded-xl bg-surface hover:bg-surfaceHover border border-gold-500/40 text-gold-300 font-semibold shrink-0">
                   Fetch &amp; Preview
                 </button>
-                <button onclick="fetchLiveFeed({ apply: true, forceOverwrite: true, silent: false })"
+                <button onclick="fetchLiveFeed({ apply: true, forceOverwrite: false, silent: false })"
                   class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-gold-500 hover:from-emerald-400 hover:to-gold-400 text-obsidian font-semibold shrink-0">
                   Fetch &amp; Apply Now
                 </button>
@@ -537,7 +559,7 @@
           <div id="emptyFeedBanner" class="hidden bg-amber-500/10 border border-amber-500/40 rounded-xl p-3.5 text-amber-200 space-y-1">
             <div class="font-semibold text-amber-300">Diagnostic: Connected to prices.json, but 0 models were returned.</div>
             <p class="text-[11px] text-amber-200/90 leading-relaxed">
-              Your GitHub Action succeeded, but Sgcarmart's HTML selectors may have changed or been rate-limited. Check your repository's <strong>Actions</strong> log, verify <code>scrape_sgcarmart.py</code> selectors (e.g. <code>a[href*="/new-cars/info/"]</code>), and re-run the workflow. Meanwhile, you can use <strong>Tab 2: Smart Paste</strong>.
+              Run your tablet scraper (<code>Sync_Sgcarmart.sh</code>) to populate <code>prices.json</code>, or use <strong>Tab 2: Smart Paste</strong>.
             </p>
           </div>
 
@@ -552,19 +574,20 @@
                 </button>
               </div>
             </div>
-            <div class="overflow-x-auto rounded-xl border border-line max-h-52 overflow-y-auto">
+            <div class="overflow-x-auto rounded-xl border border-line max-h-56 overflow-y-auto">
               <table class="w-full text-left border-collapse">
                 <thead class="sticky top-0 bg-obsidian border-b border-line text-[10px] uppercase text-slate-400">
                   <tr>
                     <th class="py-2 pl-3 pr-2 w-8">Inc</th>
                     <th class="py-2 px-2">Local Trim</th>
-                    <th class="py-2 px-2">Scraped Model</th>
+                    <th class="py-2 px-2">Matched Feed Row</th>
+                    <th class="py-2 px-2">Match Type</th>
                     <th class="py-2 px-2 text-right">Current → Live</th>
                     <th class="py-2 pl-2 pr-3 text-right">Delta</th>
                   </tr>
                 </thead>
                 <tbody id="feedDiffTableBody" class="divide-y divide-line/60">
-                  <tr><td colspan="5" class="py-5 text-center text-slate-500">Click "Fetch &amp; Preview" to inspect matches from prices.json.</td></tr>
+                  <tr><td colspan="6" class="py-5 text-center text-slate-500">Click "Fetch &amp; Preview" to inspect matches from prices.json.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -572,9 +595,13 @@
 
           <!-- Raw Feed Explorer Table -->
           <div class="space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Raw Feed Explorer (All items in prices.json)</span>
-              <span id="rawFeedCountLabel" class="font-mono text-slate-400">0 items</span>
+              <div class="flex items-center gap-2">
+                <input id="rawFeedSearchInput" type="text" oninput="renderRawFeedTableOnly()" placeholder="Search raw feed..."
+                  class="bg-obsidian border border-line rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-gold-400 w-44" />
+                <span id="rawFeedCountLabel" class="font-mono text-slate-400">0 items</span>
+              </div>
             </div>
             <div class="overflow-x-auto rounded-xl border border-line max-h-60 overflow-y-auto">
               <table class="w-full text-left border-collapse">
@@ -601,21 +628,21 @@
           <div class="flex flex-wrap items-center justify-between gap-2 bg-obsidian border border-line rounded-xl p-3">
             <span class="text-slate-300">Quick-launch Sgcarmart pages to copy latest prices:</span>
             <div class="flex flex-wrap gap-2">
-              <a href="https://m.sgcarmart.com/new_cars/adpage.php?DID=20" target="_blank" rel="noopener noreferrer"
-                class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-gold-500/40 text-gold-300">Wearnes JLR ↗</a>
-              <a href="https://www.sgcarmart.com/new-cars/listing/search?sort_by=price&order=desc&min_price=300000&vehicle_type=suv" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.sgcarmart.com/new-cars/listing/land%20rover" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-gold-500/40 text-gold-300">Land Rover SG ↗</a>
+              <a href="https://www.sgcarmart.com/new-cars/listing/jaguar" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-gold-500/40 text-gold-300">Jaguar SG ↗</a>
+              <a href="https://www.sgcarmart.com/new-cars/listing/search?category=ad&vehicle_type=suv&sort_by=price&order=desc" target="_blank" rel="noopener noreferrer"
                 class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-line text-slate-300">Luxury SUVs ↗</a>
-              <a href="https://www.sgcarmart.com/new-cars/listing/search?sort_by=price&order=desc&min_price=300000&vehicle_type=coupe" target="_blank" rel="noopener noreferrer"
-                class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-line text-slate-300">Luxury GTs ↗</a>
             </div>
           </div>
 
           <div>
             <label class="block text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1.5">
-              Paste copied Sgcarmart text or dealer pricelist (automatically ignores Past 6 mths, downpayment, OMV, ARF, loan, /yr)
+              Paste copied Sgcarmart text or dealer pricelist (automatically ignores Past 6 mths, downpayment, OMV, ARF, loan, /yr, /mth)
             </label>
             <textarea id="pasteSyncTextarea" rows="5"
-              placeholder="Example:&#10;Range Rover Sport 3.0 S $570,888&#10;Porsche Cayenne Plug-in Hybrid $489,788 (w/o COE)"
+              placeholder="Example:&#10;Range Rover Sport 3.0 S $581,888&#10;Range Rover Sport 3.0 Dynamic HSE $657,888&#10;Porsche Cayenne Plug-in Hybrid $489,788 (w/o COE)"
               class="w-full bg-obsidian border border-line rounded-xl p-3 font-mono text-xs text-slate-200 focus:outline-none focus:border-gold-400"></textarea>
             <div class="flex items-center justify-between mt-2">
               <span id="pasteParseInfo" class="text-slate-400 text-[11px]"></span>
@@ -794,7 +821,7 @@
     // =========================================================================
     // 1. CONSTANTS & VERIFIED LATE-DEC 2026 MASTER DATASETS
     // =========================================================================
-    const STORAGE_KEY = 'jlr_studio_v4_live_sync';
+    const STORAGE_KEY = 'jlr_studio_v5_trim_aware';
     const DEFAULT_FEED_URL = 'https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/prices.json';
     const MONTHS_6 = ['Jul 26', 'Aug 26', 'Sep 26', 'Oct 26', 'Nov 26', 'Dec 26'];
 
@@ -808,94 +835,220 @@
       });
     }
 
-    // 13 Active Wearnes Automotive JLR Anchors (No discontinued F-TYPE, Disco 5, Disco Sport, Defender 90)
+    // Active Wearnes Automotive JLR Anchors with Strict Model-Family & Whole-Word Trim Rules
     const DEFAULT_JLR_ANCHORS = [
-      { id: 'jlr-evoque-s', house: 'Range Rover', model: 'Range Rover Evoque', trim: '1.5 S MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', hp: 160, price: 336888, inclCoe: true, rangeRole: 'min', matchKey: 'evoque', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-glc300', 'bmw-x3-20', 'audi-q5', 'lexus-nx350h', 'volvo-xc60-b5', 'por-macan-20'] },
-      { id: 'jlr-evoque-se', house: 'Range Rover', model: 'Range Rover Evoque', trim: '1.5 Dynamic SE MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', hp: 160, price: 350888, inclCoe: true, rangeRole: 'max', matchKey: 'evoque', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-glc-coupe', 'bmw-x3-20', 'audi-q5', 'por-macan-ev', 'volvo-xc60-phev'] },
-      { id: 'jlr-velar-30s', house: 'Range Rover', model: 'Range Rover Velar', trim: '3.0 S MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', hp: 400, price: 477888, inclCoe: true, rangeRole: 'min', matchKey: 'velar', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-glc43', 'bmw-x3-m50', 'por-macan-s', 'lexus-rx350h', 'mas-grecale-gt', 'volvo-xc90-b5'] },
-      { id: 'jlr-rrs-30s', house: 'Range Rover', model: 'Range Rover Sport', trim: '3.0 S MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', hp: 360, price: 570888, inclCoe: true, rangeRole: 'min', matchKey: 'range rover sport', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['por-cayenne', 'bmw-x5-40i', 'bmw-x6-40i', 'mb-gle450', 'audi-q8', 'lexus-rx500h'] },
-      { id: 'jlr-rrs-hse', house: 'Range Rover', model: 'Range Rover Sport', trim: '3.0 Dynamic HSE MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', hp: 400, price: 669888, inclCoe: true, rangeRole: 'max', matchKey: 'range rover sport', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['por-cayenne-phev', 'mb-gle53', 'bmw-x7-40i', 'audi-sq8', 'mas-grecale-trofeo', 'lot-eletre-r'] },
-      { id: 'jlr-rr-swb-hse', house: 'Range Rover', model: 'Range Rover', trim: '3.0 SWB HSE PHEV', powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 460, price: 853888, inclCoe: true, rangeRole: 'min', matchKey: 'range rover plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-gls450', 'mb-g500', 'bmw-x7-m60i', 'audi-rsq8', 'lexus-lx600'] },
-      { id: 'jlr-rr-swb-auto', house: 'Range Rover', model: 'Range Rover', trim: '3.0 SWB Autobiography PHEV', powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 550, price: 928888, inclCoe: true, rangeRole: 'mid', matchKey: 'range rover plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-g500', 'mb-g63', 'bmw-xm', 'am-dbx707', 'ben-bentayga'] },
-      { id: 'jlr-rr-lwb-sv', house: 'Range Rover', model: 'Range Rover', trim: '3.0 LWB SV PHEV', powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 550, price: 1257888, inclCoe: true, rangeRole: 'max', matchKey: 'range rover plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-maybach-gls', 'ben-bentayga', 'lam-urus-se', 'fer-purosangue'] },
-      { id: 'jlr-def110-se', house: 'Defender', model: 'Defender 110', trim: '2.0 X-Dynamic SE PHEV', powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', hp: 300, price: 491888, inclCoe: true, rangeRole: 'min', matchKey: 'defender 110 plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['volvo-xc90-b5', 'volvo-ex90', 'lexus-rx450h', 'bmw-x5-40i', 'audi-q7'] },
-      { id: 'jlr-def110-hse', house: 'Defender', model: 'Defender 110', trim: '2.0 X-Dynamic HSE PHEV', powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', hp: 300, price: 495888, inclCoe: true, rangeRole: 'max', matchKey: 'defender 110 plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['volvo-xc90-phev', 'lexus-rx450h', 'audi-q7', 'por-cayenne-phev', 'mb-gle450'] },
-      { id: 'jlr-def130-se', house: 'Defender', model: 'Defender 130', trim: '3.0 X-Dynamic SE MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', hp: 400, price: 532888, inclCoe: true, rangeRole: 'min', matchKey: 'defender 130', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['audi-q7', 'bmw-x7-40i', 'volvo-xc90-b5', 'volvo-ex90', 'mb-gls450'] },
-      { id: 'jlr-def110-octa', house: 'Defender', model: 'Defender 110', trim: 'OCTA / V8 MHEV', powertrain: 'MHEV', trimTier: 'Flagship Performance SUV', hp: 626, price: 968888, inclCoe: true, rangeRole: 'max', matchKey: 'defender 110 mild', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-g63', 'mb-g500', 'bmw-xm', 'audi-rsq8', 'am-dbx707'] },
-      { id: 'jlr-fpace-phev', house: 'Jaguar', model: 'Jaguar F-PACE', trim: '2.0 R-Dynamic S PHEV (Promo)', powertrain: 'PHEV', trimTier: 'Entry Luxury SUV', hp: 404, price: 269999, inclCoe: true, rangeRole: 'min', matchKey: 'f-pace', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=jaguar', defaultCompetitors: ['volvo-xc60-phev', 'mb-glc300', 'bmw-x3-20', 'audi-q5', 'lexus-nx350h'] }
-    ].map(a => ({ ...a, source: 'SNAPSHOT', lastSynced: 'Dec 2026', manualOverride: false, trend: makeTrend(a.price, -0.02) }));
+      {
+        id: 'jlr-evoque-s', house: 'Range Rover', model: 'Range Rover Evoque', trim: '1.5 S MHEV',
+        powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', hp: 160, price: 336888, inclCoe: true,
+        familyTokens: ['evoque'], familyExclude: [], powertrainRequired: null,
+        trimRequired: ['s'], trimForbidden: ['se', 'dynamic', 'hse', 'autobiography'],
+        rangeSlot: 'min', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['mb-glc300', 'bmw-x3-20', 'audi-q6', 'lexus-nx350h', 'volvo-xc60-b5', 'por-macan-20']
+      },
+      {
+        id: 'jlr-evoque-se', house: 'Range Rover', model: 'Range Rover Evoque', trim: '1.5 Dynamic SE MHEV',
+        powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', hp: 160, price: 350888, inclCoe: true,
+        familyTokens: ['evoque'], familyExclude: [], powertrainRequired: null,
+        trimRequired: ['dynamic', 'se'], trimForbidden: ['hse', 'autobiography'],
+        rangeSlot: 'max', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['mb-glc-coupe', 'bmw-x3-20', 'audi-q6', 'por-macan-ev', 'volvo-xc60-phev']
+      },
+      {
+        id: 'jlr-velar-30s', house: 'Range Rover', model: 'Range Rover Velar', trim: '3.0 S MHEV',
+        powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', hp: 400, price: 466888, inclCoe: true,
+        familyTokens: ['velar'], familyExclude: [], powertrainRequired: null,
+        trimRequired: ['s'], trimForbidden: ['hse', 'autobiography', 'dynamic'],
+        rangeSlot: 'min', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['mb-glc43', 'bmw-x3-m50', 'por-macan-s', 'lexus-rx350h', 'mas-grecale-gt', 'volvo-xc90-b5']
+      },
+      {
+        id: 'jlr-rrs-30s', house: 'Range Rover', model: 'Range Rover Sport', trim: '3.0 S MHEV',
+        powertrain: 'MHEV', trimTier: 'Large Performance SUV', hp: 360, price: 570888, inclCoe: true,
+        familyTokens: ['range', 'rover', 'sport'], familyExclude: ['velar', 'evoque'], powertrainRequired: 'mhev',
+        trimRequired: ['s'], trimForbidden: ['hse', 'dynamic', 'autobiography', 'sv', 'se'],
+        rangeSlot: 'min', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['por-cayenne', 'bmw-x5-40i', 'bmw-x6-40i', 'mb-gle450', 'audi-q8', 'lexus-rx500h']
+      },
+      {
+        id: 'jlr-rrs-hse', house: 'Range Rover', model: 'Range Rover Sport', trim: '3.0 Dynamic HSE MHEV',
+        powertrain: 'MHEV', trimTier: 'Large Performance SUV', hp: 400, price: 657888, inclCoe: true,
+        familyTokens: ['range', 'rover', 'sport'], familyExclude: ['velar', 'evoque'], powertrainRequired: 'mhev',
+        trimRequired: ['dynamic', 'hse'], trimForbidden: ['autobiography', 'sv'],
+        rangeSlot: 'max', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['por-cayenne-phev', 'mb-gle53', 'bmw-x7-40i', 'audi-sq8', 'mas-grecale-trofeo', 'lot-eletre-r']
+      },
+      {
+        id: 'jlr-rr-swb-hse', house: 'Range Rover', model: 'Range Rover', trim: '3.0 SWB HSE PHEV',
+        powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 460, price: 853888, inclCoe: true,
+        familyTokens: ['range', 'rover'], familyExclude: ['sport', 'velar', 'evoque'], powertrainRequired: 'phev',
+        trimRequired: ['hse', 'swb'], trimForbidden: ['autobiography', 'sv', 'lwb'],
+        rangeSlot: 'min', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['mb-gls450', 'mb-g500', 'bmw-x7-m60i', 'audi-rsq8', 'lexus-lx600']
+      },
+      {
+        id: 'jlr-rr-swb-auto', house: 'Range Rover', model: 'Range Rover', trim: '3.0 SWB Autobiography PHEV',
+        powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 550, price: 928888, inclCoe: true,
+        familyTokens: ['range', 'rover'], familyExclude: ['sport', 'velar', 'evoque'], powertrainRequired: 'phev',
+        trimRequired: ['autobiography', 'swb'], trimForbidden: ['sv', 'lwb'],
+        rangeSlot: 'mid', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['mb-g500', 'mb-g63', 'bmw-xm', 'am-dbx707', 'ben-bentayga']
+      },
+      {
+        id: 'jlr-rr-lwb-sv', house: 'Range Rover', model: 'Range Rover', trim: '3.0 LWB SV PHEV',
+        powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 550, price: 1257888, inclCoe: true,
+        familyTokens: ['range', 'rover'], familyExclude: ['sport', 'velar', 'evoque'], powertrainRequired: 'phev',
+        trimRequired: ['sv', 'lwb'], trimForbidden: ['swb', 'hse'],
+        rangeSlot: 'max', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['mb-maybach-gls', 'ben-bentayga', 'lam-urus-se', 'fer-purosangue']
+      },
+      {
+        id: 'jlr-def110-hse', house: 'Defender', model: 'Defender 110', trim: '2.0 X-Dynamic HSE PHEV',
+        powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', hp: 300, price: 495888, inclCoe: true,
+        familyTokens: ['defender', '110'], familyExclude: ['130', '90'], powertrainRequired: 'phev',
+        trimRequired: ['hse'], trimForbidden: ['trophy', 'octa', 'se'],
+        rangeSlot: 'min', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['volvo-xc90-phev', 'lexus-rx450h', 'audi-q7', 'por-cayenne-phev', 'mb-gle450']
+      },
+      {
+        id: 'jlr-def110-trophy', house: 'Defender', model: 'Defender 110', trim: '2.0 Trophy Edition 1 PHEV',
+        powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', hp: 300, price: 498888, inclCoe: true,
+        familyTokens: ['defender', '110'], familyExclude: ['130', '90'], powertrainRequired: 'phev',
+        trimRequired: ['trophy'], trimForbidden: ['hse', 'octa'],
+        rangeSlot: 'max', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['volvo-xc90-b5', 'volvo-ex90', 'lexus-rx450h', 'bmw-x5-40i', 'audi-q7']
+      },
+      {
+        id: 'jlr-def130-8s', house: 'Defender', model: 'Defender 130', trim: '5.0 LWB X-Dynamic HSE (8-Seater)',
+        powertrain: 'Petrol', trimTier: 'Large Luxury SUV', hp: 500, price: 534888, inclCoe: true,
+        familyTokens: ['defender', '130'], familyExclude: ['110', '90'], powertrainRequired: null,
+        trimRequired: ['8', 'seater'], trimForbidden: ['7'],
+        rangeSlot: 'min', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['audi-q7', 'bmw-x7-40i', 'volvo-xc90-b5', 'volvo-ex90', 'mb-gls450']
+      },
+      {
+        id: 'jlr-def130-7s', house: 'Defender', model: 'Defender 130', trim: '5.0 LWB X-Dynamic HSE (7-Seater)',
+        powertrain: 'Petrol', trimTier: 'Large Luxury SUV', hp: 500, price: 544888, inclCoe: true,
+        familyTokens: ['defender', '130'], familyExclude: ['110', '90'], powertrainRequired: null,
+        trimRequired: ['7', 'seater'], trimForbidden: ['8'],
+        rangeSlot: 'max', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['audi-q7', 'bmw-x7-40i', 'volvo-xc90-phev', 'volvo-ex90', 'mb-gls450']
+      },
+      {
+        id: 'jlr-def110-octa', house: 'Defender', model: 'Defender 110', trim: 'OCTA / 4.4 V8 MHEV',
+        powertrain: 'MHEV', trimTier: 'Flagship Performance SUV', hp: 626, price: 968888, inclCoe: true,
+        familyTokens: ['defender', '110'], familyExclude: ['130', '90'], powertrainRequired: null,
+        trimRequired: ['octa'], trimForbidden: ['phev', 'trophy'],
+        rangeSlot: 'max', allowRangeFallback: false, poaDefault: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/land%20rover',
+        defaultCompetitors: ['mb-g63', 'mb-g500', 'bmw-xm', 'audi-rsq8', 'am-dbx707']
+      },
+      {
+        id: 'jlr-epace-mhev', house: 'Jaguar', model: 'Jaguar E-PACE', trim: '1.5 R-Dynamic MHEV',
+        powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', hp: 160, price: 389888, inclCoe: true,
+        familyTokens: ['e', 'pace'], familyExclude: ['f', 'i'], powertrainRequired: null,
+        trimRequired: [], trimForbidden: [],
+        rangeSlot: 'min', allowRangeFallback: true,
+        url: 'https://www.sgcarmart.com/new-cars/listing/jaguar',
+        defaultCompetitors: ['volvo-xc60-b5', 'mb-glc300', 'bmw-x3-20', 'audi-q6', 'lexus-nx350h']
+      }
+    ].map(a => ({
+      ...a,
+      source: a.poaDefault ? 'POA' : 'SNAPSHOT',
+      lastSynced: 'Dec 2026',
+      matchedFeedModel: '',
+      matchType: '',
+      manualOverride: false,
+      trend: makeTrend(a.price, -0.02)
+    }));
 
-    // ~55 Active Luxury SUV & GT Competitors (Singapore Dec 2026)
+    // ~55 Active Luxury SUV & GT Competitors with Family Isolation & Range Slots
     const DEFAULT_CATALOG = [
       // Porsche (w/o COE)
-      { id: 'por-macan-20', brand: 'Porsche', model: 'Macan', trim: '2.0 Base', powertrain: 'Petrol', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 265, price: 282488, inclCoe: false, dealer: 'Porsche Singapore' },
-      { id: 'por-macan-s', brand: 'Porsche', model: 'Macan', trim: 'S 2.9 V6', powertrain: 'Petrol', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 380, price: 365888, inclCoe: false, dealer: 'Porsche Singapore' },
-      { id: 'por-macan-ev', brand: 'Porsche', model: 'Macan Electric', trim: '4 EV', powertrain: 'EV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 408, price: 315888, inclCoe: false, dealer: 'Porsche Singapore' },
-      { id: 'por-cayenne', brand: 'Porsche', model: 'Cayenne', trim: '3.0 V6', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 353, price: 424988, inclCoe: false, dealer: 'Porsche Singapore' },
-      { id: 'por-cayenne-phev', brand: 'Porsche', model: 'Cayenne', trim: 'E-Hybrid PHEV', powertrain: 'PHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 470, price: 475988, inclCoe: false, dealer: 'Porsche Singapore' },
-      { id: 'por-cayenne-coupe', brand: 'Porsche', model: 'Cayenne Coupe', trim: 'E-Hybrid PHEV', powertrain: 'PHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 470, price: 492988, inclCoe: false, dealer: 'Porsche Singapore' },
-      { id: 'por-911-carrera', brand: 'Porsche', model: '911', trim: 'Carrera Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 394, price: 595888, inclCoe: false, dealer: 'Porsche Singapore' },
-      { id: 'por-911-gts', brand: 'Porsche', model: '911', trim: 'Carrera GTS T-Hybrid', powertrain: 'Hybrid', trimTier: 'Flagship GT', type: 'GT', hp: 541, price: 792888, inclCoe: false, dealer: 'Porsche Singapore' },
-      { id: 'por-panamera', brand: 'Porsche', model: 'Panamera', trim: '2.9 V6', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 353, price: 478888, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-macan-20', brand: 'Porsche', model: 'Macan', trim: '2.0 Base', powertrain: 'Petrol', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 265, price: 282488, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', 'macan'], familyExclude: ['electric', 'ev'], rangeSlot: 'min' },
+      { id: 'por-macan-s', brand: 'Porsche', model: 'Macan', trim: 'S / GTS', powertrain: 'Petrol', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 380, price: 365888, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', 'macan'], familyExclude: ['electric', 'ev'], rangeSlot: 'max' },
+      { id: 'por-macan-ev', brand: 'Porsche', model: 'Macan Electric', trim: '4 EV', powertrain: 'EV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 408, price: 315888, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', 'macan', 'electric'], familyExclude: [], rangeSlot: 'min' },
+      { id: 'por-cayenne', brand: 'Porsche', model: 'Cayenne', trim: '3.0 V6', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 353, price: 424988, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', 'cayenne'], familyExclude: ['coupe', 'phev'], rangeSlot: 'min' },
+      { id: 'por-cayenne-phev', brand: 'Porsche', model: 'Cayenne', trim: 'E-Hybrid PHEV', powertrain: 'PHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 470, price: 475988, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', 'cayenne', 'phev'], familyExclude: ['coupe'], rangeSlot: 'min' },
+      { id: 'por-cayenne-coupe', brand: 'Porsche', model: 'Cayenne Coupe', trim: 'E-Hybrid PHEV', powertrain: 'PHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 470, price: 492988, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', 'cayenne', 'coupe'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'por-911-carrera', brand: 'Porsche', model: '911', trim: 'Carrera Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 394, price: 595888, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', '911'], familyExclude: ['gt3', 'turbo'], rangeSlot: 'min' },
+      { id: 'por-911-gts', brand: 'Porsche', model: '911', trim: 'Carrera GTS T-Hybrid', powertrain: 'Hybrid', trimTier: 'Flagship GT', type: 'GT', hp: 541, price: 792888, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', '911'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'por-taycan', brand: 'Porsche', model: 'Taycan', trim: 'Electric Sedan', powertrain: 'EV', trimTier: 'Flagship GT', type: 'GT', hp: 408, price: 458888, inclCoe: false, dealer: 'Porsche Singapore', familyTokens: ['porsche', 'taycan'], familyExclude: ['cross'], rangeSlot: 'min' },
       // Mercedes-Benz (Incl. COE)
-      { id: 'mb-glc300', brand: 'Mercedes-Benz', model: 'GLC 300', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 258, price: 378888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-glc-coupe', brand: 'Mercedes-Benz', model: 'GLC 300 Coupe', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 258, price: 398888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-glc43', brand: 'Mercedes-Benz', model: 'AMG GLC 43', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 421, price: 488888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-gle450', brand: 'Mercedes-Benz', model: 'GLE 450', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 548888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-gle53', brand: 'Mercedes-Benz', model: 'AMG GLE 53', trim: '4MATIC+ MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 435, price: 648888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-gls450', brand: 'Mercedes-Benz', model: 'GLS 450', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 381, price: 668888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-maybach-gls', brand: 'Mercedes-Benz', model: 'Maybach GLS 600', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 557, price: 1128888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-g500', brand: 'Mercedes-Benz', model: 'G 500', trim: 'AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 449, price: 888888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-g63', brand: 'Mercedes-Benz', model: 'AMG G 63', trim: '4.0 V8 MHEV', powertrain: 'MHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 585, price: 1098888, inclCoe: true, dealer: 'Cycle & Carriage' },
-      { id: 'mb-amg-gt', brand: 'Mercedes-Benz', model: 'AMG GT 63', trim: '4MATIC+ Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 585, price: 968888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-glc300', brand: 'Mercedes-Benz', model: 'GLC 300', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 258, price: 378888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'glc'], familyExclude: ['coupe', '43', '63'], rangeSlot: 'min' },
+      { id: 'mb-glc-coupe', brand: 'Mercedes-Benz', model: 'GLC 300 Coupe', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 258, price: 398888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'glc', 'coupe'], familyExclude: ['43', '63'], rangeSlot: 'min' },
+      { id: 'mb-glc43', brand: 'Mercedes-Benz', model: 'AMG GLC 43', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 421, price: 488888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'glc', '43'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'mb-gle450', brand: 'Mercedes-Benz', model: 'GLE 450', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 548888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'gle'], familyExclude: ['53', '63', 'coupe'], rangeSlot: 'min' },
+      { id: 'mb-gle53', brand: 'Mercedes-Benz', model: 'AMG GLE 53', trim: '4MATIC+ MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 435, price: 648888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'gle', '53'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'mb-gls450', brand: 'Mercedes-Benz', model: 'GLS 450', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 381, price: 668888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'gls'], familyExclude: ['maybach', '600'], rangeSlot: 'min' },
+      { id: 'mb-maybach-gls', brand: 'Mercedes-Benz', model: 'Maybach GLS 600', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 557, price: 1128888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['maybach', 'gls'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'mb-g500', brand: 'Mercedes-Benz', model: 'G 500', trim: 'AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 449, price: 888888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'g', 'class'], familyExclude: ['63', 'electric'], rangeSlot: 'min' },
+      { id: 'mb-g63', brand: 'Mercedes-Benz', model: 'AMG G 63', trim: '4.0 V8 MHEV', powertrain: 'MHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 585, price: 1098888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'g', '63'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'mb-cle', brand: 'Mercedes-Benz', model: 'CLE Coupe', trim: '200 / 300 MHEV', powertrain: 'MHEV', trimTier: 'Flagship GT', type: 'GT', hp: 258, price: 378888, inclCoe: true, dealer: 'Cycle & Carriage', familyTokens: ['mercedes', 'cle'], familyExclude: ['cabriolet'], rangeSlot: 'min' },
       // BMW (Incl. COE)
-      { id: 'bmw-x3-20', brand: 'BMW', model: 'X3', trim: '20 xDrive M Sport MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 208, price: 348888, inclCoe: true, dealer: 'Eurokars / PML' },
-      { id: 'bmw-x3-m50', brand: 'BMW', model: 'X3', trim: 'M50 xDrive MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 398, price: 468888, inclCoe: true, dealer: 'Eurokars / PML' },
-      { id: 'bmw-x5-40i', brand: 'BMW', model: 'X5', trim: 'xDrive40i M Sport MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 528888, inclCoe: true, dealer: 'Eurokars / PML' },
-      { id: 'bmw-x6-40i', brand: 'BMW', model: 'X6', trim: 'xDrive40i M Sport MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 548888, inclCoe: true, dealer: 'Eurokars / PML' },
-      { id: 'bmw-x7-40i', brand: 'BMW', model: 'X7', trim: 'xDrive40i Pure Excellence MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 381, price: 638888, inclCoe: true, dealer: 'Eurokars / PML' },
-      { id: 'bmw-x7-m60i', brand: 'BMW', model: 'X7', trim: 'M60i xDrive MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 530, price: 788888, inclCoe: true, dealer: 'Eurokars / PML' },
-      { id: 'bmw-xm', brand: 'BMW', model: 'XM', trim: '4.4 V8 PHEV', powertrain: 'PHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 653, price: 968888, inclCoe: true, dealer: 'Eurokars / PML' },
-      { id: 'bmw-m8', brand: 'BMW', model: 'M8 Competition', trim: 'Gran Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 625, price: 868888, inclCoe: true, dealer: 'Eurokars / PML' },
+      { id: 'bmw-x3-20', brand: 'BMW', model: 'X3', trim: '20 xDrive M Sport MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 208, price: 348888, inclCoe: true, dealer: 'Eurokars / PML', familyTokens: ['bmw', 'x3'], familyExclude: ['m50'], rangeSlot: 'min' },
+      { id: 'bmw-x3-m50', brand: 'BMW', model: 'X3', trim: 'M50 xDrive MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 398, price: 468888, inclCoe: true, dealer: 'Eurokars / PML', familyTokens: ['bmw', 'x3'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'bmw-x5-40i', brand: 'BMW', model: 'X5', trim: 'xDrive40i M Sport MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 528888, inclCoe: true, dealer: 'Eurokars / PML', familyTokens: ['bmw', 'x5'], familyExclude: ['m60i'], rangeSlot: 'min' },
+      { id: 'bmw-x6-40i', brand: 'BMW', model: 'X6', trim: 'xDrive40i M Sport MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 548888, inclCoe: true, dealer: 'Eurokars / PML', familyTokens: ['bmw', 'x6'], familyExclude: ['m60i'], rangeSlot: 'min' },
+      { id: 'bmw-x7-40i', brand: 'BMW', model: 'X7', trim: 'xDrive40i Pure Excellence MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 381, price: 638888, inclCoe: true, dealer: 'Eurokars / PML', familyTokens: ['bmw', 'x7'], familyExclude: ['m60i'], rangeSlot: 'min' },
+      { id: 'bmw-x7-m60i', brand: 'BMW', model: 'X7', trim: 'M60i xDrive MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 530, price: 788888, inclCoe: true, dealer: 'Eurokars / PML', familyTokens: ['bmw', 'x7'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'bmw-xm', brand: 'BMW', model: 'XM', trim: '4.4 V8 PHEV', powertrain: 'PHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 653, price: 968888, inclCoe: true, dealer: 'Eurokars / PML', familyTokens: ['bmw', 'xm'], familyExclude: [], rangeSlot: 'min' },
+      { id: 'bmw-ix', brand: 'BMW', model: 'iX', trim: 'xDrive40 / xDrive50 EV', powertrain: 'EV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 523, price: 498888, inclCoe: true, dealer: 'Eurokars / PML', familyTokens: ['bmw', 'ix'], familyExclude: ['ix1', 'ix2', 'ix3'], rangeSlot: 'min' },
       // Audi (Incl. COE)
-      { id: 'audi-q5', brand: 'Audi', model: 'Q5', trim: '45 TFSI quattro MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 265, price: 338999, inclCoe: true, dealer: 'Audi Singapore' },
-      { id: 'audi-q7', brand: 'Audi', model: 'Q7', trim: '55 TFSI quattro MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 340, price: 488999, inclCoe: true, dealer: 'Audi Singapore' },
-      { id: 'audi-q8', brand: 'Audi', model: 'Q8', trim: '55 TFSI quattro MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 340, price: 529999, inclCoe: true, dealer: 'Audi Singapore' },
-      { id: 'audi-sq8', brand: 'Audi', model: 'SQ8', trim: '4.0 TFSI quattro', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 507, price: 659999, inclCoe: true, dealer: 'Audi Singapore' },
-      { id: 'audi-rsq8', brand: 'Audi', model: 'RS Q8', trim: 'Performance 4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 640, price: 829999, inclCoe: true, dealer: 'Audi Singapore' },
-      { id: 'audi-etron-gt', brand: 'Audi', model: 'RS e-tron GT', trim: 'Performance EV', powertrain: 'EV', trimTier: 'Flagship GT', type: 'GT', hp: 912, price: 749999, inclCoe: true, dealer: 'Audi Singapore' },
+      { id: 'audi-q6', brand: 'Audi', model: 'Q6 e-tron', trim: 'quattro EV', powertrain: 'EV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 382, price: 348999, inclCoe: true, dealer: 'Audi Singapore', familyTokens: ['audi', 'q6'], familyExclude: ['sq6'], rangeSlot: 'min' },
+      { id: 'audi-q7', brand: 'Audi', model: 'Q7', trim: '55 TFSI quattro MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 340, price: 488999, inclCoe: true, dealer: 'Audi Singapore', familyTokens: ['audi', 'q7'], familyExclude: ['sq7'], rangeSlot: 'min' },
+      { id: 'audi-q8', brand: 'Audi', model: 'Q8', trim: '55 TFSI quattro MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 340, price: 529999, inclCoe: true, dealer: 'Audi Singapore', familyTokens: ['audi', 'q8'], familyExclude: ['sq8', 'rs', 'etron'], rangeSlot: 'min' },
+      { id: 'audi-sq8', brand: 'Audi', model: 'SQ8', trim: '4.0 TFSI quattro', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 507, price: 659999, inclCoe: true, dealer: 'Audi Singapore', familyTokens: ['audi', 'sq8'], familyExclude: [], rangeSlot: 'min' },
+      { id: 'audi-rsq8', brand: 'Audi', model: 'RS Q8', trim: 'Performance 4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 640, price: 829999, inclCoe: true, dealer: 'Audi Singapore', familyTokens: ['audi', 'rs', 'q8'], familyExclude: [], rangeSlot: 'max' },
       // Lexus (Incl. COE)
-      { id: 'lexus-nx350h', brand: 'Lexus', model: 'NX 350h', trim: 'Executive Hybrid', powertrain: 'Hybrid', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 240, price: 325800, inclCoe: true, dealer: 'Borneo Motors' },
-      { id: 'lexus-rx350h', brand: 'Lexus', model: 'RX 350h', trim: 'Luxury Hybrid', powertrain: 'Hybrid', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 247, price: 428800, inclCoe: true, dealer: 'Borneo Motors' },
-      { id: 'lexus-rx450h', brand: 'Lexus', model: 'RX 450h+', trim: 'Luxury PHEV', powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 304, price: 478800, inclCoe: true, dealer: 'Borneo Motors' },
-      { id: 'lexus-rx500h', brand: 'Lexus', model: 'RX 500h', trim: 'F SPORT Performance Hybrid', powertrain: 'Hybrid', trimTier: 'Large Performance SUV', type: 'SUV', hp: 366, price: 518800, inclCoe: true, dealer: 'Borneo Motors' },
-      { id: 'lexus-lx600', brand: 'Lexus', model: 'LX 600', trim: 'VIP 3.5 V6', powertrain: 'Petrol', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 409, price: 788800, inclCoe: true, dealer: 'Borneo Motors' },
-      { id: 'lexus-lc500', brand: 'Lexus', model: 'LC 500', trim: '5.0 V8 Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 471, price: 668800, inclCoe: true, dealer: 'Borneo Motors' },
+      { id: 'lexus-nx350h', brand: 'Lexus', model: 'NX 350h', trim: 'Executive Hybrid', powertrain: 'Hybrid', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 240, price: 325800, inclCoe: true, dealer: 'Borneo Motors', familyTokens: ['lexus', 'nx'], familyExclude: ['450h'], rangeSlot: 'min' },
+      { id: 'lexus-rx350h', brand: 'Lexus', model: 'RX 350h', trim: 'Luxury Hybrid', powertrain: 'Hybrid', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 247, price: 428800, inclCoe: true, dealer: 'Borneo Motors', familyTokens: ['lexus', 'rx'], familyExclude: ['450h', '500h'], rangeSlot: 'min' },
+      { id: 'lexus-rx450h', brand: 'Lexus', model: 'RX 450h+', trim: 'Luxury PHEV', powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 304, price: 478800, inclCoe: true, dealer: 'Borneo Motors', familyTokens: ['lexus', 'rx', 'phev'], familyExclude: [], rangeSlot: 'min' },
+      { id: 'lexus-rx500h', brand: 'Lexus', model: 'RX 500h', trim: 'F SPORT Performance Hybrid', powertrain: 'Hybrid', trimTier: 'Large Performance SUV', type: 'SUV', hp: 366, price: 518800, inclCoe: true, dealer: 'Borneo Motors', familyTokens: ['lexus', 'rx'], familyExclude: ['phev'], rangeSlot: 'max' },
+      { id: 'lexus-lx600', brand: 'Lexus', model: 'LX 600', trim: 'VIP 3.5 V6', powertrain: 'Petrol', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 409, price: 788800, inclCoe: true, dealer: 'Borneo Motors', familyTokens: ['lexus', 'lx'], familyExclude: [], rangeSlot: 'min' },
       // Volvo (Incl. COE)
-      { id: 'volvo-xc60-b5', brand: 'Volvo', model: 'XC60', trim: 'B5 Plus MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 249, price: 328000, inclCoe: true, dealer: 'Wearnes Automotive' },
-      { id: 'volvo-xc60-phev', brand: 'Volvo', model: 'XC60', trim: 'T8 Recharge PHEV', powertrain: 'PHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 455, price: 388000, inclCoe: true, dealer: 'Wearnes Automotive' },
-      { id: 'volvo-xc90-b5', brand: 'Volvo', model: 'XC90', trim: 'B5 Ultra MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 249, price: 438000, inclCoe: true, dealer: 'Wearnes Automotive' },
-      { id: 'volvo-xc90-phev', brand: 'Volvo', model: 'XC90', trim: 'T8 Recharge PHEV', powertrain: 'PHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 455, price: 488000, inclCoe: true, dealer: 'Wearnes Automotive' },
-      { id: 'volvo-ex90', brand: 'Volvo', model: 'EX90', trim: 'Twin Motor Ultra EV', powertrain: 'EV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 517, price: 498000, inclCoe: true, dealer: 'Wearnes Automotive' },
+      { id: 'volvo-xc60-b5', brand: 'Volvo', model: 'XC60', trim: 'B5 Plus MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 249, price: 328000, inclCoe: true, dealer: 'Wearnes Automotive', familyTokens: ['volvo', 'xc60'], familyExclude: ['phev'], rangeSlot: 'min' },
+      { id: 'volvo-xc60-phev', brand: 'Volvo', model: 'XC60', trim: 'T8 Recharge PHEV', powertrain: 'PHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 455, price: 388000, inclCoe: true, dealer: 'Wearnes Automotive', familyTokens: ['volvo', 'xc60', 'phev'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'volvo-xc90-b5', brand: 'Volvo', model: 'XC90', trim: 'B5 Ultra MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 249, price: 438000, inclCoe: true, dealer: 'Wearnes Automotive', familyTokens: ['volvo', 'xc90'], familyExclude: ['phev'], rangeSlot: 'min' },
+      { id: 'volvo-xc90-phev', brand: 'Volvo', model: 'XC90', trim: 'T8 Recharge PHEV', powertrain: 'PHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 455, price: 488000, inclCoe: true, dealer: 'Wearnes Automotive', familyTokens: ['volvo', 'xc90', 'phev'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'volvo-ex90', brand: 'Volvo', model: 'EX90', trim: 'Twin Motor Ultra EV', powertrain: 'EV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 517, price: 498000, inclCoe: true, dealer: 'Wearnes Automotive', familyTokens: ['volvo', 'ex90'], familyExclude: [], rangeSlot: 'min' },
       // Maserati (w/o COE)
-      { id: 'mas-grecale-gt', brand: 'Maserati', model: 'Grecale', trim: 'GT MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 300, price: 328800, inclCoe: false, dealer: 'Tridente Automobili' },
-      { id: 'mas-grecale-trofeo', brand: 'Maserati', model: 'Grecale', trim: 'Trofeo 3.0 V6', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 530, price: 498800, inclCoe: false, dealer: 'Tridente Automobili' },
-      { id: 'mas-granturismo', brand: 'Maserati', model: 'GranTurismo', trim: 'Trofeo 3.0 V6', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 550, price: 788800, inclCoe: false, dealer: 'Tridente Automobili' },
-      // Aston Martin (w/o COE)
-      { id: 'am-dbx707', brand: 'Aston Martin', model: 'DBX707', trim: '4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 707, price: 980000, inclCoe: false, dealer: 'Wearnes Automotive' },
-      { id: 'am-vantage', brand: 'Aston Martin', model: 'Vantage', trim: '4.0 V8 Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 656, price: 880000, inclCoe: false, dealer: 'Wearnes Automotive' },
-      { id: 'am-db12', brand: 'Aston Martin', model: 'DB12', trim: '4.0 V8 Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 671, price: 1120000, inclCoe: false, dealer: 'Wearnes Automotive' },
-      // Bentley, Lamborghini, Ferrari, Lotus (w/o COE)
-      { id: 'ben-bentayga', brand: 'Bentley', model: 'Bentayga', trim: '4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 542, price: 1098000, inclCoe: false, dealer: 'Wearnes Automotive' },
-      { id: 'ben-cont-gt', brand: 'Bentley', model: 'Continental GT', trim: 'Speed PHEV', powertrain: 'PHEV', trimTier: 'Flagship GT', type: 'GT', hp: 771, price: 1268000, inclCoe: false, dealer: 'Wearnes Automotive' },
-      { id: 'lam-urus-se', brand: 'Lamborghini', model: 'Urus SE', trim: '4.0 V8 PHEV', powertrain: 'PHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 789, price: 1188000, inclCoe: false, dealer: 'EuroSports Auto' },
-      { id: 'fer-purosangue', brand: 'Ferrari', model: 'Purosangue', trim: '6.5 V12', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 715, price: 1750000, inclCoe: false, dealer: 'Ital Auto' },
-      { id: 'fer-roma', brand: 'Ferrari', model: 'Roma', trim: 'Spider 3.9 V8', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 612, price: 1098000, inclCoe: false, dealer: 'Ital Auto' },
-      { id: 'lot-eletre-r', brand: 'Lotus', model: 'Eletre', trim: 'R Dual Motor EV', powertrain: 'EV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 905, price: 598000, inclCoe: false, dealer: 'Wearnes Automotive' },
-      { id: 'lot-emira', brand: 'Lotus', model: 'Emira', trim: '2.0 First Edition', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 360, price: 448000, inclCoe: false, dealer: 'Wearnes Automotive' }
-    ].map(c => ({ ...c, source: 'SNAPSHOT', lastSynced: 'Dec 2026', manualOverride: false, url: '', trend: makeTrend(c.price, -0.015) }));
+      { id: 'mas-grecale-gt', brand: 'Maserati', model: 'Grecale', trim: 'GT MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 300, price: 328800, inclCoe: false, dealer: 'Tridente Automobili', familyTokens: ['maserati', 'grecale'], familyExclude: ['trofeo', 'folgore'], rangeSlot: 'min' },
+      { id: 'mas-grecale-trofeo', brand: 'Maserati', model: 'Grecale', trim: 'Trofeo 3.0 V6', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 530, price: 498800, inclCoe: false, dealer: 'Tridente Automobili', familyTokens: ['maserati', 'grecale'], familyExclude: ['folgore'], rangeSlot: 'max' },
+      { id: 'mas-levante', brand: 'Maserati', model: 'Levante', trim: 'GT / Modena', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 330, price: 418800, inclCoe: false, dealer: 'Tridente Automobili', familyTokens: ['maserati', 'levante'], familyExclude: [], rangeSlot: 'min' },
+      // Aston Martin, Bentley, Lamborghini, Ferrari, Lotus (w/o COE)
+      { id: 'am-dbx707', brand: 'Aston Martin', model: 'DBX707', trim: '4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 707, price: 980000, inclCoe: false, dealer: 'Wearnes Automotive', familyTokens: ['aston', 'martin', 'dbx'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'am-vantage', brand: 'Aston Martin', model: 'Vantage', trim: '4.0 V8 Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 656, price: 880000, inclCoe: false, dealer: 'Wearnes Automotive', familyTokens: ['aston', 'martin', 'vantage'], familyExclude: [], rangeSlot: 'min' },
+      { id: 'ben-bentayga', brand: 'Bentley', model: 'Bentayga', trim: '4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 542, price: 1098000, inclCoe: false, dealer: 'Wearnes Automotive', familyTokens: ['bentley', 'bentayga'], familyExclude: [], rangeSlot: 'min' },
+      { id: 'lam-urus-se', brand: 'Lamborghini', model: 'Urus SE', trim: '4.0 V8 PHEV', powertrain: 'PHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 789, price: 1188000, inclCoe: false, dealer: 'EuroSports Auto', familyTokens: ['lamborghini', 'urus'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'fer-purosangue', brand: 'Ferrari', model: 'Purosangue', trim: '6.5 V12', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 715, price: 1750000, inclCoe: false, dealer: 'Ital Auto', familyTokens: ['ferrari', 'purosangue'], familyExclude: [], rangeSlot: 'max' },
+      { id: 'lot-eletre-r', brand: 'Lotus', model: 'Eletre', trim: 'R Dual Motor EV', powertrain: 'EV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 905, price: 598000, inclCoe: false, dealer: 'Wearnes Automotive', familyTokens: ['lotus', 'eletre'], familyExclude: [], rangeSlot: 'max' }
+    ].map(c => ({
+      ...c,
+      trimRequired: [],
+      trimForbidden: [],
+      allowRangeFallback: true,
+      source: 'SNAPSHOT',
+      lastSynced: 'Dec 2026',
+      matchedFeedModel: '',
+      matchType: '',
+      manualOverride: false,
+      url: '',
+      trend: makeTrend(c.price, -0.015)
+    }));
 
-    // LTA Table M03 Baseline Data (Monthly Nov 2026, Q4, YTD)
+    // LTA Table M03 Baseline Data
     const DEFAULT_LTA_BRANDS = [
       { brand: 'Land Rover', isJlr: true, body: 'SUV', amd: 38, pi: 2, ice: 16, phev: 22, ev: 0 },
       { brand: 'Mercedes-Benz', isJlr: false, body: 'SUV', amd: 165, pi: 48, ice: 132, phev: 21, ev: 12 },
@@ -920,7 +1073,7 @@
       coeCatB: 90001,
       coeCatE: 117042,
       coeDateLabel: '23 Dec 2026 (2nd Bid)',
-      priceMode: 'otr', // 'otr' | 'raw'
+      priceMode: 'otr',
       activeAnchorId: 'jlr-rrs-30s',
       ptFilter: 'all',
       tierFilter: 'all',
@@ -928,17 +1081,16 @@
       jlrAnchors: [],
       catalog: [],
       shortlists: {},
-      // Live Feed State
       feedUrl: DEFAULT_FEED_URL,
       autoSyncOnLoad: true,
       overwriteManualEdits: false,
-      feedStatus: 'idle', // 'idle' | 'syncing' | 'synced' | 'partial' | 'error'
+      feedStatus: 'idle',
       feedLastUpdated: 'Offline / Snapshot',
       feedRawModels: [],
+      feedMatchedIndices: new Set(),
       feedPendingDiffs: [],
       feedMatchedCount: 0,
       pastePendingDiffs: [],
-      // LTA State
       ltaPeriod: 'monthly',
       ltaBody: 'all',
       piThreshold: 15,
@@ -954,6 +1106,7 @@
         if (raw) {
           const saved = JSON.parse(raw);
           Object.assign(state, saved);
+          state.feedMatchedIndices = new Set();
         }
       } catch (e) {
         console.warn('Could not load state:', e);
@@ -1055,19 +1208,19 @@
     }
 
     // =========================================================================
-    // 4. LIVE GITHUB RAW FEED AUTO-SYNC & SMART MATCHING ENGINE
+    // 4. SMART TRIM-AWARE LIVE FEED MATCHING ENGINE
     // =========================================================================
-    function normalizeName(str) {
-      return (str || '')
+    function tokenizeModel(str) {
+      const cleaned = (str || '')
         .toLowerCase()
-        .replace(/land rover\s+range rover/g, 'range rover')
-        .replace(/mercedes-benz/g, 'mercedes')
-        .replace(/plug-in hybrid/g, 'phev')
-        .replace(/mild hybrid/g, 'mhev')
-        .replace(/e-hybrid/g, 'phev')
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
+        .replace(/plug[\s-]+in\s+hybrid/g, ' phev ')
+        .replace(/mild\s+hybrid/g, ' mhev ')
+        .replace(/e[\s-]+hybrid/g, ' phev ')
+        .replace(/mercedes[\s-]+benz/g, ' mercedes ')
+        .replace(/\([am]\)/gi, ' ')
+        .replace(/[^a-z0-9]+/g, ' ')
         .trim();
+      return new Set(cleaned ? cleaned.split(/\s+/) : []);
     }
 
     function parseIncomingFeedJson(data) {
@@ -1089,9 +1242,12 @@
           const pMin = Number(m.price_min ?? m.price ?? m.minPrice ?? 0);
           const pMax = Number(m.price_max ?? m.maxPrice ?? pMin);
           const inclCoe = typeof m.incl_coe === 'boolean' ? m.incl_coe : (typeof m.inclCoe === 'boolean' ? m.inclCoe : true);
+          const modelStr = m.model || `${m.brand || ''} ${m.name || ''}`.trim() || 'Unknown Model';
           return {
             _idx: idx,
-            model: m.model || `${m.brand || ''} ${m.name || ''}`.trim() || 'Unknown Model',
+            model: modelStr,
+            tokens: tokenizeModel(modelStr),
+            is_trim: Boolean(m.is_trim),
             price_min: pMin,
             price_max: pMax || pMin,
             incl_coe: inclCoe,
@@ -1101,81 +1257,111 @@
       };
     }
 
+    function matchSingleItemToFeed(item, feedModels) {
+      const famReq = item.familyTokens || [];
+      const famExc = item.familyExclude || [];
+      const ptReq = item.powertrainRequired || null;
+      const trimReq = item.trimRequired || [];
+      const trimForb = item.trimForbidden || [];
+
+      if (!famReq.length) return null;
+
+      // Step 1: Strict Model Family Isolation
+      const familyCandidates = feedModels.filter(fm => {
+        for (const t of famReq) if (!fm.tokens.has(t)) return false;
+        for (const ex of famExc) if (fm.tokens.has(ex)) return false;
+        if (ptReq && !fm.tokens.has(ptReq)) return false;
+        return true;
+      });
+
+      if (!familyCandidates.length) return null;
+
+      // Step 2: Exact Trim Priority (Whole-word unordered tokens + Forbidden tokens)
+      const exactCandidates = familyCandidates.filter(fm => {
+        if (trimReq.length > 0) {
+          for (const t of trimReq) if (!fm.tokens.has(t)) return false;
+        }
+        for (const f of trimForb) if (fm.tokens.has(f)) return false;
+        // If trimRequired is empty, only treat as exact if feed row is an individual trim or single price
+        return trimReq.length > 0 || fm.is_trim || fm.price_min === fm.price_max;
+      });
+
+      if (exactCandidates.length > 0) {
+        // Prefer rows explicitly flagged as is_trim, then smallest price spread
+        exactCandidates.sort((a, b) => {
+          if (a.is_trim !== b.is_trim) return a.is_trim ? -1 : 1;
+          return (a.price_max - a.price_min) - (b.price_max - b.price_min);
+        });
+        const best = exactCandidates[0];
+        return {
+          feedItem: best,
+          newPrice: best.price_min,
+          matchType: 'Exact Trim'
+        };
+      }
+
+      // Step 3: Model-Range Fallback (if allowed)
+      if (item.allowRangeFallback === false) return null;
+
+      // Prefer non-trim range rows; otherwise pick from family candidates
+      const rangeCandidates = familyCandidates.filter(fm => !fm.is_trim);
+      const pool = rangeCandidates.length ? rangeCandidates : familyCandidates;
+      const bestRange = pool[0];
+
+      let targetPrice = bestRange.price_min;
+      if (item.rangeSlot === 'max' && bestRange.price_max > bestRange.price_min) {
+        targetPrice = bestRange.price_max;
+      } else if (item.rangeSlot === 'mid' && bestRange.price_max > bestRange.price_min) {
+        targetPrice = Math.round((bestRange.price_min + bestRange.price_max) / 2);
+      }
+
+      return {
+        feedItem: bestRange,
+        newPrice: targetPrice,
+        matchType: 'Model Range'
+      };
+    }
+
     function matchFeedToLocal(feedModels) {
       const diffs = [];
       const matchedFeedIndices = new Set();
 
-      // Helper to score similarity between a local item and a scraped feed model
-      function findBestFeedEntry(localText, matchKey) {
-        const normLocal = normalizeName(localText);
-        const normKey = matchKey ? normalizeName(matchKey) : '';
-        let best = null;
-        let bestScore = 0;
-
-        feedModels.forEach(fm => {
-          const normFeed = normalizeName(fm.model);
-          let score = 0;
-          if (normKey && normFeed.includes(normKey)) score += 60;
-          if (normFeed === normLocal) score += 100;
-          else if (normFeed.includes(normLocal) || normLocal.includes(normFeed)) score += 50;
-
-          // Token overlap
-          const localTokens = normLocal.split(' ').filter(t => t.length > 1);
-          const feedTokens = new Set(normFeed.split(' ').filter(t => t.length > 1));
-          let overlap = 0;
-          localTokens.forEach(t => { if (feedTokens.has(t)) overlap++; });
-          if (localTokens.length > 0) {
-            score += (overlap / localTokens.length) * 40;
-          }
-
-          if (score > bestScore && score >= 55) {
-            bestScore = score;
-            best = fm;
-          }
-        });
-        return best;
-      }
-
-      // 1. Match JLR Anchors
+      // Match JLR Anchors
       state.jlrAnchors.forEach(anchor => {
-        const fm = findBestFeedEntry(`${anchor.model} ${anchor.trim}`, anchor.matchKey);
-        if (fm) {
-          matchedFeedIndices.add(fm._idx);
-          let targetPrice = fm.price_min;
-          if (anchor.rangeRole === 'max' && fm.price_max > fm.price_min) {
-            targetPrice = fm.price_max;
-          } else if (anchor.rangeRole === 'mid' && fm.price_max > fm.price_min) {
-            targetPrice = Math.round((fm.price_min + fm.price_max) / 2);
-          }
+        const res = matchSingleItemToFeed(anchor, feedModels);
+        if (res) {
+          matchedFeedIndices.add(res.feedItem._idx);
           diffs.push({
             id: anchor.id,
             isAnchor: true,
             localName: `${anchor.model} ${anchor.trim}`,
-            scrapedModel: fm.model,
+            scrapedModel: res.feedItem.model,
+            matchType: res.matchType,
             oldPrice: anchor.price,
-            newPrice: targetPrice,
-            inclCoe: fm.incl_coe,
-            url: fm.url,
+            newPrice: res.newPrice,
+            inclCoe: res.feedItem.incl_coe,
+            url: res.feedItem.url,
             manualOverride: anchor.manualOverride,
             checked: !anchor.manualOverride || state.overwriteManualEdits
           });
         }
       });
 
-      // 2. Match Catalog Competitors
+      // Match Competitor Catalog
       state.catalog.forEach(comp => {
-        const fm = findBestFeedEntry(`${comp.brand} ${comp.model} ${comp.trim}`, `${comp.brand} ${comp.model}`);
-        if (fm) {
-          matchedFeedIndices.add(fm._idx);
+        const res = matchSingleItemToFeed(comp, feedModels);
+        if (res) {
+          matchedFeedIndices.add(res.feedItem._idx);
           diffs.push({
             id: comp.id,
             isAnchor: false,
             localName: `${comp.brand} ${comp.model} ${comp.trim}`,
-            scrapedModel: fm.model,
+            scrapedModel: res.feedItem.model,
+            matchType: res.matchType,
             oldPrice: comp.price,
-            newPrice: fm.price_min,
-            inclCoe: fm.incl_coe,
-            url: fm.url,
+            newPrice: res.newPrice,
+            inclCoe: res.feedItem.incl_coe,
+            url: res.feedItem.url,
             manualOverride: comp.manualOverride,
             checked: !comp.manualOverride || state.overwriteManualEdits
           });
@@ -1212,6 +1398,7 @@
 
         const { diffs, matchedFeedIndices } = matchFeedToLocal(parsed.models);
         state.feedPendingDiffs = diffs;
+        state.feedMatchedIndices = matchedFeedIndices;
         state.feedMatchedCount = diffs.length;
 
         const emptyBanner = document.getElementById('emptyFeedBanner');
@@ -1222,17 +1409,17 @@
           if (modalMsg) modalMsg.innerHTML = `<span class="text-amber-400">Connected (${parsed.lastUpdated}) — 0 models in feed.</span>`;
         } else {
           state.feedStatus = diffs.length > 0 ? 'synced' : 'partial';
-          if (modalMsg) modalMsg.innerHTML = `<span class="text-emerald-400">Fetched ${parsed.models.length} models (${diffs.length} matched).</span>`;
+          if (modalMsg) modalMsg.innerHTML = `<span class="text-emerald-400">Fetched ${parsed.models.length} entries (${diffs.length} matched).</span>`;
         }
 
         if (apply && diffs.length > 0) {
           applyFeedDiffList(diffs, forceOverwrite);
           if (!silent) showToast(`Live Feed synced: ${diffs.length} trims updated (${parsed.lastUpdated})`);
         } else if (!silent) {
-          showToast(parsed.models.length ? `Previewed ${parsed.models.length} models from live feed` : 'Connected, but prices.json has 0 models');
+          showToast(parsed.models.length ? `Previewed ${parsed.models.length} entries from live feed` : 'Connected, but prices.json has 0 models');
         }
 
-        renderFeedModalTables(matchedFeedIndices);
+        renderFeedModalTables();
         updateFeedHeaderStatus();
         saveState();
       } catch (err) {
@@ -1255,6 +1442,8 @@
         if (d.url) target.url = d.url;
         target.source = 'LIVE';
         target.lastSynced = state.feedLastUpdated;
+        target.matchedFeedModel = d.scrapedModel;
+        target.matchType = d.matchType;
         target.manualOverride = false;
         if (Array.isArray(target.trend) && target.trend.length) {
           target.trend[target.trend.length - 1] = d.newPrice;
@@ -1300,7 +1489,7 @@
       }
     }
 
-    function renderFeedModalTables(matchedIndices = new Set()) {
+    function renderFeedModalTables() {
       const diffBody = document.getElementById('feedDiffTableBody');
       const diffSummary = document.getElementById('feedDiffSummary');
       const applyBtn = document.getElementById('applyFeedDiffBtn');
@@ -1308,46 +1497,60 @@
       if (!state.feedPendingDiffs.length) {
         diffSummary.textContent = '0 matched trims';
         applyBtn.classList.add('hidden');
-        diffBody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-slate-500">No matching trims found in the current feed.</td></tr>';
+        diffBody.innerHTML = '<tr><td colspan="6" class="py-5 text-center text-slate-500">No matching trims found in the current feed.</td></tr>';
       } else {
-        diffSummary.textContent = `${state.feedPendingDiffs.length} matched trims`;
+        const exactCount = state.feedPendingDiffs.filter(d => d.matchType === 'Exact Trim').length;
+        diffSummary.textContent = `${state.feedPendingDiffs.length} matched (${exactCount} exact trims)`;
         applyBtn.classList.remove('hidden');
         diffBody.innerHTML = state.feedPendingDiffs.map((d, idx) => {
           const delta = d.newPrice - d.oldPrice;
           const cls = delta === 0 ? 'text-slate-400' : delta > 0 ? 'text-amber-400' : 'text-emerald-400';
+          const typeBadge = d.matchType === 'Exact Trim'
+            ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-semibold">Exact Trim</span>'
+            : '<span class="px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/40 text-sky-300 text-[10px] font-medium">Model Range</span>';
           return `
             <tr class="hover:bg-surfaceHover/50">
               <td class="py-2 pl-3 pr-2"><input type="checkbox" ${d.checked ? 'checked' : ''} onchange="state.feedPendingDiffs[${idx}].checked = this.checked" class="accent-emerald-500" /></td>
-              <td class="py-2 px-2 font-medium text-slate-200">${d.localName} ${d.manualOverride ? '<span class="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300">MANUAL</span>' : ''}</td>
+              <td class="py-2 px-2 font-medium text-slate-200">${d.localName} ${d.manualOverride ? '<span class="text-[9px] px-1 rounded bg-gold-500/20 text-gold-300">EDITED</span>' : ''}</td>
               <td class="py-2 px-2 text-slate-400">${d.scrapedModel}</td>
+              <td class="py-2 px-2">${typeBadge}</td>
               <td class="py-2 px-2 text-right font-mono tabular-nums">${formatSGD(d.oldPrice)} → <span class="text-white font-semibold">${formatSGD(d.newPrice)}</span></td>
               <td class="py-2 pl-2 pr-3 text-right font-mono font-semibold tabular-nums ${cls}">${delta === 0 ? 'No change' : (delta > 0 ? '+' : '') + formatSGD(delta)}</td>
             </tr>`;
         }).join('');
       }
 
+      renderRawFeedTableOnly();
+    }
+
+    function renderRawFeedTableOnly() {
       const rawBody = document.getElementById('rawFeedTableBody');
-      document.getElementById('rawFeedCountLabel').textContent = `${state.feedRawModels.length} items`;
-      if (!state.feedRawModels.length) {
-        rawBody.innerHTML = '<tr><td colspan="6" class="py-5 text-center text-slate-500">No items in prices.json.</td></tr>';
-      } else {
-        rawBody.innerHTML = state.feedRawModels.map(fm => {
-          const isMatched = matchedIndices.has(fm._idx);
-          return `
-            <tr class="hover:bg-surfaceHover/50">
-              <td class="py-2 pl-3 pr-2 font-medium text-slate-200">
-                ${fm.url ? `<a href="${fm.url}" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 underline decoration-line">${fm.model} ↗</a>` : fm.model}
-              </td>
-              <td class="py-2 px-2 text-right font-mono tabular-nums text-white">${formatSGD(fm.price_min)}</td>
-              <td class="py-2 px-2 text-right font-mono tabular-nums text-slate-400">${formatSGD(fm.price_max)}</td>
-              <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] ${fm.incl_coe ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'}">${fm.incl_coe ? 'Incl. COE' : 'w/o COE'}</span></td>
-              <td class="py-2 px-2">${isMatched ? '<span class="text-emerald-400 font-semibold">Matched</span>' : '<span class="text-slate-500">Unmatched</span>'}</td>
-              <td class="py-2 pl-2 pr-3 text-right">
-                ${isMatched ? '<span class="text-slate-600">—</span>' : `<button onclick="addFeedItemToCatalog(${fm._idx})" class="px-2 py-1 rounded bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 font-semibold">+ Add to Catalog</button>`}
-              </td>
-            </tr>`;
-        }).join('');
+      const q = (document.getElementById('rawFeedSearchInput')?.value || '').toLowerCase().trim();
+      const list = q
+        ? state.feedRawModels.filter(fm => fm.model.toLowerCase().includes(q))
+        : state.feedRawModels;
+
+      document.getElementById('rawFeedCountLabel').textContent = `${list.length} / ${state.feedRawModels.length} items`;
+      if (!list.length) {
+        rawBody.innerHTML = '<tr><td colspan="6" class="py-5 text-center text-slate-500">No items match your search.</td></tr>';
+        return;
       }
+      rawBody.innerHTML = list.map(fm => {
+        const isMatched = state.feedMatchedIndices.has(fm._idx);
+        return `
+          <tr class="hover:bg-surfaceHover/50">
+            <td class="py-2 pl-3 pr-2 font-medium text-slate-200">
+              ${fm.url ? `<a href="${fm.url}" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 underline decoration-line">${fm.model} ↗</a>` : fm.model}
+            </td>
+            <td class="py-2 px-2 text-right font-mono tabular-nums text-white">${formatSGD(fm.price_min)}</td>
+            <td class="py-2 px-2 text-right font-mono tabular-nums text-slate-400">${formatSGD(fm.price_max)}</td>
+            <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] ${fm.incl_coe ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'}">${fm.incl_coe ? 'Incl. COE' : 'w/o COE'}</span></td>
+            <td class="py-2 px-2">${isMatched ? '<span class="text-emerald-400 font-semibold">Matched</span>' : '<span class="text-slate-500">Unmatched</span>'}</td>
+            <td class="py-2 pl-2 pr-3 text-right">
+              ${isMatched ? '<span class="text-slate-600">—</span>' : `<button onclick="addFeedItemToCatalog(${fm._idx})" class="px-2 py-1 rounded bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 font-semibold">+ Add to Catalog</button>`}
+            </td>
+          </tr>`;
+      }).join('');
     }
 
     function addFeedItemToCatalog(idx) {
@@ -1369,8 +1572,16 @@
         price: fm.price_min,
         inclCoe: fm.incl_coe,
         dealer: 'Sgcarmart Live',
+        familyTokens: [...tokenizeModel(fm.model)].slice(0, 3),
+        familyExclude: [],
+        trimRequired: [],
+        trimForbidden: [],
+        rangeSlot: 'min',
+        allowRangeFallback: true,
         source: 'LIVE',
         lastSynced: state.feedLastUpdated,
+        matchedFeedModel: fm.model,
+        matchType: 'Exact Trim',
         manualOverride: false,
         url: fm.url || '',
         trend: makeTrend(fm.price_min, -0.01)
@@ -1399,35 +1610,36 @@
         if (!priceMatches.length) return;
         const newPrice = priceMatches[0];
         const woCoe = /w\/o\s*coe/i.test(line);
-        const normLine = normalizeName(line);
+        const lineTokens = tokenizeModel(line);
 
-        let best = null;
+        const fakeFeed = [{
+          _idx: 0,
+          model: line,
+          tokens: lineTokens,
+          is_trim: true,
+          price_min: newPrice,
+          price_max: newPrice,
+          incl_coe: !woCoe,
+          url: ''
+        }];
+
+        let matched = null;
         let isAnchor = true;
-        let bestScore = 0;
+        for (const a of state.jlrAnchors) {
+          if (matchSingleItemToFeed(a, fakeFeed)) { matched = a; isAnchor = true; break; }
+        }
+        if (!matched) {
+          for (const c of state.catalog) {
+            if (matchSingleItemToFeed(c, fakeFeed)) { matched = c; isAnchor = false; break; }
+          }
+        }
 
-        const checkList = (arr, anchorFlag) => {
-          arr.forEach(item => {
-            const label = anchorFlag ? `${item.model} ${item.trim}` : `${item.brand} ${item.model} ${item.trim}`;
-            const tokens = normalizeName(label).split(' ').filter(t => t.length > 1);
-            let hits = 0;
-            tokens.forEach(t => { if (normLine.includes(t)) hits++; });
-            const score = tokens.length ? hits / tokens.length : 0;
-            if (score > bestScore && score >= 0.45) {
-              bestScore = score;
-              best = item;
-              isAnchor = anchorFlag;
-            }
-          });
-        };
-        checkList(state.jlrAnchors, true);
-        checkList(state.catalog, false);
-
-        if (best) {
+        if (matched) {
           diffs.push({
-            id: best.id,
+            id: matched.id,
             isAnchor,
-            label: isAnchor ? `${best.model} ${best.trim}` : `${best.brand} ${best.model} ${best.trim}`,
-            oldPrice: best.price,
+            label: isAnchor ? `${matched.model} ${matched.trim}` : `${matched.brand} ${matched.model} ${matched.trim}`,
+            oldPrice: matched.price,
             newPrice,
             woCoe,
             checked: true
@@ -1467,7 +1679,7 @@
         if (!target) return;
         target.price = d.newPrice;
         if (d.woCoe) target.inclCoe = false;
-        target.source = 'PASTE';
+        target.source = 'EDITED';
         target.lastSynced = 'Pasted';
         target.manualOverride = true;
         if (Array.isArray(target.trend) && target.trend.length) target.trend[target.trend.length - 1] = d.newPrice;
@@ -1580,6 +1792,11 @@
       if (state.tierFilter === 'matched') {
         items = items.filter(c => c.trimTier === anchor.trimTier);
       }
+
+      const q = (document.getElementById('shortlistSearchInput')?.value || '').toLowerCase().trim();
+      if (q) {
+        items = items.filter(c => `${c.brand} ${c.model} ${c.trim} ${c.dealer}`.toLowerCase().includes(q));
+      }
       return items;
     }
 
@@ -1587,8 +1804,11 @@
       if (item.source === 'LIVE') {
         return `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-semibold">LIVE</span>`;
       }
-      if (item.manualOverride || item.source === 'MANUAL' || item.source === 'PASTE') {
-        return `<span class="px-1.5 py-0.5 rounded bg-gold-500/15 border border-gold-500/40 text-gold-300 font-mono text-[10px] font-semibold">MANUAL</span>`;
+      if (item.manualOverride || item.source === 'EDITED' || item.source === 'MANUAL') {
+        return `<span class="px-1.5 py-0.5 rounded bg-gold-500/15 border border-gold-500/40 text-gold-300 font-mono text-[10px] font-semibold">EDITED</span>`;
+      }
+      if (item.source === 'POA' || item.poaDefault) {
+        return `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-[10px] font-semibold">POA / SNAPSHOT</span>`;
       }
       return `<span class="px-1.5 py-0.5 rounded bg-obsidian border border-line text-slate-400 font-mono text-[10px]">SNAPSHOT</span>`;
     }
@@ -1623,6 +1843,7 @@
                       <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface border border-line text-slate-400">${a.powertrain}</span>
                     </div>
                   </div>
+                  ${active && a.matchedFeedModel ? `<div class="mt-1.5 pt-1 border-t border-gold-500/20 text-[10px] font-mono text-emerald-400/90 truncate">✓ ${a.matchedFeedModel}</div>` : ''}
                 </button>`;
             }).join('')}
           </div>`;
@@ -1632,19 +1853,38 @@
       document.getElementById('anchorHouseBadge').textContent = `${anchor.house} • Wearnes Automotive`;
       document.getElementById('anchorPowertrainBadge').textContent = `${anchor.powertrain} • ${anchor.hp} bhp`;
       document.getElementById('anchorTierBadge').textContent = anchor.trimTier;
-      document.getElementById('anchorSourceBadge').innerHTML = `${renderSourceBadge(anchor)} <span class="text-slate-500 ml-1">${anchor.lastSynced}</span>`;
-      document.getElementById('anchorSgcarmartLink').href = anchor.url || 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover';
+      document.getElementById('anchorSourceBadge').innerHTML = `${renderSourceBadge(anchor)} <span class="text-[10px] font-mono text-slate-500">${anchor.lastSynced}</span>`;
+      document.getElementById('anchorSgcarmartLink').href = anchor.url || 'https://www.sgcarmart.com/new-cars/listing/land%20rover';
       document.getElementById('anchorTitle').textContent = `${anchor.model} ${anchor.trim}`;
-      document.getElementById('anchorSubtitle').textContent = `Benchmarking against ${comps.length} shortlisted rival${comps.length === 1 ? '' : 's'} (${state.priceMode === 'otr' ? 'Normalized OTR Incl. Cat B COE' : 'Sgcarmart Listed Basis'})`;
+      document.getElementById('anchorSubtitle').textContent = `Benchmarking against ${comps.length} shortlisted rival${comps.length === 1 ? '' : 's'} (${state.priceMode === 'otr' ? 'Est. OTR Incl. Cat B COE' : 'Sgcarmart Listed Basis'})`;
+
+      const matchedRowEl = document.getElementById('anchorMatchedFeedRow');
+      if (anchor.matchedFeedModel) {
+        matchedRowEl.textContent = `Matched Live Row (${anchor.matchType || 'Live'}): ${anchor.matchedFeedModel}`;
+        matchedRowEl.classList.remove('hidden');
+      } else {
+        matchedRowEl.classList.add('hidden');
+      }
+
       document.getElementById('anchorPriceInput').value = anchor.price;
       document.getElementById('anchorBasisLabel').textContent = anchor.inclCoe ? 'Incl. COE' : 'w/o COE';
 
       if (comps.length) {
-        const avgComp = comps.reduce((s, c) => s + getDisplayPrice(c), 0) / comps.length;
+        const prices = comps.map(c => ({ name: `${c.brand} ${c.model}`, price: getDisplayPrice(c) })).sort((a, b) => a.price - b.price);
+        const avgComp = prices.reduce((s, x) => s + x.price, 0) / prices.length;
         const pct = ((anchorPrice - avgComp) / avgComp) * 100;
-        document.getElementById('anchorVsAvgDelta').innerHTML = `vs Rival Avg: <span class="font-mono font-semibold ${pct > 0 ? 'text-amber-400' : 'text-emerald-400'}">${pct > 0 ? '+' : ''}${pct.toFixed(1)}%</span>`;
+        const pctHtml = `<span class="font-mono font-semibold ${pct > 0 ? 'text-amber-400' : 'text-emerald-400'}">${pct > 0 ? '+' : ''}${pct.toFixed(1)}%</span>`;
+        document.getElementById('anchorVsAvgDelta').innerHTML = `vs Rival Avg: ${pctHtml}`;
+        document.getElementById('kpiRivalAvg').textContent = formatSGD(avgComp);
+        document.getElementById('kpiJlrVsAvg').innerHTML = pctHtml;
+        document.getElementById('kpiLowestRival').textContent = `${formatSGD(prices[0].price)} (${prices[0].name})`;
+        document.getElementById('kpiHighestRival').textContent = `${formatSGD(prices[prices.length - 1].price)} (${prices[prices.length - 1].name})`;
       } else {
         document.getElementById('anchorVsAvgDelta').textContent = 'Add competitors to compare';
+        document.getElementById('kpiRivalAvg').textContent = '—';
+        document.getElementById('kpiJlrVsAvg').textContent = '—';
+        document.getElementById('kpiLowestRival').textContent = '—';
+        document.getElementById('kpiHighestRival').textContent = '—';
       }
 
       // 3. Render Competitor Table
@@ -1675,7 +1915,7 @@
                   <input type="number" step="1000" value="${c.price}" onchange="updateCompetitorPriceInline('${c.id}', this.value)"
                     class="w-20 bg-transparent text-right font-mono text-slate-200 tabular-nums focus:outline-none focus:text-gold-300" />
                 </div>
-                <div class="text-[10px] text-slate-500 mt-0.5">${c.inclCoe ? 'Incl. COE' : 'w/o COE'}</div>
+                <div class="text-[10px] mt-0.5 ${c.inclCoe ? 'text-slate-500' : 'text-amber-400 font-medium'}">${c.inclCoe ? 'Incl. COE' : 'w/o COE'}</div>
               </td>
               <td class="py-3 px-2 text-right font-mono font-semibold text-white tabular-nums">${formatSGD(normPrice)}</td>
               <td class="py-3 px-2 text-right font-mono font-semibold tabular-nums ${deltaCls}">
@@ -1706,7 +1946,7 @@
       if (!num || num < 50000) return;
       const anchor = getActiveAnchor();
       anchor.price = num;
-      anchor.source = 'MANUAL';
+      anchor.source = 'EDITED';
       anchor.lastSynced = 'Manual Edit';
       anchor.manualOverride = true;
       if (Array.isArray(anchor.trend) && anchor.trend.length) anchor.trend[anchor.trend.length - 1] = num;
@@ -1721,7 +1961,7 @@
       const comp = state.catalog.find(c => c.id === compId);
       if (!comp) return;
       comp.price = num;
-      comp.source = 'MANUAL';
+      comp.source = 'EDITED';
       comp.lastSynced = 'Manual Edit';
       comp.manualOverride = true;
       if (Array.isArray(comp.trend) && comp.trend.length) comp.trend[comp.trend.length - 1] = num;
@@ -1779,11 +2019,15 @@
 
       if (state.pricingChartTab === 'ladder') {
         document.getElementById('pricingChartTitle').textContent = 'Price Ladder vs. Shortlisted Rivals';
-        document.getElementById('pricingChartSubtitle').textContent = 'Champagne-gold bar highlights the active Wearnes JLR anchor';
+        document.getElementById('pricingChartSubtitle').textContent = 'Champagne-gold bar highlights the active Wearnes JLR anchor • Sorted by price with % delta';
 
         const rows = [
           { label: `${anchor.model} ${anchor.trim} (JLR)`, price: anchorPrice, isAnchor: true },
-          ...comps.map(c => ({ label: `${c.brand} ${c.model} ${c.trim}`, price: getDisplayPrice(c), isAnchor: false }))
+          ...comps.map(c => {
+            const p = getDisplayPrice(c);
+            const pct = anchorPrice ? (((p - anchorPrice) / anchorPrice) * 100).toFixed(1) : '0.0';
+            return { label: `${c.brand} ${c.model} (${pct > 0 ? '+' : ''}${pct}%)`, price: p, isAnchor: false };
+          })
         ].sort((a, b) => a.price - b.price);
 
         charts.pricing = new Chart(canvas, {
@@ -1955,8 +2199,16 @@
         price,
         inclCoe: document.getElementById('custInclCoe').checked,
         dealer: 'Custom Entry',
-        source: 'MANUAL',
+        familyTokens: [...tokenizeModel(`${brand} ${model}`)],
+        familyExclude: [],
+        trimRequired: [],
+        trimForbidden: [],
+        rangeSlot: 'min',
+        allowRangeFallback: true,
+        source: 'EDITED',
         lastSynced: 'Custom',
+        matchedFeedModel: '',
+        matchType: '',
         manualOverride: true,
         url: '',
         trend: makeTrend(price, -0.01)
@@ -1986,8 +2238,16 @@
         hp: Number(document.getElementById('newJlrHp').value) || 400,
         price,
         inclCoe: true,
-        source: 'MANUAL',
+        familyTokens: [...tokenizeModel(model)],
+        familyExclude: [],
+        trimRequired: [...tokenizeModel(trim)],
+        trimForbidden: [],
+        rangeSlot: 'min',
+        allowRangeFallback: true,
+        source: 'EDITED',
         lastSynced: 'Custom',
+        matchedFeedModel: '',
+        matchType: '',
         manualOverride: true,
         url: '',
         trend: makeTrend(price, -0.02)
@@ -2106,13 +2366,11 @@
       document.getElementById('piThresholdSlider').value = state.piThreshold;
       document.getElementById('piThresholdLabel').textContent = `${state.piThreshold}%`;
 
-      // High-PI Watchlist
       document.getElementById('piWatchCount').textContent = `${highPi.length} flagged`;
       document.getElementById('piWatchlistContainer').innerHTML = highPi.length
         ? highPi.map(b => `<span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 font-medium">${b.brand}: <strong class="font-mono">${b.piShare.toFixed(1)}% PI</strong> (${b.piM} units)</span>`).join('')
         : '<span class="text-slate-500">No brands exceed the current PI threshold.</span>';
 
-      // Chart 1: Price vs Volume Bubble Chart
       if (charts.bubble) charts.bubble.destroy();
       charts.bubble = new Chart(document.getElementById('ltaBubbleCanvas'), {
         type: 'bubble',
@@ -2148,7 +2406,6 @@
         }
       });
 
-      // Chart 2: AMD vs PI Stacked Bar
       if (charts.amdPi) charts.amdPi.destroy();
       const sortedPi = [...filtered].sort((a, b) => b.totalM - a.totalM).slice(0, 9);
       charts.amdPi = new Chart(document.getElementById('ltaAmdPiCanvas'), {
@@ -2172,7 +2429,6 @@
         }
       });
 
-      // Chart 3: Powertrain Shift Stacked Bar
       if (charts.powertrain) charts.powertrain.destroy();
       charts.powertrain = new Chart(document.getElementById('ltaPowertrainCanvas'), {
         type: 'bar',
@@ -2196,7 +2452,6 @@
       });
     }
 
-    // LTA Modal & Importer
     function openLtaModal() {
       const tbody = document.getElementById('ltaEditorBody');
       tbody.innerHTML = state.ltaBrands.map((b, idx) => `
