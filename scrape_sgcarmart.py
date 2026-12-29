@@ -1,124 +1,171 @@
 import json
 import re
+import time
 from datetime import datetime, timezone, timedelta
-from playwright.sync_api import sync_playwright
+from urllib.parse import urljoin
+from bs4 import BeautifulSoup
+from scrapling.fetchers import FetcherSession, StealthySession
 
-# Sgcarmart Authorised Distributor (category=ad) searches to paginate completely
 SEARCH_FEEDS = [
     {
         "segment": "SUV",
-        "url_template": "https://www.sgcarmart.com/new-cars/listing/search?category=ad&vehicle_type=suv&sort_by=price&order=desc&limit=30&page={page}",
+        "url_template": "https://www.sgcarmart.com/new-cars/listing/search?category=ad&vehicle_type=suv&sort_by=price&order=desc&limit=15&page={page}",
     },
     {
         "segment": "Sports/GT",
-        "url_template": "https://www.sgcarmart.com/new-cars/listing/search?category=ad&vehicle_type=sports&sort_by=price&order=desc&limit=30&page={page}",
+        "url_template": "https://www.sgcarmart.com/new-cars/listing/search?category=ad&vehicle_type=sports&sort_by=price&order=desc&limit=15&page={page}",
     },
 ]
 
-MAX_PAGES = 15  # Safety cap per segment
+MAX_PAGES = 18
+BASE_URL = "https://www.sgcarmart.com"
+SKIP_TEXT = {"view details", "specs", "reviews", "compare", "more info", "promos", "pricelist"}
 
 
 def parse_price(text):
-    """Extracts min/max integer prices and checks whether price excludes COE."""
-    without_coe = "w/o coe" in text.lower()
-    nums = [int(n.replace(",", "")) for n in re.findall(r"\$([\d,]+)", text)]
+    """Extracts vehicle prices (>= $80k, ignoring /mth or /yr figures) and w/o COE flag."""
+    without_coe = "w/o coe" in text.lower() or "bef. coe" in text.lower()
+    # Ignore monthly installments and annual depreciation like $2,098 /mth or $24,100 /yr
+    cleaned = re.sub(r"\$[\d,]+\s*/\s*(?:mth|yr|month|year)", "", text, flags=re.IGNORECASE)
+    nums = [
+        int(n.replace(",", ""))
+        for n in re.findall(r"\$([\d,]+)", cleaned)
+        if int(n.replace(",", "")) >= 80000
+    ]
     if not nums:
         return None, None, without_coe
-    return nums[0], nums[-1], without_coe
+    return min(nums), max(nums), without_coe
 
 
-def extract_cards(page):
-    """Extracts active new-car model links and their container text."""
-    return page.evaluate("""() => {
-        const rows = [];
-        const seen = new Set();
-        document.querySelectorAll('a[href*="/new-cars/info/"], a[href*="new_cars/newcars_overview"]').forEach(a => {
-            const name = (a.innerText || '').trim();
-            // Skip empty names or Sgcarmart's archived "(2019-2026) Past New Cars" section
-            if (!name || /^\(\d{4}-\d{4}\)/.test(name) || seen.has(name)) return;
+def extract_from_html(html, segment):
+    """Walks upward from each new-car model link until the enclosing card with a $ price is found."""
+    soup = BeautifulSoup(html, "html.parser")
+    title = soup.title.get_text(strip=True) if soup.title else "(no title)"
+    found = []
+    seen = set()
 
-            const container = a.closest('article, li, tr, div[class*="card"], div[class*="item"]') || a.parentElement?.parentElement || a.parentElement;
-            const text = container ? container.innerText : '';
-            if (text.includes('$')) {
-                seen.add(name);
-                rows.push({ name, text, href: a.href });
-            }
-        });
-        return rows;
-    }""")
+    links = soup.select('a[href*="/new-cars/info/"], a[href*="new_cars/newcars_overview"]')
+    for a in links:
+        name = " ".join(a.get_text(" ", strip=True).split())
+        if (
+            not name
+            or len(name) < 3
+            or name.lower() in SKIP_TEXT
+            or re.match(r"^\(\d{4}-\d{4}\)", name)
+            or name in seen
+        ):
+            continue
+
+        # Walk up to 6 parent containers to locate the card holding the price
+        node = a.parent
+        card_text = ""
+        for _ in range(6):
+            if node is None:
+                break
+            txt = " ".join(node.get_text(" ", strip=True).split())
+            if "$" in txt and len(txt) < 1500:
+                card_text = txt
+                break
+            node = node.parent
+
+        if not card_text:
+            continue
+
+        min_p, max_p, wo_coe = parse_price(card_text)
+        if min_p:
+            seen.add(name)
+            found.append({
+                "model": name,
+                "segment": segment,
+                "price_min": min_p,
+                "price_max": max_p,
+                "incl_coe": not wo_coe,
+                "url": urljoin(BASE_URL, a.get("href", "")),
+            })
+
+    return found, title, len(links)
+
+
+def decode_body(resp):
+    raw = getattr(resp, "body", b"")
+    if isinstance(raw, bytes):
+        return raw.decode("utf-8", errors="ignore")
+    return str(raw or "")
+
+
+def fetch_segment(fetch_fn, feed, results, diagnostics, mode_label):
+    segment = feed["segment"]
+    for page_num in range(1, MAX_PAGES + 1):
+        url = feed["url_template"].format(page=page_num)
+        print(f"[{mode_label}][{segment}] Page {page_num}: {url}")
+        try:
+            resp = fetch_fn(url)
+            status = getattr(resp, "status", None)
+            html = decode_body(resp)
+            items, title, link_count = extract_from_html(html, segment)
+            print(
+                f"  -> HTTP {status} | Title: {title!r} | Links: {link_count} | Cars parsed: {len(items)}"
+            )
+
+            if page_num == 1:
+                diagnostics.append({
+                    "mode": mode_label,
+                    "segment": segment,
+                    "status": status,
+                    "title": title,
+                    "raw_links": link_count,
+                    "parsed": len(items),
+                })
+
+            new_count = 0
+            for item in items:
+                if item["model"] not in results:
+                    new_count += 1
+                results[item["model"]] = item
+
+            if new_count == 0:
+                break
+
+            time.sleep(1.5)
+        except Exception as e:
+            print(f"  -> Error on page {page_num}: {e}")
+            diagnostics.append({"mode": mode_label, "segment": segment, "error": str(e)})
+            break
 
 
 def scrape():
     results = {}
+    diagnostics = []
     sgt = timezone(timedelta(hours=8))
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        )
-        page = context.new_page()
-
-        # Skip heavy assets (images, media, fonts) to speed up multi-page scraping
-        page.route(
-            "**/*",
-            lambda route: route.abort()
-            if route.request.resource_type in ("image", "media", "font")
-            else route.continue_(),
-        )
-
+    # Pass 1: Fast HTTP with Chrome TLS impersonation
+    with FetcherSession(impersonate="chrome") as http_session:
         for feed in SEARCH_FEEDS:
-            segment = feed["segment"]
-            for page_num in range(1, MAX_PAGES + 1):
-                url = feed["url_template"].format(page=page_num)
-                print(f"[{segment}] Scraping page {page_num}: {url}")
+            fetch_segment(
+                lambda u: http_session.get(u, stealthy_headers=True),
+                feed,
+                results,
+                diagnostics,
+                "http",
+            )
 
-                try:
-                    page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                    try:
-                        page.wait_for_selector(
-                            'a[href*="/new-cars/info/"], a[href*="new_cars/newcars_overview"]',
-                            timeout=10000,
-                        )
-                    except Exception:
-                        print(f"[{segment}] No listings found on page {page_num}. Stopping.")
-                        break
-
-                    page.wait_for_timeout(1200)
-                    items = extract_cards(page)
-
-                    new_count = 0
-                    for item in items:
-                        min_p, max_p, wo_coe = parse_price(item["text"])
-                        if min_p and min_p >= 100000:
-                            if item["name"] not in results:
-                                new_count += 1
-                            results[item["name"]] = {
-                                "model": item["name"],
-                                "segment": segment,
-                                "price_min": min_p,
-                                "price_max": max_p,
-                                "incl_coe": not wo_coe,
-                                "url": item["href"],
-                            }
-
-                    print(f"[{segment}] Page {page_num}: {len(items)} cards read, {new_count} new models added.")
-
-                    # Stop when Sgcarmart runs out of pages or repeats the last page
-                    if new_count == 0:
-                        break
-
-                    page.wait_for_timeout(1200)
-
-                except Exception as e:
-                    print(f"[{segment}] Error on page {page_num}: {e}")
-                    break
-
-        browser.close()
+    # Pass 2: If HTTP got blocked or JS-rendered empty, retry with StealthySession + Cloudflare solver
+    if len(results) == 0:
+        print("HTTP pass returned 0 models. Switching to StealthySession (Cloudflare bypass)...")
+        with StealthySession(headless=True, solve_cloudflare=True) as browser_session:
+            for feed in SEARCH_FEEDS:
+                fetch_segment(
+                    lambda u: browser_session.fetch(u, network_idle=True),
+                    feed,
+                    results,
+                    diagnostics,
+                    "stealth",
+                )
 
     output = {
         "last_updated": datetime.now(sgt).strftime("%Y-%m-%d %H:%M SGT"),
         "count": len(results),
+        "diagnostics": diagnostics,
         "models": sorted(results.values(), key=lambda x: x["model"]),
     }
 
