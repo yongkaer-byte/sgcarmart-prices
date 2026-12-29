@@ -911,7 +911,7 @@
       <div class="mini-note">
         Paste one line per model/price from Sgcarmart or a Wearnes pricelist (example: <code>Range Rover Sport 3.0 S $581,888</code>). Matching trims will update locally as <strong>MANUAL</strong> edits.
       </div>
-      <textarea id="pasteInput" rows="9" placeholder="Range Rover Sport 3.0 S $581,888&#10;Defender 110 2.0 X-Dynamic SE PHEV $491,888&#10;Porsche Cayenne E-Hybrid $475,888 w/o COE"></textarea>
+      <textarea id="pasteInput" rows="9" placeholder="Range Rover Sport 3.0 S $581,888&#10;Defender 110 2.0 Trophy Edition 1 PHEV $495,888&#10;Porsche Cayenne E-Hybrid $487,788 w/o COE"></textarea>
       <div class="field-row">
         <button class="btn-gold" onclick="applySmartPaste()">Parse &amp; Apply Pasted Prices</button>
         <span class="mini-note" id="pasteStatus"></span>
@@ -1041,13 +1041,13 @@ const DEFAULT_ANCHORS = [
   {
     id: "rr_lwb_sv", group: "RANGE ROVER", make: "Land Rover", model: "Range Rover",
     trim: "3.0 LWB SV PHEV", pt: "PHEV", snapshotPrice: 1257888, inclCoe: true,
-    match: { familyTokens: ["land","rover","range","rover"], familyExclude: ["sport","velar","evoque"], trimRequired: ["sv"], trimForbidden: [], pick: "max" },
+    match: { familyTokens: ["land","rover","range","rover"], familyExclude: ["sport","velar","evoque"], trimRequired: ["sv"], trimForbidden: ["mhev"], pick: "max" },
     rivals: ["mb_maybach_gls", "bentley_bentayga", "aston_dbx", "rr_cullinan"]
   },
   {
-    id: "def_110_se", group: "DEFENDER", make: "Land Rover", model: "Defender 110",
-    trim: "2.0 X-Dynamic SE PHEV", pt: "PHEV", snapshotPrice: 491888, inclCoe: true,
-    match: { familyTokens: ["land","rover","defender","110"], familyExclude: ["130","90"], trimRequired: ["phev"], trimForbidden: ["hse","octa","trophy"], pick: "min" },
+    id: "def_110_trophy", group: "DEFENDER", make: "Land Rover", model: "Defender 110",
+    trim: "2.0 Trophy Edition 1 PHEV", pt: "PHEV", snapshotPrice: 495888, inclCoe: true,
+    match: { familyTokens: ["land","rover","defender","110"], familyExclude: ["130","90"], trimRequired: ["phev","trophy"], trimForbidden: ["octa"], pick: "max" },
     rivals: ["mb_gle", "bmw_x5", "volvo_xc90", "por_cayenne", "lexus_rx"]
   },
   {
@@ -1078,14 +1078,14 @@ const DEFAULT_ANCHORS = [
 
 const DEFAULT_RIVALS = {
   por_macan:     { id:"por_macan", make:"Porsche", name:"Macan", pt:"ICE", snapshotPrice:295000, inclCoe:false, match:{ familyTokens:["porsche","macan"], familyExclude:["electric"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  por_cayenne:   { id:"por_cayenne", make:"Porsche", name:"Cayenne", pt:"ICE", snapshotPrice:435000, inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["e-hybrid","coupe","gt"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  por_cayenne_e: { id:"por_cayenne_e", make:"Porsche", name:"Cayenne E-Hybrid", pt:"PHEV", snapshotPrice:488000, inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:[], trimRequired:["hybrid"], trimForbidden:[], pick:"min" } },
+  por_cayenne:   { id:"por_cayenne", make:"Porsche", name:"Cayenne", pt:"ICE", snapshotPrice:435000, inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["e-hybrid","electric","phev","plug-in","hybrid","coupe","gt"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  por_cayenne_e: { id:"por_cayenne_e", make:"Porsche", name:"Cayenne E-Hybrid", pt:"PHEV", snapshotPrice:487788, inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["electric","coupe","gt"], trimRequired:["phev"], trimForbidden:[], pick:"min" } },
   bmw_x3:        { id:"bmw_x3", make:"BMW", name:"X3 xDrive", pt:"MHEV", snapshotPrice:348888, inclCoe:true, match:{ familyTokens:["bmw","x3"], familyExclude:["ix3"], trimRequired:[], trimForbidden:[], pick:"min" } },
   bmw_x5:        { id:"bmw_x5", make:"BMW", name:"X5 xDrive40i", pt:"MHEV", snapshotPrice:518888, inclCoe:true, match:{ familyTokens:["bmw","x5"], familyExclude:["ix5"], trimRequired:[], trimForbidden:[], pick:"min" } },
   bmw_x6:        { id:"bmw_x6", make:"BMW", name:"X6 xDrive40i", pt:"MHEV", snapshotPrice:545888, inclCoe:true, match:{ familyTokens:["bmw","x6"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   bmw_x7:        { id:"bmw_x7", make:"BMW", name:"X7 xDrive40i", pt:"MHEV", snapshotPrice:648888, inclCoe:true, match:{ familyTokens:["bmw","x7"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   mb_glc:        { id:"mb_glc", make:"Mercedes-Benz", name:"GLC-Class", pt:"MHEV", snapshotPrice:368888, inclCoe:true, match:{ familyTokens:["mercedes","glc"], familyExclude:["coupe","amg"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gle:        { id:"mb_gle", make:"Mercedes-Benz", name:"GLE-Class", pt:"MHEV", snapshotPrice:478888, inclCoe:true, match:{ familyTokens:["mercedes","gle"], familyExclude:["coupe","amg"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_gle:        { id:"mb_gle", make:"Mercedes-Benz", name:"GLE-Class", pt:"MHEV", snapshotPrice:545888, inclCoe:true, match:{ familyTokens:["mercedes","gle"], familyExclude:["coupe","gle53","gle63","gle43","53","63","43","maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
   mb_gle_coupe:  { id:"mb_gle_coupe", make:"Mercedes-Benz", name:"GLE Coupe", pt:"MHEV", snapshotPrice:518888, inclCoe:true, match:{ familyTokens:["mercedes","gle","coupe"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   mb_gls:        { id:"mb_gls", make:"Mercedes-Benz", name:"GLS-Class", pt:"MHEV", snapshotPrice:618888, inclCoe:true, match:{ familyTokens:["mercedes","gls"], familyExclude:["maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
   mb_maybach_gls:{ id:"mb_maybach_gls", make:"Mercedes-Benz", name:"Maybach GLS", pt:"MHEV", snapshotPrice:998888, inclCoe:true, match:{ familyTokens:["mercedes","maybach","gls"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
@@ -1094,7 +1094,7 @@ const DEFAULT_RIVALS = {
   audi_q8:       { id:"audi_q8", make:"Audi", name:"Q8 Mild Hybrid", pt:"MHEV", snapshotPrice:498999, inclCoe:true, match:{ familyTokens:["audi","q8"], familyExclude:["rs","e-tron","sq8"], trimRequired:[], trimForbidden:[], pick:"min" } },
   volvo_xc60:    { id:"volvo_xc60", make:"Volvo", name:"XC60", pt:"MHEV", snapshotPrice:309000, inclCoe:true, match:{ familyTokens:["volvo","xc60"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   volvo_xc90:    { id:"volvo_xc90", make:"Volvo", name:"XC90", pt:"MHEV", snapshotPrice:419000, inclCoe:true, match:{ familyTokens:["volvo","xc90"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  lexus_rx:      { id:"lexus_rx", make:"Lexus", name:"RX Hybrid", pt:"MHEV", snapshotPrice:388888, inclCoe:true, match:{ familyTokens:["lexus","rx"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  lexus_rx:      { id:"lexus_rx", make:"Lexus", name:"RX Hybrid", pt:"MHEV", snapshotPrice:445800, inclCoe:true, match:{ familyTokens:["lexus","rx"], familyExclude:["phev","plug-in","450h+","450h"], trimRequired:[], trimForbidden:[], pick:"min" } },
   bentley_bentayga:{ id:"bentley_bentayga", make:"Bentley", name:"Bentayga", pt:"ICE", snapshotPrice:1180000, inclCoe:false, match:{ familyTokens:["bentley","bentayga"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   aston_dbx:     { id:"aston_dbx", make:"Aston Martin", name:"DBX707", pt:"ICE", snapshotPrice:1198000, inclCoe:false, match:{ familyTokens:["aston","martin","dbx"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   lambo_urus:    { id:"lambo_urus", make:"Lamborghini", name:"Urus SE", pt:"PHEV", snapshotPrice:1280000, inclCoe:false, match:{ familyTokens:["lamborghini","urus"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
@@ -1128,6 +1128,7 @@ let state = {
 
 let resolvedPrices = {}; // id -> { price, inclCoe, status:'live'|'manual'|'snapshot', matchType, scrapedModel, url }
 let ltaMakeIndex = {};   // normMake -> originalMakeKey
+let lastFilteredRaw = [];
 
 /* ===================== UTILITIES ===================== */
 function esc(str) {
@@ -2233,17 +2234,24 @@ function renderRawFeedTable(feedOverride) {
   const models = (feed && Array.isArray(feed.models)) ? feed.models : [];
   const q = (document.getElementById("rawSearchInput").value || "").trim().toLowerCase();
   const filtered = models.filter(m => !q || String(m.model || "").toLowerCase().includes(q));
+  lastFilteredRaw = filtered.slice(0, 200);
   document.getElementById("rawFeedCount").textContent = `${filtered.length} / ${models.length} items`;
 
-  document.getElementById("rawFeedBody").innerHTML = filtered.slice(0, 200).map((m, idx) => `
+  document.getElementById("rawFeedBody").innerHTML = lastFilteredRaw.map((m, idx) => `
     <tr>
       <td><div style="font-weight:600;">${esc(m.model)}</div></td>
       <td class="num">${fmtSgd(m.price_min)}</td>
       <td class="num">${fmtSgd(m.price_max)}</td>
       <td>${m.incl_coe === false ? "w/o COE" : "Incl."}</td>
       <td class="mini-note">${esc(m.segment || "")}</td>
-      <td class="num"><button class="btn-sm btn-gold" onclick='addFromFeed(${JSON.stringify(m.model)}, ${Number(m.price_min || 0)}, ${m.incl_coe !== false})'>+ Add</button></td>
+      <td class="num"><button class="btn-sm btn-gold" onclick="addFromFeedIdx(${idx})">+ Add</button></td>
     </tr>`).join("") || `<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--muted);">No items in prices.json.</td></tr>`;
+}
+
+function addFromFeedIdx(idx) {
+  const m = lastFilteredRaw[idx];
+  if (!m) return;
+  addFromFeed(m.model, Number(m.price_min || 0), m.incl_coe !== false);
 }
 
 function addFromFeed(modelName, price, inclCoe) {
@@ -2308,11 +2316,6 @@ function applySmartPaste() {
     const woCoe = /w\/o\s*coe|bef\.?\s*coe/i.test(line);
     const normLine = normalizeModelText(line);
 
-    const best = findBestMatch(
-      { match: { familyTokens: [], familyExclude: [], trimRequired: [], trimForbidden: [] } },
-      []
-    );
-    // Match against local items
     for (const item of allItems) {
       const targetName = normalizeModelText(`${item.make} ${item.model || item.name} ${item.trim || ""}`);
       const tokens = item.match ? [...item.match.familyTokens, ...(item.match.trimRequired || [])] : targetName.split(" ").slice(0, 2);
