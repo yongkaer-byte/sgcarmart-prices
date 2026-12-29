@@ -1,0 +1,2291 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLR Competitive Pricing & LTA Volume Studio — Singapore (Live Sgcarmart Sync)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#0B0D10',
+            surface: '#13171D',
+            surfaceHover: '#1A2029',
+            line: '#232A35',
+            gold: {
+              300: '#E8CFA0',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#A6823B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B0D10;
+      color: #E5E7EB;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(22, 27, 34, 0.96) 0%, rgba(15, 19, 24, 0.98) 100%);
+      border: 1px solid #232A35;
+    }
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.12);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A3342;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold-400/30 selection:text-gold-300">
+
+  <!-- ======================================================================= -->
+  <!-- TOP STICKY EXECUTIVE HEADER & LIVE COE TICKER                           -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <!-- Row 1: Brand Identity + Workspace Tabs + Live Feed Status & Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian font-bold text-sm shadow-lg shadow-gold-500/20">
+            JLR
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white leading-tight">
+              JLR Competitive Pricing &amp; LTA Volume Studio
+            </h1>
+            <p class="text-[11px] text-slate-400">
+              Singapore Executive Intelligence • Wearnes Automotive • Live Sgcarmart Feed
+            </p>
+          </div>
+        </div>
+
+        <!-- Workspace Switcher -->
+        <div class="flex items-center bg-surface border border-line rounded-xl p-1">
+          <button id="tabPricingBtn" onclick="switchWorkspace('pricing')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gold-500 text-obsidian shadow">
+            Pricing Studio (Sgcarmart)
+          </button>
+          <button id="tabLtaBtn" onclick="switchWorkspace('lta')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+            LTA Market Volume (M03)
+          </button>
+        </div>
+
+        <!-- Live Feed Status Pill + Quick Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openSyncModal('feed')" title="Click to inspect Live Feed & Raw Explorer"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface hover:bg-surfaceHover border border-line text-[11px] transition-colors">
+            <span id="feedStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="feedStatusText" class="text-slate-200 font-medium">Offline / Snapshot</span>
+            <span id="feedMatchBadge" class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-obsidian border border-line text-[10px] font-mono text-gold-300">0 / 0</span>
+          </button>
+
+          <button id="quickSyncBtn" onclick="fetchLiveFeed({ apply: true, silent: false })"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-gold-500 hover:from-emerald-400 hover:to-gold-400 text-obsidian text-xs font-semibold shadow-md shadow-emerald-500/15 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Sync Live Feed
+          </button>
+
+          <button onclick="openSyncModal('feed')"
+            class="px-3 py-1.5 rounded-xl bg-surface hover:bg-surfaceHover border border-gold-500/40 text-gold-300 text-xs font-medium transition-colors">
+            Sync &amp; Import
+          </button>
+
+          <button onclick="resetDefaults()"
+            class="px-2.5 py-1.5 rounded-xl bg-surface hover:bg-surfaceHover border border-line text-slate-400 hover:text-rose-300 text-xs font-medium transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Verified 23 Dec 2026 COE Ticker & OTR Normalizer -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line/70 text-xs">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span id="coeDateBadge" class="px-2 py-0.5 rounded-md bg-gold-500/15 border border-gold-500/35 text-gold-300 font-semibold text-[11px]">
+            23 Dec 2026 (2nd Bid)
+          </span>
+
+          <!-- Cat B Editable -->
+          <div class="flex items-center gap-1.5 bg-surface border border-line rounded-lg px-2 py-1">
+            <span class="text-slate-400 text-[11px] font-medium">Cat B:</span>
+            <span class="text-gold-400 font-mono">S$</span>
+            <input id="coeCatBInput" type="number" step="100" onchange="updateCoe('catB', this.value)"
+              class="w-20 bg-transparent text-white font-mono font-semibold tabular-nums focus:outline-none focus:text-gold-300" />
+            <span class="text-[10px] text-emerald-400 font-mono">▼38,988</span>
+          </div>
+
+          <!-- Cat E Editable -->
+          <div class="flex items-center gap-1.5 bg-surface border border-line rounded-lg px-2 py-1">
+            <span class="text-slate-400 text-[11px] font-medium">Cat E:</span>
+            <span class="text-gold-400 font-mono">S$</span>
+            <input id="coeCatEInput" type="number" step="100" onchange="updateCoe('catE', this.value)"
+              class="w-20 bg-transparent text-white font-mono font-semibold tabular-nums focus:outline-none focus:text-gold-300" />
+            <span class="text-[10px] text-emerald-400 font-mono">▼11,847</span>
+          </div>
+
+          <!-- Cat A Reference -->
+          <div class="hidden xl:flex items-center gap-1.5 bg-surface/60 border border-line/70 rounded-lg px-2 py-1 text-[11px]">
+            <span class="text-slate-400">Cat A:</span>
+            <span class="text-slate-200 font-mono font-semibold">S$115,001</span>
+            <span class="text-[10px] text-emerald-400 font-mono">▼13,789</span>
+          </div>
+
+          <button id="syncCoeBtn" onclick="syncLiveCoeFromDataGov()"
+            class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-line text-slate-300 hover:text-gold-300 text-[11px] font-medium transition-colors">
+            Sync Live COE (data.gov.sg)
+          </button>
+        </div>
+
+        <!-- OTR Normalizer Toggle -->
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-slate-400 hidden sm:inline">Price Basis:</span>
+          <div class="inline-flex bg-surface border border-line rounded-lg p-0.5 text-[11px]">
+            <button id="normOtrBtn" onclick="setPriceMode('otr')"
+              class="px-2.5 py-1 rounded-md font-semibold transition-all bg-gold-500/20 text-gold-300 border border-gold-500/40">
+              Est. OTR (Incl. Cat B)
+            </button>
+            <button id="normRawBtn" onclick="setPriceMode('raw')"
+              class="px-2.5 py-1 rounded-md font-medium transition-all text-slate-400 hover:text-white border border-transparent">
+              Sgcarmart Listed
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT CONTAINER                                                  -->
+  <!-- ======================================================================= -->
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ===================================================================== -->
+    <!-- WORKSPACE 1: PRICING STUDIO (SGCARMART)                               -->
+    <!-- ===================================================================== -->
+    <section id="workspacePricing" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- LEFT RAIL: WEARNES JLR ANCHORS (13 Active Trims) -->
+      <aside class="lg:col-span-4 xl:col-span-3 space-y-3">
+        <div class="panel rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-xs uppercase tracking-wider font-semibold text-gold-400">Wearnes JLR Anchors</h2>
+              <p class="text-[11px] text-slate-400">Active SG Lineup • Click to benchmark</p>
+            </div>
+            <button onclick="openAddJlrModal()"
+              class="px-2.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-[11px] font-semibold transition-colors">
+              + JLR Trim
+            </button>
+          </div>
+
+          <!-- Anchor List -->
+          <div id="jlrAnchorList" class="space-y-3 max-h-[calc(100vh-230px)] overflow-y-auto pr-1">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL: COMPETITIVE BENCHMARKING & CHARTS -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-5">
+
+        <!-- Active JLR Anchor Executive Card -->
+        <div class="panel rounded-2xl p-5 gold-glow">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="anchorHouseBadge" class="text-[11px] uppercase tracking-widest font-semibold text-gold-400"></span>
+                <span id="anchorPowertrainBadge" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"></span>
+                <span id="anchorTierBadge" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-obsidian text-slate-300 border border-line"></span>
+                <span id="anchorSourceBadge" class="px-2 py-0.5 rounded-md text-[10px] font-mono"></span>
+                <a id="anchorSgcarmartLink" href="https://www.sgcarmart.com/new-cars/listing/search?make=land-rover" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] text-gold-300 hover:underline inline-flex items-center gap-1">
+                  Sgcarmart ↗
+                </a>
+              </div>
+              <h2 id="anchorTitle" class="text-xl sm:text-2xl font-semibold text-white"></h2>
+              <p id="anchorSubtitle" class="text-xs text-slate-400"></p>
+            </div>
+
+            <!-- Inline Editable Anchor Price -->
+            <div class="bg-obsidian border border-gold-500/40 rounded-xl p-3.5 min-w-[230px]">
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400 mb-1">
+                <span>Anchor OTR Price</span>
+                <span id="anchorBasisLabel" class="text-gold-400">Incl. COE</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-gold-400 font-mono text-lg font-semibold">S$</span>
+                <input id="anchorPriceInput" type="number" step="1000" onchange="updateAnchorPriceInline(this.value)"
+                  class="w-full bg-transparent text-2xl font-bold font-mono text-white tabular-nums focus:outline-none focus:text-gold-300" />
+              </div>
+              <div class="flex items-center justify-between mt-1.5 text-[11px]">
+                <span id="anchorVsAvgDelta" class="text-slate-400"></span>
+                <span class="text-[10px] text-slate-500">Click price to edit</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter & Action Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-line/70">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-slate-400 text-[11px] font-medium">Powertrain:</span>
+              <div class="inline-flex bg-obsidian border border-line rounded-lg p-0.5 text-[11px]">
+                <button data-pt="all" onclick="setPtFilter('all')" class="pt-btn px-2.5 py-1 rounded-md font-semibold bg-gold-500/20 text-gold-300">All</button>
+                <button data-pt="exact" onclick="setPtFilter('exact')" class="pt-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">Exact Match</button>
+                <button data-pt="electrified" onclick="setPtFilter('electrified')" class="pt-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">Electrified</button>
+              </div>
+
+              <span class="text-slate-400 text-[11px] font-medium ml-1">Tier:</span>
+              <div class="inline-flex bg-obsidian border border-line rounded-lg p-0.5 text-[11px]">
+                <button data-tier="all" onclick="setTierFilter('all')" class="tier-btn px-2.5 py-1 rounded-md font-semibold bg-gold-500/20 text-gold-300">All Tiers</button>
+                <button data-tier="matched" onclick="setTierFilter('matched')" class="tier-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">Matched Tier</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openAddCompetitorModal()"
+                class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian text-xs font-semibold transition-colors">
+                + Add Competitor
+              </button>
+              <button onclick="exportShortlistCsv()"
+                class="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-line text-slate-300 text-xs font-medium transition-colors">
+                Export CSV
+              </button>
+              <button onclick="exportChartPng()"
+                class="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-line text-slate-300 text-xs font-medium transition-colors">
+                Export PNG
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Chart Card (3 Tabs) -->
+        <div class="panel rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 id="pricingChartTitle" class="text-sm font-semibold text-white">Price Ladder vs. Shortlisted Rivals</h3>
+              <p id="pricingChartSubtitle" class="text-xs text-slate-400">Champagne-gold bar highlights the active Wearnes JLR anchor</p>
+            </div>
+            <div class="inline-flex bg-obsidian border border-line rounded-xl p-1 text-xs">
+              <button data-chart="ladder" onclick="setPricingChartTab('ladder')"
+                class="chart-tab-btn px-3 py-1 rounded-lg font-semibold bg-gold-500 text-obsidian">
+                Price Ladder
+              </button>
+              <button data-chart="trend" onclick="setPricingChartTab('trend')"
+                class="chart-tab-btn px-3 py-1 rounded-lg text-slate-400 hover:text-white">
+                6-Month Trend
+              </button>
+              <button data-chart="scatter" onclick="setPricingChartTab('scatter')"
+                class="chart-tab-btn px-3 py-1 rounded-lg text-slate-400 hover:text-white">
+                Value Map (BHP)
+              </button>
+            </div>
+          </div>
+          <div class="relative h-[320px] sm:h-[360px] w-full">
+            <canvas id="pricingChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Competitor Shortlist Table -->
+        <div class="panel rounded-2xl overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-line flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Shortlisted Competitors</h3>
+              <p id="shortlistCountLabel" class="text-xs text-slate-400"></p>
+            </div>
+            <span class="text-[11px] text-slate-500">Click any rival's price to edit inline • × removes from this anchor's shortlist</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-obsidian/80 border-b border-line text-[10px] uppercase tracking-wider text-slate-400">
+                <tr>
+                  <th class="py-3 pl-5 pr-3">Competitor Model &amp; Dealer</th>
+                  <th class="py-3 px-2">Powertrain / BHP</th>
+                  <th class="py-3 px-2">Source</th>
+                  <th class="py-3 px-2 text-right">Listed Price</th>
+                  <th class="py-3 px-2 text-right">Normalized OTR</th>
+                  <th class="py-3 px-2 text-right">Delta vs JLR</th>
+                  <th class="py-3 pl-2 pr-4 text-right">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="competitorTableBody" class="divide-y divide-line/60">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- WORKSPACE 2: LTA MARKET VOLUME & SHARE (TABLE M03)                    -->
+    <!-- ===================================================================== -->
+    <section id="workspaceLta" class="hidden space-y-5">
+
+      <!-- LTA Controls Bar -->
+      <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-slate-400 mb-1">Period</span>
+            <div class="inline-flex bg-obsidian border border-line rounded-lg p-0.5">
+              <button data-period="monthly" onclick="setLtaPeriod('monthly')" class="lta-period-btn px-2.5 py-1 rounded-md font-semibold bg-gold-500 text-obsidian">Nov 2026</button>
+              <button data-period="q4" onclick="setLtaPeriod('q4')" class="lta-period-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">Q4 2026</button>
+              <button data-period="ytd" onclick="setLtaPeriod('ytd')" class="lta-period-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">YTD 2026</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-slate-400 mb-1">Body Type</span>
+            <div class="inline-flex bg-obsidian border border-line rounded-lg p-0.5">
+              <button data-body="all" onclick="setLtaBody('all')" class="lta-body-btn px-2.5 py-1 rounded-md font-semibold bg-gold-500/20 text-gold-300">All Luxury</button>
+              <button data-body="SUV" onclick="setLtaBody('SUV')" class="lta-body-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">SUV</button>
+              <button data-body="GT" onclick="setLtaBody('GT')" class="lta-body-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">Coupe / GT</button>
+            </div>
+          </div>
+
+          <div class="min-w-[200px]">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400 mb-1">
+              <span>PI Pressure Alert Threshold</span>
+              <span id="piThresholdLabel" class="font-mono text-gold-300 font-semibold">15%</span>
+            </div>
+            <input id="piThresholdSlider" type="range" min="5" max="45" step="1" value="15" oninput="setPiThreshold(this.value)"
+              class="w-full accent-gold-400 cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="ltaSourceNote" class="text-[11px] text-slate-400 hidden xl:inline"></span>
+          <button onclick="openLtaModal()"
+            class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian text-xs font-semibold transition-colors">
+            Import / Edit LTA M03 Data
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Executive KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="panel rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400">Total Luxury SUV/GT AMD Vol</p>
+          <p id="kpiTotalAmd" class="text-2xl font-bold text-white font-mono tabular-nums mt-1">—</p>
+          <p id="kpiTotalSub" class="text-[11px] text-slate-400 mt-1">Authorised Motor Dealers</p>
+        </div>
+        <div class="panel rounded-2xl p-4 border-gold-500/35">
+          <p class="text-[11px] uppercase tracking-wider text-gold-400">JLR (Wearnes) AMD Vol &amp; Share</p>
+          <p id="kpiJlrVol" class="text-2xl font-bold text-gold-300 font-mono tabular-nums mt-1">—</p>
+          <p id="kpiJlrShare" class="text-[11px] text-slate-400 mt-1">—</p>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400">High-PI Pressure Brands</p>
+          <p id="kpiPiCount" class="text-2xl font-bold text-rose-400 font-mono tabular-nums mt-1">—</p>
+          <p id="kpiPiSub" class="text-[11px] text-slate-400 mt-1">Exceeding threshold</p>
+        </div>
+        <div class="panel rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400">Electrified (EV + PHEV) Share</p>
+          <p id="kpiElecShare" class="text-2xl font-bold text-emerald-400 font-mono tabular-nums mt-1">—</p>
+          <p id="kpiElecSub" class="text-[11px] text-slate-400 mt-1">Across tracked luxury brands</p>
+        </div>
+      </div>
+
+      <!-- Chart 1: Price vs Volume Bubble Chart (Full Width) -->
+      <div class="panel rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Price vs. Volume Positioning (Live OTR Linked)</h3>
+            <p class="text-xs text-slate-400">X-Axis: Brand Average Normalized OTR Price from Pricing Studio • Y-Axis: AMD Registration Volume • Bubble Size: Total Brand Volume</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] text-gold-300 font-medium">JLR Highlighted in Gold</span>
+        </div>
+        <div class="relative h-[320px] w-full">
+          <canvas id="ltaBubbleCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Row: AMD vs PI Pressure + Powertrain Shift -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <!-- AMD vs PI Pressure & Watchlist -->
+        <div class="xl:col-span-6 panel rounded-2xl p-5 space-y-4">
+          <div>
+            <h3 class="text-sm font-semibold text-white">AMD vs. Parallel Importer (PI) Pressure</h3>
+            <p class="text-xs text-slate-400">Identifies luxury brands where grey-market PI units erode authorised dealer share</p>
+          </div>
+          <div class="relative h-[260px] w-full">
+            <canvas id="ltaAmdPiCanvas"></canvas>
+          </div>
+          <div class="bg-obsidian border border-line rounded-xl p-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-rose-400">High-PI Pressure Watchlist</span>
+              <span id="piWatchCount" class="text-[11px] font-mono text-slate-400"></span>
+            </div>
+            <div id="piWatchlistContainer" class="flex flex-wrap gap-2 text-xs">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Powertrain Shift Tracker -->
+        <div class="xl:col-span-6 panel rounded-2xl p-5 space-y-4">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Powertrain Shift Tracker (ICE vs MHEV vs PHEV vs EV)</h3>
+            <p class="text-xs text-slate-400">Monthly registration mix tracking electrification momentum across luxury brands</p>
+          </div>
+          <div class="relative h-[335px] w-full">
+            <canvas id="ltaPowertrainCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: LIVE FEED & SMART PASTE SYNC (2 TABS)                          -->
+  <!-- ======================================================================= -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="panel rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col border border-gold-500/40 overflow-hidden shadow-2xl">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-gold-300">Live Sgcarmart Feed &amp; Smart Paste Sync</h2>
+          <p class="text-xs text-slate-400">Auto-sync from GitHub Actions <code class="font-mono text-emerald-400">prices.json</code> or paste directly from Sgcarmart / Wearnes pricelists</p>
+        </div>
+        <button onclick="closeModal('syncModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfaceHover">✕</button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="px-5 pt-3 border-b border-line flex items-center gap-2 bg-obsidian/50">
+        <button id="syncTabFeedBtn" onclick="switchSyncTab('feed')"
+          class="px-4 py-2 text-xs font-semibold border-b-2 border-gold-400 text-gold-300">
+          1. Live GitHub Feed
+        </button>
+        <button id="syncTabPasteBtn" onclick="switchSyncTab('paste')"
+          class="px-4 py-2 text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white">
+          2. Smart Paste Sgcarmart / Pricelist
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 flex-1 overflow-y-auto space-y-4 text-xs">
+
+        <!-- TAB 1: LIVE GITHUB FEED -->
+        <div id="syncTabFeed" class="space-y-4">
+          <div class="bg-obsidian border border-line rounded-xl p-4 space-y-3">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1.5">GitHub Raw JSON Feed URL</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="feedUrlInput" type="url"
+                  class="flex-1 bg-surface border border-line rounded-xl px-3 py-2 font-mono text-xs text-slate-200 focus:outline-none focus:border-gold-400" />
+                <button onclick="fetchLiveFeed({ apply: false, silent: false })"
+                  class="px-3.5 py-2 rounded-xl bg-surface hover:bg-surfaceHover border border-gold-500/40 text-gold-300 font-semibold shrink-0">
+                  Fetch &amp; Preview
+                </button>
+                <button onclick="fetchLiveFeed({ apply: true, forceOverwrite: true, silent: false })"
+                  class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-gold-500 hover:from-emerald-400 hover:to-gold-400 text-obsidian font-semibold shrink-0">
+                  Fetch &amp; Apply Now
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-4">
+                <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+                  <input id="autoSyncCheckbox" type="checkbox" onchange="toggleSetting('autoSyncOnLoad', this.checked)" class="rounded border-line bg-surface accent-emerald-500" />
+                  <span>Auto-sync on load</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+                  <input id="overwriteManualCheckbox" type="checkbox" onchange="toggleSetting('overwriteManualEdits', this.checked)" class="rounded border-line bg-surface accent-gold-400" />
+                  <span>Overwrite manual edits on sync</span>
+                </label>
+              </div>
+              <span id="feedModalStatusMsg" class="text-[11px] text-slate-400"></span>
+            </div>
+          </div>
+
+          <!-- Empty Feed Diagnostic Banner -->
+          <div id="emptyFeedBanner" class="hidden bg-amber-500/10 border border-amber-500/40 rounded-xl p-3.5 text-amber-200 space-y-1">
+            <div class="font-semibold text-amber-300">Diagnostic: Connected to prices.json, but 0 models were returned.</div>
+            <p class="text-[11px] text-amber-200/90 leading-relaxed">
+              Your GitHub Action succeeded, but Sgcarmart's HTML selectors may have changed or been rate-limited. Check your repository's <strong>Actions</strong> log, verify <code>scrape_sgcarmart.py</code> selectors (e.g. <code>a[href*="/new-cars/info/"]</code>), and re-run the workflow. Meanwhile, you can use <strong>Tab 2: Smart Paste</strong>.
+            </p>
+          </div>
+
+          <!-- Match Diff Preview Table -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Matched Diff Preview</span>
+              <div class="flex items-center gap-2">
+                <span id="feedDiffSummary" class="font-mono text-gold-300">No preview loaded</span>
+                <button id="applyFeedDiffBtn" onclick="applySelectedFeedDiffs()" class="hidden px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold">
+                  Apply Checked Matches
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-line max-h-52 overflow-y-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="sticky top-0 bg-obsidian border-b border-line text-[10px] uppercase text-slate-400">
+                  <tr>
+                    <th class="py-2 pl-3 pr-2 w-8">Inc</th>
+                    <th class="py-2 px-2">Local Trim</th>
+                    <th class="py-2 px-2">Scraped Model</th>
+                    <th class="py-2 px-2 text-right">Current → Live</th>
+                    <th class="py-2 pl-2 pr-3 text-right">Delta</th>
+                  </tr>
+                </thead>
+                <tbody id="feedDiffTableBody" class="divide-y divide-line/60">
+                  <tr><td colspan="5" class="py-5 text-center text-slate-500">Click "Fetch &amp; Preview" to inspect matches from prices.json.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Raw Feed Explorer Table -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Raw Feed Explorer (All items in prices.json)</span>
+              <span id="rawFeedCountLabel" class="font-mono text-slate-400">0 items</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-line max-h-60 overflow-y-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="sticky top-0 bg-obsidian border-b border-line text-[10px] uppercase text-slate-400">
+                  <tr>
+                    <th class="py-2 pl-3 pr-2">Scraped Model</th>
+                    <th class="py-2 px-2 text-right">Price Min</th>
+                    <th class="py-2 px-2 text-right">Price Max</th>
+                    <th class="py-2 px-2 text-center">COE</th>
+                    <th class="py-2 px-2">Status</th>
+                    <th class="py-2 pl-2 pr-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="rawFeedTableBody" class="divide-y divide-line/60">
+                  <tr><td colspan="6" class="py-5 text-center text-slate-500">No feed items loaded yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SMART PASTE SYNC -->
+        <div id="syncTabPaste" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-obsidian border border-line rounded-xl p-3">
+            <span class="text-slate-300">Quick-launch Sgcarmart pages to copy latest prices:</span>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://m.sgcarmart.com/new_cars/adpage.php?DID=20" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-gold-500/40 text-gold-300">Wearnes JLR ↗</a>
+              <a href="https://www.sgcarmart.com/new-cars/listing/search?sort_by=price&order=desc&min_price=300000&vehicle_type=suv" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-line text-slate-300">Luxury SUVs ↗</a>
+              <a href="https://www.sgcarmart.com/new-cars/listing/search?sort_by=price&order=desc&min_price=300000&vehicle_type=coupe" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-line text-slate-300">Luxury GTs ↗</a>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1.5">
+              Paste copied Sgcarmart text or dealer pricelist (automatically ignores Past 6 mths, downpayment, OMV, ARF, loan, /yr)
+            </label>
+            <textarea id="pasteSyncTextarea" rows="5"
+              placeholder="Example:&#10;Range Rover Sport 3.0 S $570,888&#10;Porsche Cayenne Plug-in Hybrid $489,788 (w/o COE)"
+              class="w-full bg-obsidian border border-line rounded-xl p-3 font-mono text-xs text-slate-200 focus:outline-none focus:border-gold-400"></textarea>
+            <div class="flex items-center justify-between mt-2">
+              <span id="pasteParseInfo" class="text-slate-400 text-[11px]"></span>
+              <div class="flex gap-2">
+                <button onclick="parsePastedPrices()" class="px-3.5 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/40 text-gold-300 font-semibold">
+                  Parse &amp; Preview
+                </button>
+                <button id="applyPasteBtn" onclick="applyPastedDiffs()" class="hidden px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold">
+                  Apply Checked Updates
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-line max-h-56 overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 bg-obsidian border-b border-line text-[10px] uppercase text-slate-400">
+                <tr>
+                  <th class="py-2 pl-3 pr-2 w-8">Inc</th>
+                  <th class="py-2 px-2">Matched Vehicle</th>
+                  <th class="py-2 px-2 text-right">Current Price</th>
+                  <th class="py-2 px-2 text-right">Parsed Price</th>
+                  <th class="py-2 pl-2 pr-3 text-right">Delta</th>
+                </tr>
+              </thead>
+              <tbody id="pasteDiffBody" class="divide-y divide-line/60">
+                <tr><td colspan="5" class="py-5 text-center text-slate-500">Paste text above and click "Parse &amp; Preview".</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: ADD COMPETITOR (CATALOG SEARCH OR CUSTOM RIVAL)                -->
+  <!-- ======================================================================= -->
+  <div id="addCompetitorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="panel rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-gold-500/40 overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-gold-300">Add Competitor to Shortlist</h2>
+          <p class="text-xs text-slate-400">Select from the SG Luxury SUV &amp; GT catalog or add a custom rival</p>
+        </div>
+        <button onclick="closeModal('addCompetitorModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surfaceHover">✕</button>
+      </div>
+      <div class="p-5 flex-1 overflow-y-auto space-y-4 text-xs">
+        <input id="catalogSearchInput" type="text" oninput="renderCatalogSearchList()"
+          placeholder="Search brand, model, powertrain (e.g. Porsche Cayenne, BMW X5, PHEV)..."
+          class="w-full bg-obsidian border border-line rounded-xl px-3.5 py-2.5 text-slate-200 focus:outline-none focus:border-gold-400" />
+
+        <div id="catalogSearchList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+          <!-- Rendered via JS -->
+        </div>
+
+        <div class="pt-3 border-t border-line space-y-3">
+          <h3 class="text-[11px] uppercase tracking-wider font-semibold text-gold-400">+ Or Create Custom Competitor</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <input id="custBrand" type="text" placeholder="Brand (e.g. Porsche)" class="bg-obsidian border border-line rounded-lg px-2.5 py-2 text-slate-200" />
+            <input id="custModel" type="text" placeholder="Model (e.g. Cayenne GTS)" class="bg-obsidian border border-line rounded-lg px-2.5 py-2 text-slate-200" />
+            <input id="custTrim" type="text" placeholder="Trim (e.g. 4.0 V8)" class="bg-obsidian border border-line rounded-lg px-2.5 py-2 text-slate-200" />
+            <select id="custPt" class="bg-obsidian border border-line rounded-lg px-2.5 py-2 text-slate-200">
+              <option value="MHEV">MHEV</option>
+              <option value="PHEV">PHEV</option>
+              <option value="EV">EV</option>
+              <option value="Petrol">Petrol</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+            <input id="custHp" type="number" placeholder="BHP (e.g. 493)" class="bg-obsidian border border-line rounded-lg px-2.5 py-2 text-slate-200" />
+            <input id="custPrice" type="number" placeholder="Price SGD (e.g. 520000)" class="bg-obsidian border border-line rounded-lg px-2.5 py-2 text-slate-200" />
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 text-slate-300">
+              <input id="custInclCoe" type="checkbox" checked class="accent-gold-400" />
+              <span>Price includes COE</span>
+            </label>
+            <button onclick="addCustomCompetitor()" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian font-semibold">
+              Add Custom Rival
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: ADD JLR TRIM                                                   -->
+  <!-- ======================================================================= -->
+  <div id="addJlrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="panel rounded-2xl w-full max-w-md border border-gold-500/40 overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <h2 class="text-base font-semibold text-gold-300">Add Wearnes JLR Anchor Trim</h2>
+        <button onclick="closeModal('addJlrModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <select id="newJlrHouse" class="w-full bg-obsidian border border-line rounded-lg px-3 py-2 text-slate-200">
+          <option value="Range Rover">Range Rover</option>
+          <option value="Defender">Defender</option>
+          <option value="Jaguar">Jaguar</option>
+        </select>
+        <input id="newJlrModel" type="text" placeholder="Model (e.g. Range Rover Sport)" class="w-full bg-obsidian border border-line rounded-lg px-3 py-2 text-slate-200" />
+        <input id="newJlrTrim" type="text" placeholder="Trim (e.g. 3.0 Autobiography)" class="w-full bg-obsidian border border-line rounded-lg px-3 py-2 text-slate-200" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="newJlrPt" class="bg-obsidian border border-line rounded-lg px-3 py-2 text-slate-200">
+            <option value="MHEV">MHEV</option>
+            <option value="PHEV">PHEV</option>
+            <option value="EV">EV</option>
+            <option value="Petrol">Petrol</option>
+          </select>
+          <input id="newJlrHp" type="number" placeholder="BHP (e.g. 400)" class="bg-obsidian border border-line rounded-lg px-3 py-2 text-slate-200" />
+        </div>
+        <input id="newJlrPrice" type="number" placeholder="OTR Price Incl. COE (SGD)" class="w-full bg-obsidian border border-line rounded-lg px-3 py-2 text-slate-200" />
+        <button onclick="saveNewJlrTrim()" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian font-semibold">
+          Add JLR Anchor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: LTA M03 DATA IMPORTER & INLINE EDITOR                          -->
+  <!-- ======================================================================= -->
+  <div id="ltaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="panel rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col border border-gold-500/40 overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-gold-300">LTA Table M03 Data Importer &amp; Inline Editor</h2>
+          <p class="text-xs text-slate-400">Upload official LTA M03 CSV, fetch baseline from data.gov.sg, or edit Nov 2026 brand volumes inline</p>
+        </div>
+        <button onclick="closeModal('ltaModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-5 flex-1 overflow-y-auto space-y-4 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-obsidian border border-line rounded-xl p-3.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/40 text-gold-300 font-semibold cursor-pointer">
+              Upload LTA M03 CSV
+              <input type="file" accept=".csv" onchange="handleLtaCsvUpload(event)" class="hidden" />
+            </label>
+            <button onclick="fetchLtaBaselineFromDataGov()" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-line text-slate-200 font-medium">
+              Fetch Historical Baseline (data.gov.sg)
+            </button>
+          </div>
+          <span id="ltaModalStatus" class="text-slate-400 text-[11px]"></span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-line">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-obsidian border-b border-line text-[10px] uppercase text-slate-400">
+              <tr>
+                <th class="py-2.5 pl-3 pr-2">Brand (Nov 2026)</th>
+                <th class="py-2.5 px-2 text-right">AMD Units</th>
+                <th class="py-2.5 px-2 text-right">PI Units</th>
+                <th class="py-2.5 px-2 text-right">ICE/MHEV</th>
+                <th class="py-2.5 px-2 text-right">PHEV</th>
+                <th class="py-2.5 pl-2 pr-3 text-right">Full EV</th>
+              </tr>
+            </thead>
+            <tbody id="ltaEditorBody" class="divide-y divide-line/60">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-surface border border-gold-500/50 text-gold-300 text-xs font-medium shadow-2xl"></div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC                                                       -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & VERIFIED LATE-DEC 2026 MASTER DATASETS
+    // =========================================================================
+    const STORAGE_KEY = 'jlr_studio_v4_live_sync';
+    const DEFAULT_FEED_URL = 'https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/prices.json';
+    const MONTHS_6 = ['Jul 26', 'Aug 26', 'Sep 26', 'Oct 26', 'Nov 26', 'Dec 26'];
+
+    function makeTrend(decPrice, pctDelta = -0.02) {
+      const start = Math.round((decPrice / (1 + pctDelta)) / 100) * 100;
+      return MONTHS_6.map((_, i) => {
+        if (i === 5) return decPrice;
+        const p = i / 5;
+        const wave = Math.sin(i * 1.3) * (decPrice * 0.004);
+        return Math.round((start + (decPrice - start) * p + wave) / 100) * 100;
+      });
+    }
+
+    // 13 Active Wearnes Automotive JLR Anchors (No discontinued F-TYPE, Disco 5, Disco Sport, Defender 90)
+    const DEFAULT_JLR_ANCHORS = [
+      { id: 'jlr-evoque-s', house: 'Range Rover', model: 'Range Rover Evoque', trim: '1.5 S MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', hp: 160, price: 336888, inclCoe: true, rangeRole: 'min', matchKey: 'evoque', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-glc300', 'bmw-x3-20', 'audi-q5', 'lexus-nx350h', 'volvo-xc60-b5', 'por-macan-20'] },
+      { id: 'jlr-evoque-se', house: 'Range Rover', model: 'Range Rover Evoque', trim: '1.5 Dynamic SE MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', hp: 160, price: 350888, inclCoe: true, rangeRole: 'max', matchKey: 'evoque', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-glc-coupe', 'bmw-x3-20', 'audi-q5', 'por-macan-ev', 'volvo-xc60-phev'] },
+      { id: 'jlr-velar-30s', house: 'Range Rover', model: 'Range Rover Velar', trim: '3.0 S MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', hp: 400, price: 477888, inclCoe: true, rangeRole: 'min', matchKey: 'velar', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-glc43', 'bmw-x3-m50', 'por-macan-s', 'lexus-rx350h', 'mas-grecale-gt', 'volvo-xc90-b5'] },
+      { id: 'jlr-rrs-30s', house: 'Range Rover', model: 'Range Rover Sport', trim: '3.0 S MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', hp: 360, price: 570888, inclCoe: true, rangeRole: 'min', matchKey: 'range rover sport', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['por-cayenne', 'bmw-x5-40i', 'bmw-x6-40i', 'mb-gle450', 'audi-q8', 'lexus-rx500h'] },
+      { id: 'jlr-rrs-hse', house: 'Range Rover', model: 'Range Rover Sport', trim: '3.0 Dynamic HSE MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', hp: 400, price: 669888, inclCoe: true, rangeRole: 'max', matchKey: 'range rover sport', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['por-cayenne-phev', 'mb-gle53', 'bmw-x7-40i', 'audi-sq8', 'mas-grecale-trofeo', 'lot-eletre-r'] },
+      { id: 'jlr-rr-swb-hse', house: 'Range Rover', model: 'Range Rover', trim: '3.0 SWB HSE PHEV', powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 460, price: 853888, inclCoe: true, rangeRole: 'min', matchKey: 'range rover plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-gls450', 'mb-g500', 'bmw-x7-m60i', 'audi-rsq8', 'lexus-lx600'] },
+      { id: 'jlr-rr-swb-auto', house: 'Range Rover', model: 'Range Rover', trim: '3.0 SWB Autobiography PHEV', powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 550, price: 928888, inclCoe: true, rangeRole: 'mid', matchKey: 'range rover plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-g500', 'mb-g63', 'bmw-xm', 'am-dbx707', 'ben-bentayga'] },
+      { id: 'jlr-rr-lwb-sv', house: 'Range Rover', model: 'Range Rover', trim: '3.0 LWB SV PHEV', powertrain: 'PHEV', trimTier: 'Flagship Luxury SUV', hp: 550, price: 1257888, inclCoe: true, rangeRole: 'max', matchKey: 'range rover plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-maybach-gls', 'ben-bentayga', 'lam-urus-se', 'fer-purosangue'] },
+      { id: 'jlr-def110-se', house: 'Defender', model: 'Defender 110', trim: '2.0 X-Dynamic SE PHEV', powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', hp: 300, price: 491888, inclCoe: true, rangeRole: 'min', matchKey: 'defender 110 plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['volvo-xc90-b5', 'volvo-ex90', 'lexus-rx450h', 'bmw-x5-40i', 'audi-q7'] },
+      { id: 'jlr-def110-hse', house: 'Defender', model: 'Defender 110', trim: '2.0 X-Dynamic HSE PHEV', powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', hp: 300, price: 495888, inclCoe: true, rangeRole: 'max', matchKey: 'defender 110 plug-in', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['volvo-xc90-phev', 'lexus-rx450h', 'audi-q7', 'por-cayenne-phev', 'mb-gle450'] },
+      { id: 'jlr-def130-se', house: 'Defender', model: 'Defender 130', trim: '3.0 X-Dynamic SE MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', hp: 400, price: 532888, inclCoe: true, rangeRole: 'min', matchKey: 'defender 130', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['audi-q7', 'bmw-x7-40i', 'volvo-xc90-b5', 'volvo-ex90', 'mb-gls450'] },
+      { id: 'jlr-def110-octa', house: 'Defender', model: 'Defender 110', trim: 'OCTA / V8 MHEV', powertrain: 'MHEV', trimTier: 'Flagship Performance SUV', hp: 626, price: 968888, inclCoe: true, rangeRole: 'max', matchKey: 'defender 110 mild', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover', defaultCompetitors: ['mb-g63', 'mb-g500', 'bmw-xm', 'audi-rsq8', 'am-dbx707'] },
+      { id: 'jlr-fpace-phev', house: 'Jaguar', model: 'Jaguar F-PACE', trim: '2.0 R-Dynamic S PHEV (Promo)', powertrain: 'PHEV', trimTier: 'Entry Luxury SUV', hp: 404, price: 269999, inclCoe: true, rangeRole: 'min', matchKey: 'f-pace', url: 'https://www.sgcarmart.com/new-cars/listing/search?make=jaguar', defaultCompetitors: ['volvo-xc60-phev', 'mb-glc300', 'bmw-x3-20', 'audi-q5', 'lexus-nx350h'] }
+    ].map(a => ({ ...a, source: 'SNAPSHOT', lastSynced: 'Dec 2026', manualOverride: false, trend: makeTrend(a.price, -0.02) }));
+
+    // ~55 Active Luxury SUV & GT Competitors (Singapore Dec 2026)
+    const DEFAULT_CATALOG = [
+      // Porsche (w/o COE)
+      { id: 'por-macan-20', brand: 'Porsche', model: 'Macan', trim: '2.0 Base', powertrain: 'Petrol', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 265, price: 282488, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-macan-s', brand: 'Porsche', model: 'Macan', trim: 'S 2.9 V6', powertrain: 'Petrol', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 380, price: 365888, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-macan-ev', brand: 'Porsche', model: 'Macan Electric', trim: '4 EV', powertrain: 'EV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 408, price: 315888, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-cayenne', brand: 'Porsche', model: 'Cayenne', trim: '3.0 V6', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 353, price: 424988, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-cayenne-phev', brand: 'Porsche', model: 'Cayenne', trim: 'E-Hybrid PHEV', powertrain: 'PHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 470, price: 475988, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-cayenne-coupe', brand: 'Porsche', model: 'Cayenne Coupe', trim: 'E-Hybrid PHEV', powertrain: 'PHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 470, price: 492988, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-911-carrera', brand: 'Porsche', model: '911', trim: 'Carrera Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 394, price: 595888, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-911-gts', brand: 'Porsche', model: '911', trim: 'Carrera GTS T-Hybrid', powertrain: 'Hybrid', trimTier: 'Flagship GT', type: 'GT', hp: 541, price: 792888, inclCoe: false, dealer: 'Porsche Singapore' },
+      { id: 'por-panamera', brand: 'Porsche', model: 'Panamera', trim: '2.9 V6', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 353, price: 478888, inclCoe: false, dealer: 'Porsche Singapore' },
+      // Mercedes-Benz (Incl. COE)
+      { id: 'mb-glc300', brand: 'Mercedes-Benz', model: 'GLC 300', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 258, price: 378888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-glc-coupe', brand: 'Mercedes-Benz', model: 'GLC 300 Coupe', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 258, price: 398888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-glc43', brand: 'Mercedes-Benz', model: 'AMG GLC 43', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 421, price: 488888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-gle450', brand: 'Mercedes-Benz', model: 'GLE 450', trim: '4MATIC AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 548888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-gle53', brand: 'Mercedes-Benz', model: 'AMG GLE 53', trim: '4MATIC+ MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 435, price: 648888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-gls450', brand: 'Mercedes-Benz', model: 'GLS 450', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 381, price: 668888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-maybach-gls', brand: 'Mercedes-Benz', model: 'Maybach GLS 600', trim: '4MATIC MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 557, price: 1128888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-g500', brand: 'Mercedes-Benz', model: 'G 500', trim: 'AMG Line MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 449, price: 888888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-g63', brand: 'Mercedes-Benz', model: 'AMG G 63', trim: '4.0 V8 MHEV', powertrain: 'MHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 585, price: 1098888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      { id: 'mb-amg-gt', brand: 'Mercedes-Benz', model: 'AMG GT 63', trim: '4MATIC+ Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 585, price: 968888, inclCoe: true, dealer: 'Cycle & Carriage' },
+      // BMW (Incl. COE)
+      { id: 'bmw-x3-20', brand: 'BMW', model: 'X3', trim: '20 xDrive M Sport MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 208, price: 348888, inclCoe: true, dealer: 'Eurokars / PML' },
+      { id: 'bmw-x3-m50', brand: 'BMW', model: 'X3', trim: 'M50 xDrive MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 398, price: 468888, inclCoe: true, dealer: 'Eurokars / PML' },
+      { id: 'bmw-x5-40i', brand: 'BMW', model: 'X5', trim: 'xDrive40i M Sport MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 528888, inclCoe: true, dealer: 'Eurokars / PML' },
+      { id: 'bmw-x6-40i', brand: 'BMW', model: 'X6', trim: 'xDrive40i M Sport MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 381, price: 548888, inclCoe: true, dealer: 'Eurokars / PML' },
+      { id: 'bmw-x7-40i', brand: 'BMW', model: 'X7', trim: 'xDrive40i Pure Excellence MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 381, price: 638888, inclCoe: true, dealer: 'Eurokars / PML' },
+      { id: 'bmw-x7-m60i', brand: 'BMW', model: 'X7', trim: 'M60i xDrive MHEV', powertrain: 'MHEV', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 530, price: 788888, inclCoe: true, dealer: 'Eurokars / PML' },
+      { id: 'bmw-xm', brand: 'BMW', model: 'XM', trim: '4.4 V8 PHEV', powertrain: 'PHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 653, price: 968888, inclCoe: true, dealer: 'Eurokars / PML' },
+      { id: 'bmw-m8', brand: 'BMW', model: 'M8 Competition', trim: 'Gran Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 625, price: 868888, inclCoe: true, dealer: 'Eurokars / PML' },
+      // Audi (Incl. COE)
+      { id: 'audi-q5', brand: 'Audi', model: 'Q5', trim: '45 TFSI quattro MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 265, price: 338999, inclCoe: true, dealer: 'Audi Singapore' },
+      { id: 'audi-q7', brand: 'Audi', model: 'Q7', trim: '55 TFSI quattro MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 340, price: 488999, inclCoe: true, dealer: 'Audi Singapore' },
+      { id: 'audi-q8', brand: 'Audi', model: 'Q8', trim: '55 TFSI quattro MHEV', powertrain: 'MHEV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 340, price: 529999, inclCoe: true, dealer: 'Audi Singapore' },
+      { id: 'audi-sq8', brand: 'Audi', model: 'SQ8', trim: '4.0 TFSI quattro', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 507, price: 659999, inclCoe: true, dealer: 'Audi Singapore' },
+      { id: 'audi-rsq8', brand: 'Audi', model: 'RS Q8', trim: 'Performance 4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 640, price: 829999, inclCoe: true, dealer: 'Audi Singapore' },
+      { id: 'audi-etron-gt', brand: 'Audi', model: 'RS e-tron GT', trim: 'Performance EV', powertrain: 'EV', trimTier: 'Flagship GT', type: 'GT', hp: 912, price: 749999, inclCoe: true, dealer: 'Audi Singapore' },
+      // Lexus (Incl. COE)
+      { id: 'lexus-nx350h', brand: 'Lexus', model: 'NX 350h', trim: 'Executive Hybrid', powertrain: 'Hybrid', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 240, price: 325800, inclCoe: true, dealer: 'Borneo Motors' },
+      { id: 'lexus-rx350h', brand: 'Lexus', model: 'RX 350h', trim: 'Luxury Hybrid', powertrain: 'Hybrid', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 247, price: 428800, inclCoe: true, dealer: 'Borneo Motors' },
+      { id: 'lexus-rx450h', brand: 'Lexus', model: 'RX 450h+', trim: 'Luxury PHEV', powertrain: 'PHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 304, price: 478800, inclCoe: true, dealer: 'Borneo Motors' },
+      { id: 'lexus-rx500h', brand: 'Lexus', model: 'RX 500h', trim: 'F SPORT Performance Hybrid', powertrain: 'Hybrid', trimTier: 'Large Performance SUV', type: 'SUV', hp: 366, price: 518800, inclCoe: true, dealer: 'Borneo Motors' },
+      { id: 'lexus-lx600', brand: 'Lexus', model: 'LX 600', trim: 'VIP 3.5 V6', powertrain: 'Petrol', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 409, price: 788800, inclCoe: true, dealer: 'Borneo Motors' },
+      { id: 'lexus-lc500', brand: 'Lexus', model: 'LC 500', trim: '5.0 V8 Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 471, price: 668800, inclCoe: true, dealer: 'Borneo Motors' },
+      // Volvo (Incl. COE)
+      { id: 'volvo-xc60-b5', brand: 'Volvo', model: 'XC60', trim: 'B5 Plus MHEV', powertrain: 'MHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 249, price: 328000, inclCoe: true, dealer: 'Wearnes Automotive' },
+      { id: 'volvo-xc60-phev', brand: 'Volvo', model: 'XC60', trim: 'T8 Recharge PHEV', powertrain: 'PHEV', trimTier: 'Entry Luxury SUV', type: 'SUV', hp: 455, price: 388000, inclCoe: true, dealer: 'Wearnes Automotive' },
+      { id: 'volvo-xc90-b5', brand: 'Volvo', model: 'XC90', trim: 'B5 Ultra MHEV', powertrain: 'MHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 249, price: 438000, inclCoe: true, dealer: 'Wearnes Automotive' },
+      { id: 'volvo-xc90-phev', brand: 'Volvo', model: 'XC90', trim: 'T8 Recharge PHEV', powertrain: 'PHEV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 455, price: 488000, inclCoe: true, dealer: 'Wearnes Automotive' },
+      { id: 'volvo-ex90', brand: 'Volvo', model: 'EX90', trim: 'Twin Motor Ultra EV', powertrain: 'EV', trimTier: 'Large Luxury SUV', type: 'SUV', hp: 517, price: 498000, inclCoe: true, dealer: 'Wearnes Automotive' },
+      // Maserati (w/o COE)
+      { id: 'mas-grecale-gt', brand: 'Maserati', model: 'Grecale', trim: 'GT MHEV', powertrain: 'MHEV', trimTier: 'Mid-Size Luxury SUV', type: 'SUV', hp: 300, price: 328800, inclCoe: false, dealer: 'Tridente Automobili' },
+      { id: 'mas-grecale-trofeo', brand: 'Maserati', model: 'Grecale', trim: 'Trofeo 3.0 V6', powertrain: 'Petrol', trimTier: 'Large Performance SUV', type: 'SUV', hp: 530, price: 498800, inclCoe: false, dealer: 'Tridente Automobili' },
+      { id: 'mas-granturismo', brand: 'Maserati', model: 'GranTurismo', trim: 'Trofeo 3.0 V6', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 550, price: 788800, inclCoe: false, dealer: 'Tridente Automobili' },
+      // Aston Martin (w/o COE)
+      { id: 'am-dbx707', brand: 'Aston Martin', model: 'DBX707', trim: '4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 707, price: 980000, inclCoe: false, dealer: 'Wearnes Automotive' },
+      { id: 'am-vantage', brand: 'Aston Martin', model: 'Vantage', trim: '4.0 V8 Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 656, price: 880000, inclCoe: false, dealer: 'Wearnes Automotive' },
+      { id: 'am-db12', brand: 'Aston Martin', model: 'DB12', trim: '4.0 V8 Coupe', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 671, price: 1120000, inclCoe: false, dealer: 'Wearnes Automotive' },
+      // Bentley, Lamborghini, Ferrari, Lotus (w/o COE)
+      { id: 'ben-bentayga', brand: 'Bentley', model: 'Bentayga', trim: '4.0 V8', powertrain: 'Petrol', trimTier: 'Flagship Luxury SUV', type: 'SUV', hp: 542, price: 1098000, inclCoe: false, dealer: 'Wearnes Automotive' },
+      { id: 'ben-cont-gt', brand: 'Bentley', model: 'Continental GT', trim: 'Speed PHEV', powertrain: 'PHEV', trimTier: 'Flagship GT', type: 'GT', hp: 771, price: 1268000, inclCoe: false, dealer: 'Wearnes Automotive' },
+      { id: 'lam-urus-se', brand: 'Lamborghini', model: 'Urus SE', trim: '4.0 V8 PHEV', powertrain: 'PHEV', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 789, price: 1188000, inclCoe: false, dealer: 'EuroSports Auto' },
+      { id: 'fer-purosangue', brand: 'Ferrari', model: 'Purosangue', trim: '6.5 V12', powertrain: 'Petrol', trimTier: 'Flagship Performance SUV', type: 'SUV', hp: 715, price: 1750000, inclCoe: false, dealer: 'Ital Auto' },
+      { id: 'fer-roma', brand: 'Ferrari', model: 'Roma', trim: 'Spider 3.9 V8', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 612, price: 1098000, inclCoe: false, dealer: 'Ital Auto' },
+      { id: 'lot-eletre-r', brand: 'Lotus', model: 'Eletre', trim: 'R Dual Motor EV', powertrain: 'EV', trimTier: 'Large Performance SUV', type: 'SUV', hp: 905, price: 598000, inclCoe: false, dealer: 'Wearnes Automotive' },
+      { id: 'lot-emira', brand: 'Lotus', model: 'Emira', trim: '2.0 First Edition', powertrain: 'Petrol', trimTier: 'Flagship GT', type: 'GT', hp: 360, price: 448000, inclCoe: false, dealer: 'Wearnes Automotive' }
+    ].map(c => ({ ...c, source: 'SNAPSHOT', lastSynced: 'Dec 2026', manualOverride: false, url: '', trend: makeTrend(c.price, -0.015) }));
+
+    // LTA Table M03 Baseline Data (Monthly Nov 2026, Q4, YTD)
+    const DEFAULT_LTA_BRANDS = [
+      { brand: 'Land Rover', isJlr: true, body: 'SUV', amd: 38, pi: 2, ice: 16, phev: 22, ev: 0 },
+      { brand: 'Mercedes-Benz', isJlr: false, body: 'SUV', amd: 165, pi: 48, ice: 132, phev: 21, ev: 12 },
+      { brand: 'BMW', isJlr: false, body: 'SUV', amd: 152, pi: 18, ice: 108, phev: 16, ev: 28 },
+      { brand: 'Porsche', isJlr: false, body: 'SUV', amd: 62, pi: 14, ice: 28, phev: 19, ev: 15 },
+      { brand: 'Audi', isJlr: false, body: 'SUV', amd: 58, pi: 6, ice: 40, phev: 6, ev: 12 },
+      { brand: 'Lexus', isJlr: false, body: 'SUV', amd: 84, pi: 24, ice: 68, phev: 12, ev: 4 },
+      { brand: 'Volvo', isJlr: false, body: 'SUV', amd: 46, pi: 1, ice: 22, phev: 14, ev: 10 },
+      { brand: 'Lotus', isJlr: false, body: 'SUV', amd: 14, pi: 0, ice: 4, phev: 0, ev: 10 },
+      { brand: 'Maserati', isJlr: false, body: 'GT', amd: 11, pi: 2, ice: 9, phev: 0, ev: 2 },
+      { brand: 'Aston Martin', isJlr: false, body: 'GT', amd: 8, pi: 1, ice: 8, phev: 0, ev: 0 },
+      { brand: 'Bentley', isJlr: false, body: 'GT', amd: 7, pi: 2, ice: 4, phev: 3, ev: 0 },
+      { brand: 'Lamborghini', isJlr: false, body: 'SUV', amd: 9, pi: 3, ice: 3, phev: 6, ev: 0 },
+      { brand: 'Ferrari', isJlr: false, body: 'GT', amd: 10, pi: 1, ice: 7, phev: 3, ev: 0 }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    const state = {
+      workspace: 'pricing',
+      coeCatB: 90001,
+      coeCatE: 117042,
+      coeDateLabel: '23 Dec 2026 (2nd Bid)',
+      priceMode: 'otr', // 'otr' | 'raw'
+      activeAnchorId: 'jlr-rrs-30s',
+      ptFilter: 'all',
+      tierFilter: 'all',
+      pricingChartTab: 'ladder',
+      jlrAnchors: [],
+      catalog: [],
+      shortlists: {},
+      // Live Feed State
+      feedUrl: DEFAULT_FEED_URL,
+      autoSyncOnLoad: true,
+      overwriteManualEdits: false,
+      feedStatus: 'idle', // 'idle' | 'syncing' | 'synced' | 'partial' | 'error'
+      feedLastUpdated: 'Offline / Snapshot',
+      feedRawModels: [],
+      feedPendingDiffs: [],
+      feedMatchedCount: 0,
+      pastePendingDiffs: [],
+      // LTA State
+      ltaPeriod: 'monthly',
+      ltaBody: 'all',
+      piThreshold: 15,
+      ltaBrands: [],
+      ltaSourceNote: 'Baseline M03 Estimate (Upload CSV to overwrite)'
+    };
+
+    const charts = { pricing: null, bubble: null, amdPi: null, powertrain: null };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          Object.assign(state, saved);
+        }
+      } catch (e) {
+        console.warn('Could not load state:', e);
+      }
+      if (!state.jlrAnchors || !state.jlrAnchors.length) {
+        state.jlrAnchors = structuredClone(DEFAULT_JLR_ANCHORS);
+      }
+      if (!state.catalog || !state.catalog.length) {
+        state.catalog = structuredClone(DEFAULT_CATALOG);
+      }
+      if (!state.shortlists || !Object.keys(state.shortlists).length) {
+        state.shortlists = {};
+        state.jlrAnchors.forEach(a => { state.shortlists[a.id] = [...(a.defaultCompetitors || [])]; });
+      }
+      if (!state.ltaBrands || !state.ltaBrands.length) {
+        state.ltaBrands = structuredClone(DEFAULT_LTA_BRANDS);
+      }
+      if (!state.feedUrl) state.feedUrl = DEFAULT_FEED_URL;
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          coeCatB: state.coeCatB,
+          coeCatE: state.coeCatE,
+          coeDateLabel: state.coeDateLabel,
+          priceMode: state.priceMode,
+          activeAnchorId: state.activeAnchorId,
+          jlrAnchors: state.jlrAnchors,
+          catalog: state.catalog,
+          shortlists: state.shortlists,
+          feedUrl: state.feedUrl,
+          autoSyncOnLoad: state.autoSyncOnLoad,
+          overwriteManualEdits: state.overwriteManualEdits,
+          ltaBrands: state.ltaBrands,
+          ltaSourceNote: state.ltaSourceNote,
+          piThreshold: state.piThreshold
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function resetDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      state.coeCatB = 90001;
+      state.coeCatE = 117042;
+      state.coeDateLabel = '23 Dec 2026 (2nd Bid)';
+      state.jlrAnchors = structuredClone(DEFAULT_JLR_ANCHORS);
+      state.catalog = structuredClone(DEFAULT_CATALOG);
+      state.shortlists = {};
+      state.jlrAnchors.forEach(a => { state.shortlists[a.id] = [...(a.defaultCompetitors || [])]; });
+      state.activeAnchorId = 'jlr-rrs-30s';
+      state.feedUrl = DEFAULT_FEED_URL;
+      state.autoSyncOnLoad = true;
+      state.overwriteManualEdits = false;
+      state.ltaBrands = structuredClone(DEFAULT_LTA_BRANDS);
+      state.ltaSourceNote = 'Baseline M03 Estimate (Upload CSV to overwrite)';
+      saveState();
+      renderAll();
+      showToast('Reset to verified Dec 2026 defaults');
+    }
+
+    // =========================================================================
+    // 3. UTILITIES & FORMATTING
+    // =========================================================================
+    function formatSGD(val) {
+      if (val == null || isNaN(val)) return '—';
+      return 'S$' + Math.round(Number(val)).toLocaleString('en-SG');
+    }
+
+    function getDisplayPrice(item) {
+      if (!item) return 0;
+      if (state.priceMode === 'otr' && !item.inclCoe) {
+        return Number(item.price) + Number(state.coeCatB);
+      }
+      return Number(item.price);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 4. LIVE GITHUB RAW FEED AUTO-SYNC & SMART MATCHING ENGINE
+    // =========================================================================
+    function normalizeName(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/land rover\s+range rover/g, 'range rover')
+        .replace(/mercedes-benz/g, 'mercedes')
+        .replace(/plug-in hybrid/g, 'phev')
+        .replace(/mild hybrid/g, 'mhev')
+        .replace(/e-hybrid/g, 'phev')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function parseIncomingFeedJson(data) {
+      let lastUpdated = 'Unknown';
+      let rawList = [];
+
+      if (Array.isArray(data)) {
+        rawList = data;
+      } else if (data && typeof data === 'object') {
+        lastUpdated = data.last_updated || data.updatedAt || data.timestamp || 'Live';
+        if (Array.isArray(data.models)) rawList = data.models;
+        else if (Array.isArray(data.items)) rawList = data.items;
+        else if (Array.isArray(data.data)) rawList = data.data;
+      }
+
+      return {
+        lastUpdated,
+        models: rawList.map((m, idx) => {
+          const pMin = Number(m.price_min ?? m.price ?? m.minPrice ?? 0);
+          const pMax = Number(m.price_max ?? m.maxPrice ?? pMin);
+          const inclCoe = typeof m.incl_coe === 'boolean' ? m.incl_coe : (typeof m.inclCoe === 'boolean' ? m.inclCoe : true);
+          return {
+            _idx: idx,
+            model: m.model || `${m.brand || ''} ${m.name || ''}`.trim() || 'Unknown Model',
+            price_min: pMin,
+            price_max: pMax || pMin,
+            incl_coe: inclCoe,
+            url: m.url || ''
+          };
+        }).filter(m => m.price_min >= 50000)
+      };
+    }
+
+    function matchFeedToLocal(feedModels) {
+      const diffs = [];
+      const matchedFeedIndices = new Set();
+
+      // Helper to score similarity between a local item and a scraped feed model
+      function findBestFeedEntry(localText, matchKey) {
+        const normLocal = normalizeName(localText);
+        const normKey = matchKey ? normalizeName(matchKey) : '';
+        let best = null;
+        let bestScore = 0;
+
+        feedModels.forEach(fm => {
+          const normFeed = normalizeName(fm.model);
+          let score = 0;
+          if (normKey && normFeed.includes(normKey)) score += 60;
+          if (normFeed === normLocal) score += 100;
+          else if (normFeed.includes(normLocal) || normLocal.includes(normFeed)) score += 50;
+
+          // Token overlap
+          const localTokens = normLocal.split(' ').filter(t => t.length > 1);
+          const feedTokens = new Set(normFeed.split(' ').filter(t => t.length > 1));
+          let overlap = 0;
+          localTokens.forEach(t => { if (feedTokens.has(t)) overlap++; });
+          if (localTokens.length > 0) {
+            score += (overlap / localTokens.length) * 40;
+          }
+
+          if (score > bestScore && score >= 55) {
+            bestScore = score;
+            best = fm;
+          }
+        });
+        return best;
+      }
+
+      // 1. Match JLR Anchors
+      state.jlrAnchors.forEach(anchor => {
+        const fm = findBestFeedEntry(`${anchor.model} ${anchor.trim}`, anchor.matchKey);
+        if (fm) {
+          matchedFeedIndices.add(fm._idx);
+          let targetPrice = fm.price_min;
+          if (anchor.rangeRole === 'max' && fm.price_max > fm.price_min) {
+            targetPrice = fm.price_max;
+          } else if (anchor.rangeRole === 'mid' && fm.price_max > fm.price_min) {
+            targetPrice = Math.round((fm.price_min + fm.price_max) / 2);
+          }
+          diffs.push({
+            id: anchor.id,
+            isAnchor: true,
+            localName: `${anchor.model} ${anchor.trim}`,
+            scrapedModel: fm.model,
+            oldPrice: anchor.price,
+            newPrice: targetPrice,
+            inclCoe: fm.incl_coe,
+            url: fm.url,
+            manualOverride: anchor.manualOverride,
+            checked: !anchor.manualOverride || state.overwriteManualEdits
+          });
+        }
+      });
+
+      // 2. Match Catalog Competitors
+      state.catalog.forEach(comp => {
+        const fm = findBestFeedEntry(`${comp.brand} ${comp.model} ${comp.trim}`, `${comp.brand} ${comp.model}`);
+        if (fm) {
+          matchedFeedIndices.add(fm._idx);
+          diffs.push({
+            id: comp.id,
+            isAnchor: false,
+            localName: `${comp.brand} ${comp.model} ${comp.trim}`,
+            scrapedModel: fm.model,
+            oldPrice: comp.price,
+            newPrice: fm.price_min,
+            inclCoe: fm.incl_coe,
+            url: fm.url,
+            manualOverride: comp.manualOverride,
+            checked: !comp.manualOverride || state.overwriteManualEdits
+          });
+        }
+      });
+
+      return { diffs, matchedFeedIndices };
+    }
+
+    async function fetchLiveFeed({ apply = false, forceOverwrite = false, silent = false } = {}) {
+      const urlInput = document.getElementById('feedUrlInput');
+      const url = (urlInput && urlInput.value.trim()) ? urlInput.value.trim() : state.feedUrl;
+      state.feedUrl = url;
+      state.feedStatus = 'syncing';
+      updateFeedHeaderStatus();
+
+      const modalMsg = document.getElementById('feedModalStatusMsg');
+      if (modalMsg) modalMsg.innerHTML = '<span class="text-gold-300">Fetching live prices.json...</span>';
+
+      try {
+        let res;
+        try {
+          res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now());
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } catch (firstErr) {
+          res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        }
+
+        const json = await res.json();
+        const parsed = parseIncomingFeedJson(json);
+        state.feedLastUpdated = parsed.lastUpdated;
+        state.feedRawModels = parsed.models;
+
+        const { diffs, matchedFeedIndices } = matchFeedToLocal(parsed.models);
+        state.feedPendingDiffs = diffs;
+        state.feedMatchedCount = diffs.length;
+
+        const emptyBanner = document.getElementById('emptyFeedBanner');
+        if (emptyBanner) emptyBanner.classList.toggle('hidden', parsed.models.length > 0);
+
+        if (parsed.models.length === 0) {
+          state.feedStatus = 'partial';
+          if (modalMsg) modalMsg.innerHTML = `<span class="text-amber-400">Connected (${parsed.lastUpdated}) — 0 models in feed.</span>`;
+        } else {
+          state.feedStatus = diffs.length > 0 ? 'synced' : 'partial';
+          if (modalMsg) modalMsg.innerHTML = `<span class="text-emerald-400">Fetched ${parsed.models.length} models (${diffs.length} matched).</span>`;
+        }
+
+        if (apply && diffs.length > 0) {
+          applyFeedDiffList(diffs, forceOverwrite);
+          if (!silent) showToast(`Live Feed synced: ${diffs.length} trims updated (${parsed.lastUpdated})`);
+        } else if (!silent) {
+          showToast(parsed.models.length ? `Previewed ${parsed.models.length} models from live feed` : 'Connected, but prices.json has 0 models');
+        }
+
+        renderFeedModalTables(matchedFeedIndices);
+        updateFeedHeaderStatus();
+        saveState();
+      } catch (err) {
+        state.feedStatus = 'error';
+        updateFeedHeaderStatus();
+        if (modalMsg) modalMsg.innerHTML = `<span class="text-rose-400">Fetch error: ${err.message}</span>`;
+        if (!silent) showToast('Failed to fetch Live Feed URL');
+      }
+    }
+
+    function applyFeedDiffList(diffs, forceOverwrite = false) {
+      let applied = 0;
+      diffs.forEach(d => {
+        if (!forceOverwrite && !d.checked) return;
+        const list = d.isAnchor ? state.jlrAnchors : state.catalog;
+        const target = list.find(x => x.id === d.id);
+        if (!target) return;
+        target.price = d.newPrice;
+        target.inclCoe = d.inclCoe;
+        if (d.url) target.url = d.url;
+        target.source = 'LIVE';
+        target.lastSynced = state.feedLastUpdated;
+        target.manualOverride = false;
+        if (Array.isArray(target.trend) && target.trend.length) {
+          target.trend[target.trend.length - 1] = d.newPrice;
+        }
+        applied++;
+      });
+      saveState();
+      renderAll();
+      return applied;
+    }
+
+    function applySelectedFeedDiffs() {
+      const count = applyFeedDiffList(state.feedPendingDiffs, false);
+      showToast(`Applied ${count} live price updates`);
+      closeModal('syncModal');
+    }
+
+    function updateFeedHeaderStatus() {
+      const dot = document.getElementById('feedStatusDot');
+      const txt = document.getElementById('feedStatusText');
+      const badge = document.getElementById('feedMatchBadge');
+      if (!dot || !txt) return;
+
+      if (state.feedStatus === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-gold-400 animate-pulse';
+        txt.textContent = 'Syncing feed...';
+      } else if (state.feedStatus === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        txt.textContent = `Feed: ${state.feedLastUpdated}`;
+      } else if (state.feedStatus === 'partial') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = `Feed: ${state.feedLastUpdated}`;
+      } else if (state.feedStatus === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        txt.textContent = 'Feed Error (Offline)';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        txt.textContent = 'Offline / Snapshot';
+      }
+
+      if (badge) {
+        badge.textContent = `${state.feedMatchedCount} matched / ${state.feedRawModels.length} in feed`;
+      }
+    }
+
+    function renderFeedModalTables(matchedIndices = new Set()) {
+      const diffBody = document.getElementById('feedDiffTableBody');
+      const diffSummary = document.getElementById('feedDiffSummary');
+      const applyBtn = document.getElementById('applyFeedDiffBtn');
+
+      if (!state.feedPendingDiffs.length) {
+        diffSummary.textContent = '0 matched trims';
+        applyBtn.classList.add('hidden');
+        diffBody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-slate-500">No matching trims found in the current feed.</td></tr>';
+      } else {
+        diffSummary.textContent = `${state.feedPendingDiffs.length} matched trims`;
+        applyBtn.classList.remove('hidden');
+        diffBody.innerHTML = state.feedPendingDiffs.map((d, idx) => {
+          const delta = d.newPrice - d.oldPrice;
+          const cls = delta === 0 ? 'text-slate-400' : delta > 0 ? 'text-amber-400' : 'text-emerald-400';
+          return `
+            <tr class="hover:bg-surfaceHover/50">
+              <td class="py-2 pl-3 pr-2"><input type="checkbox" ${d.checked ? 'checked' : ''} onchange="state.feedPendingDiffs[${idx}].checked = this.checked" class="accent-emerald-500" /></td>
+              <td class="py-2 px-2 font-medium text-slate-200">${d.localName} ${d.manualOverride ? '<span class="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300">MANUAL</span>' : ''}</td>
+              <td class="py-2 px-2 text-slate-400">${d.scrapedModel}</td>
+              <td class="py-2 px-2 text-right font-mono tabular-nums">${formatSGD(d.oldPrice)} → <span class="text-white font-semibold">${formatSGD(d.newPrice)}</span></td>
+              <td class="py-2 pl-2 pr-3 text-right font-mono font-semibold tabular-nums ${cls}">${delta === 0 ? 'No change' : (delta > 0 ? '+' : '') + formatSGD(delta)}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      const rawBody = document.getElementById('rawFeedTableBody');
+      document.getElementById('rawFeedCountLabel').textContent = `${state.feedRawModels.length} items`;
+      if (!state.feedRawModels.length) {
+        rawBody.innerHTML = '<tr><td colspan="6" class="py-5 text-center text-slate-500">No items in prices.json.</td></tr>';
+      } else {
+        rawBody.innerHTML = state.feedRawModels.map(fm => {
+          const isMatched = matchedIndices.has(fm._idx);
+          return `
+            <tr class="hover:bg-surfaceHover/50">
+              <td class="py-2 pl-3 pr-2 font-medium text-slate-200">
+                ${fm.url ? `<a href="${fm.url}" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 underline decoration-line">${fm.model} ↗</a>` : fm.model}
+              </td>
+              <td class="py-2 px-2 text-right font-mono tabular-nums text-white">${formatSGD(fm.price_min)}</td>
+              <td class="py-2 px-2 text-right font-mono tabular-nums text-slate-400">${formatSGD(fm.price_max)}</td>
+              <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] ${fm.incl_coe ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'}">${fm.incl_coe ? 'Incl. COE' : 'w/o COE'}</span></td>
+              <td class="py-2 px-2">${isMatched ? '<span class="text-emerald-400 font-semibold">Matched</span>' : '<span class="text-slate-500">Unmatched</span>'}</td>
+              <td class="py-2 pl-2 pr-3 text-right">
+                ${isMatched ? '<span class="text-slate-600">—</span>' : `<button onclick="addFeedItemToCatalog(${fm._idx})" class="px-2 py-1 rounded bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 font-semibold">+ Add to Catalog</button>`}
+              </td>
+            </tr>`;
+        }).join('');
+      }
+    }
+
+    function addFeedItemToCatalog(idx) {
+      const fm = state.feedRawModels.find(x => x._idx === idx);
+      if (!fm) return;
+      const parts = fm.model.split(' ');
+      const brand = parts[0] || 'Luxury';
+      const model = parts.slice(1).join(' ') || fm.model;
+      const newId = 'feed-' + Date.now();
+      const newItem = {
+        id: newId,
+        brand,
+        model,
+        trim: 'Live Feed',
+        powertrain: /ev|electric/i.test(fm.model) ? 'EV' : /plug-in|phev/i.test(fm.model) ? 'PHEV' : /mild|mhev/i.test(fm.model) ? 'MHEV' : 'Petrol',
+        trimTier: 'Large Performance SUV',
+        type: /coupe|gt|spider/i.test(fm.model) ? 'GT' : 'SUV',
+        hp: 380,
+        price: fm.price_min,
+        inclCoe: fm.incl_coe,
+        dealer: 'Sgcarmart Live',
+        source: 'LIVE',
+        lastSynced: state.feedLastUpdated,
+        manualOverride: false,
+        url: fm.url || '',
+        trend: makeTrend(fm.price_min, -0.01)
+      };
+      state.catalog.push(newItem);
+      const shortlist = state.shortlists[state.activeAnchorId] || [];
+      if (!shortlist.includes(newId)) shortlist.push(newId);
+      state.shortlists[state.activeAnchorId] = shortlist;
+      saveState();
+      renderAll();
+      showToast(`Added ${fm.model} to catalog & active shortlist`);
+    }
+
+    // =========================================================================
+    // 5. SMART PASTE PARSER (IGNORES PAST 6 MTHS, OMV, ARF, LOAN, ETC.)
+    // =========================================================================
+    function parsePastedPrices() {
+      const text = document.getElementById('pasteSyncTextarea').value || '';
+      const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const ignoreRe = /past\s*6\s*mth|downpayment|\/mth|\bmth\b|\bomv\b|\barf\b|\/yr|depreciation|\bloan\b|installment/i;
+      const diffs = [];
+
+      lines.forEach(line => {
+        if (ignoreRe.test(line)) return;
+        const priceMatches = [...line.matchAll(/\$\s?(\d{2,3},\d{3})/g)].map(m => Number(m[1].replace(/,/g, ''))).filter(p => p >= 150000);
+        if (!priceMatches.length) return;
+        const newPrice = priceMatches[0];
+        const woCoe = /w\/o\s*coe/i.test(line);
+        const normLine = normalizeName(line);
+
+        let best = null;
+        let isAnchor = true;
+        let bestScore = 0;
+
+        const checkList = (arr, anchorFlag) => {
+          arr.forEach(item => {
+            const label = anchorFlag ? `${item.model} ${item.trim}` : `${item.brand} ${item.model} ${item.trim}`;
+            const tokens = normalizeName(label).split(' ').filter(t => t.length > 1);
+            let hits = 0;
+            tokens.forEach(t => { if (normLine.includes(t)) hits++; });
+            const score = tokens.length ? hits / tokens.length : 0;
+            if (score > bestScore && score >= 0.45) {
+              bestScore = score;
+              best = item;
+              isAnchor = anchorFlag;
+            }
+          });
+        };
+        checkList(state.jlrAnchors, true);
+        checkList(state.catalog, false);
+
+        if (best) {
+          diffs.push({
+            id: best.id,
+            isAnchor,
+            label: isAnchor ? `${best.model} ${best.trim}` : `${best.brand} ${best.model} ${best.trim}`,
+            oldPrice: best.price,
+            newPrice,
+            woCoe,
+            checked: true
+          });
+        }
+      });
+
+      state.pastePendingDiffs = diffs;
+      document.getElementById('pasteParseInfo').textContent = `Parsed ${diffs.length} matching vehicle(s)`;
+      document.getElementById('applyPasteBtn').classList.toggle('hidden', diffs.length === 0);
+
+      const tbody = document.getElementById('pasteDiffBody');
+      if (!diffs.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-slate-500">No matches found. Format lines as: Model Trim $Price</td></tr>';
+      } else {
+        tbody.innerHTML = diffs.map((d, idx) => {
+          const delta = d.newPrice - d.oldPrice;
+          const cls = delta === 0 ? 'text-slate-400' : delta > 0 ? 'text-amber-400' : 'text-emerald-400';
+          return `
+            <tr class="hover:bg-surfaceHover/50">
+              <td class="py-2 pl-3 pr-2"><input type="checkbox" checked onchange="state.pastePendingDiffs[${idx}].checked = this.checked" class="accent-emerald-500" /></td>
+              <td class="py-2 px-2 font-medium text-slate-200">${d.label}</td>
+              <td class="py-2 px-2 text-right font-mono text-slate-400">${formatSGD(d.oldPrice)}</td>
+              <td class="py-2 px-2 text-right font-mono font-semibold text-white">${formatSGD(d.newPrice)}</td>
+              <td class="py-2 pl-2 pr-3 text-right font-mono font-semibold ${cls}">${delta === 0 ? 'No change' : (delta > 0 ? '+' : '') + formatSGD(delta)}</td>
+            </tr>`;
+        }).join('');
+      }
+    }
+
+    function applyPastedDiffs() {
+      let applied = 0;
+      state.pastePendingDiffs.forEach(d => {
+        if (!d.checked) return;
+        const list = d.isAnchor ? state.jlrAnchors : state.catalog;
+        const target = list.find(x => x.id === d.id);
+        if (!target) return;
+        target.price = d.newPrice;
+        if (d.woCoe) target.inclCoe = false;
+        target.source = 'PASTE';
+        target.lastSynced = 'Pasted';
+        target.manualOverride = true;
+        if (Array.isArray(target.trend) && target.trend.length) target.trend[target.trend.length - 1] = d.newPrice;
+        applied++;
+      });
+      saveState();
+      renderAll();
+      closeModal('syncModal');
+      showToast(`Applied ${applied} pasted price update(s)`);
+    }
+
+    // =========================================================================
+    // 6. COE SYNC (data.gov.sg) & CONTROLS
+    // =========================================================================
+    async function syncLiveCoeFromDataGov() {
+      const btn = document.getElementById('syncCoeBtn');
+      btn.textContent = 'Syncing COE...';
+      try {
+        const res = await fetch('https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&limit=10&sort=_id%20desc');
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        const recs = data?.result?.records || [];
+        const catB = recs.find(r => r.vehicle_class === 'Category B');
+        const catE = recs.find(r => r.vehicle_class === 'Category E');
+        if (catB) state.coeCatB = Number(catB.premium);
+        if (catE) state.coeCatE = Number(catE.premium);
+        if (catB?.month) state.coeDateLabel = `${catB.month} (Bid ${catB.bidding_no})`;
+        saveState();
+        renderAll();
+        showToast('Synced latest COE from data.gov.sg');
+      } catch (e) {
+        showToast('Could not reach data.gov.sg — using 23 Dec 2026 COE');
+      } finally {
+        btn.textContent = 'Sync Live COE (data.gov.sg)';
+      }
+    }
+
+    function updateCoe(cat, val) {
+      const num = Number(val);
+      if (num > 0) {
+        if (cat === 'catB') state.coeCatB = num;
+        if (cat === 'catE') state.coeCatE = num;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function setPriceMode(mode) {
+      state.priceMode = mode;
+      saveState();
+      renderAll();
+    }
+
+    function switchWorkspace(ws) {
+      state.workspace = ws;
+      document.getElementById('workspacePricing').classList.toggle('hidden', ws !== 'pricing');
+      document.getElementById('workspaceLta').classList.toggle('hidden', ws !== 'lta');
+      document.getElementById('tabPricingBtn').className = ws === 'pricing'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gold-500 text-obsidian shadow'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+      document.getElementById('tabLtaBtn').className = ws === 'lta'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gold-500 text-obsidian shadow'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+      if (ws === 'lta') renderLtaWorkspace();
+      else renderPricingCharts();
+    }
+
+    function openSyncModal(tab = 'feed') {
+      document.getElementById('feedUrlInput').value = state.feedUrl;
+      document.getElementById('autoSyncCheckbox').checked = state.autoSyncOnLoad;
+      document.getElementById('overwriteManualCheckbox').checked = state.overwriteManualEdits;
+      switchSyncTab(tab);
+      openModal('syncModal');
+    }
+
+    function switchSyncTab(tab) {
+      document.getElementById('syncTabFeed').classList.toggle('hidden', tab !== 'feed');
+      document.getElementById('syncTabPaste').classList.toggle('hidden', tab !== 'paste');
+      document.getElementById('syncTabFeedBtn').className = tab === 'feed'
+        ? 'px-4 py-2 text-xs font-semibold border-b-2 border-gold-400 text-gold-300'
+        : 'px-4 py-2 text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white';
+      document.getElementById('syncTabPasteBtn').className = tab === 'paste'
+        ? 'px-4 py-2 text-xs font-semibold border-b-2 border-gold-400 text-gold-300'
+        : 'px-4 py-2 text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white';
+    }
+
+    function toggleSetting(key, val) {
+      state[key] = val;
+      saveState();
+    }
+
+    // =========================================================================
+    // 7. WORKSPACE 1: PRICING STUDIO RENDERING & INTERACTIONS
+    // =========================================================================
+    function getActiveAnchor() {
+      return state.jlrAnchors.find(a => a.id === state.activeAnchorId) || state.jlrAnchors[0];
+    }
+
+    function getFilteredShortlist() {
+      const anchor = getActiveAnchor();
+      const ids = state.shortlists[anchor.id] || [];
+      let items = ids.map(id => state.catalog.find(c => c.id === id)).filter(Boolean);
+
+      if (state.ptFilter === 'exact') {
+        items = items.filter(c => c.powertrain === anchor.powertrain);
+      } else if (state.ptFilter === 'electrified') {
+        items = items.filter(c => ['PHEV', 'EV', 'MHEV', 'Hybrid'].includes(c.powertrain));
+      }
+
+      if (state.tierFilter === 'matched') {
+        items = items.filter(c => c.trimTier === anchor.trimTier);
+      }
+      return items;
+    }
+
+    function renderSourceBadge(item) {
+      if (item.source === 'LIVE') {
+        return `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-semibold">LIVE</span>`;
+      }
+      if (item.manualOverride || item.source === 'MANUAL' || item.source === 'PASTE') {
+        return `<span class="px-1.5 py-0.5 rounded bg-gold-500/15 border border-gold-500/40 text-gold-300 font-mono text-[10px] font-semibold">MANUAL</span>`;
+      }
+      return `<span class="px-1.5 py-0.5 rounded bg-obsidian border border-line text-slate-400 font-mono text-[10px]">SNAPSHOT</span>`;
+    }
+
+    function renderPricingStudio() {
+      const anchor = getActiveAnchor();
+      const comps = getFilteredShortlist();
+      const anchorPrice = getDisplayPrice(anchor);
+
+      // 1. Render Left JLR Anchor Rail grouped by house
+      const houses = ['Range Rover', 'Defender', 'Jaguar'];
+      const railEl = document.getElementById('jlrAnchorList');
+      railEl.innerHTML = houses.map(house => {
+        const list = state.jlrAnchors.filter(a => a.house === house);
+        if (!list.length) return '';
+        return `
+          <div class="space-y-1.5">
+            <div class="text-[10px] uppercase tracking-widest font-semibold text-slate-500 px-1">${house}</div>
+            ${list.map(a => {
+              const active = a.id === anchor.id;
+              return `
+                <button onclick="selectAnchor('${a.id}')"
+                  class="w-full text-left p-2.5 rounded-xl border transition-all ${active ? 'bg-gold-500/15 border-gold-400/60 shadow-md' : 'bg-obsidian/70 border-line hover:bg-surfaceHover'}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold ${active ? 'text-gold-300' : 'text-slate-100'} truncate">${a.model}</span>
+                    <span class="font-mono text-xs font-bold text-white tabular-nums">${formatSGD(getDisplayPrice(a))}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 mt-1">
+                    <span class="text-[11px] text-slate-400 truncate">${a.trim}</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                      ${renderSourceBadge(a)}
+                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface border border-line text-slate-400">${a.powertrain}</span>
+                    </div>
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>`;
+      }).join('');
+
+      // 2. Render Active Anchor Header Card
+      document.getElementById('anchorHouseBadge').textContent = `${anchor.house} • Wearnes Automotive`;
+      document.getElementById('anchorPowertrainBadge').textContent = `${anchor.powertrain} • ${anchor.hp} bhp`;
+      document.getElementById('anchorTierBadge').textContent = anchor.trimTier;
+      document.getElementById('anchorSourceBadge').innerHTML = `${renderSourceBadge(anchor)} <span class="text-slate-500 ml-1">${anchor.lastSynced}</span>`;
+      document.getElementById('anchorSgcarmartLink').href = anchor.url || 'https://www.sgcarmart.com/new-cars/listing/search?make=land-rover';
+      document.getElementById('anchorTitle').textContent = `${anchor.model} ${anchor.trim}`;
+      document.getElementById('anchorSubtitle').textContent = `Benchmarking against ${comps.length} shortlisted rival${comps.length === 1 ? '' : 's'} (${state.priceMode === 'otr' ? 'Normalized OTR Incl. Cat B COE' : 'Sgcarmart Listed Basis'})`;
+      document.getElementById('anchorPriceInput').value = anchor.price;
+      document.getElementById('anchorBasisLabel').textContent = anchor.inclCoe ? 'Incl. COE' : 'w/o COE';
+
+      if (comps.length) {
+        const avgComp = comps.reduce((s, c) => s + getDisplayPrice(c), 0) / comps.length;
+        const pct = ((anchorPrice - avgComp) / avgComp) * 100;
+        document.getElementById('anchorVsAvgDelta').innerHTML = `vs Rival Avg: <span class="font-mono font-semibold ${pct > 0 ? 'text-amber-400' : 'text-emerald-400'}">${pct > 0 ? '+' : ''}${pct.toFixed(1)}%</span>`;
+      } else {
+        document.getElementById('anchorVsAvgDelta').textContent = 'Add competitors to compare';
+      }
+
+      // 3. Render Competitor Table
+      document.getElementById('shortlistCountLabel').textContent = `${comps.length} competitor${comps.length === 1 ? '' : 's'} shown`;
+      const tbody = document.getElementById('competitorTableBody');
+      if (!comps.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-500">No competitors match the active filters. Click "+ Add Competitor" or reset filters.</td></tr>';
+      } else {
+        tbody.innerHTML = comps.map(c => {
+          const normPrice = getDisplayPrice(c);
+          const delta = normPrice - anchorPrice;
+          const pct = anchorPrice ? (delta / anchorPrice) * 100 : 0;
+          const deltaCls = delta > 0 ? 'text-emerald-400' : delta < 0 ? 'text-rose-400' : 'text-slate-400';
+          return `
+            <tr class="hover:bg-surfaceHover/60 transition-colors">
+              <td class="py-3 pl-5 pr-3">
+                <div class="font-semibold text-slate-100">${c.brand} ${c.model} <span class="font-normal text-slate-300">${c.trim}</span></div>
+                <div class="text-[11px] text-slate-500">${c.dealer} • ${c.trimTier}</div>
+              </td>
+              <td class="py-3 px-2">
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-line text-slate-300 text-[11px]">${c.powertrain}</span>
+                <span class="text-slate-400 font-mono text-[11px] ml-1">${c.hp} bhp</span>
+              </td>
+              <td class="py-3 px-2">${renderSourceBadge(c)}</td>
+              <td class="py-3 px-2 text-right">
+                <div class="inline-flex items-center justify-end gap-1 bg-obsidian border border-line rounded-lg px-2 py-1">
+                  <span class="text-slate-500 font-mono">S$</span>
+                  <input type="number" step="1000" value="${c.price}" onchange="updateCompetitorPriceInline('${c.id}', this.value)"
+                    class="w-20 bg-transparent text-right font-mono text-slate-200 tabular-nums focus:outline-none focus:text-gold-300" />
+                </div>
+                <div class="text-[10px] text-slate-500 mt-0.5">${c.inclCoe ? 'Incl. COE' : 'w/o COE'}</div>
+              </td>
+              <td class="py-3 px-2 text-right font-mono font-semibold text-white tabular-nums">${formatSGD(normPrice)}</td>
+              <td class="py-3 px-2 text-right font-mono font-semibold tabular-nums ${deltaCls}">
+                ${delta >= 0 ? '+' : ''}${formatSGD(delta)}
+                <div class="text-[10px] font-normal">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</div>
+              </td>
+              <td class="py-3 pl-2 pr-4 text-right">
+                <button onclick="removeCompetitorFromShortlist('${c.id}')" title="Remove from shortlist"
+                  class="w-7 h-7 rounded-lg bg-obsidian hover:bg-rose-500/20 border border-line hover:border-rose-500/40 text-slate-400 hover:text-rose-300 font-bold transition-colors">
+                  ×
+                </button>
+              </td>
+            </tr>`;
+        }).join('');
+      }
+
+      renderPricingCharts();
+    }
+
+    function selectAnchor(id) {
+      state.activeAnchorId = id;
+      saveState();
+      renderPricingStudio();
+    }
+
+    function updateAnchorPriceInline(val) {
+      const num = Number(val);
+      if (!num || num < 50000) return;
+      const anchor = getActiveAnchor();
+      anchor.price = num;
+      anchor.source = 'MANUAL';
+      anchor.lastSynced = 'Manual Edit';
+      anchor.manualOverride = true;
+      if (Array.isArray(anchor.trend) && anchor.trend.length) anchor.trend[anchor.trend.length - 1] = num;
+      saveState();
+      renderPricingStudio();
+      showToast(`Updated ${anchor.model} ${anchor.trim} to ${formatSGD(num)}`);
+    }
+
+    function updateCompetitorPriceInline(compId, val) {
+      const num = Number(val);
+      if (!num || num < 50000) return;
+      const comp = state.catalog.find(c => c.id === compId);
+      if (!comp) return;
+      comp.price = num;
+      comp.source = 'MANUAL';
+      comp.lastSynced = 'Manual Edit';
+      comp.manualOverride = true;
+      if (Array.isArray(comp.trend) && comp.trend.length) comp.trend[comp.trend.length - 1] = num;
+      saveState();
+      renderPricingStudio();
+      showToast(`Updated ${comp.brand} ${comp.model} to ${formatSGD(num)}`);
+    }
+
+    function removeCompetitorFromShortlist(compId) {
+      const anchor = getActiveAnchor();
+      state.shortlists[anchor.id] = (state.shortlists[anchor.id] || []).filter(id => id !== compId);
+      saveState();
+      renderPricingStudio();
+      showToast('Removed competitor from shortlist');
+    }
+
+    function setPtFilter(pt) {
+      state.ptFilter = pt;
+      document.querySelectorAll('.pt-btn').forEach(b => {
+        b.className = b.dataset.pt === pt
+          ? 'pt-btn px-2.5 py-1 rounded-md font-semibold bg-gold-500/20 text-gold-300'
+          : 'pt-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white';
+      });
+      renderPricingStudio();
+    }
+
+    function setTierFilter(tier) {
+      state.tierFilter = tier;
+      document.querySelectorAll('.tier-btn').forEach(b => {
+        b.className = b.dataset.tier === tier
+          ? 'tier-btn px-2.5 py-1 rounded-md font-semibold bg-gold-500/20 text-gold-300'
+          : 'tier-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white';
+      });
+      renderPricingStudio();
+    }
+
+    function setPricingChartTab(tab) {
+      state.pricingChartTab = tab;
+      document.querySelectorAll('.chart-tab-btn').forEach(b => {
+        b.className = b.dataset.chart === tab
+          ? 'chart-tab-btn px-3 py-1 rounded-lg font-semibold bg-gold-500 text-obsidian'
+          : 'chart-tab-btn px-3 py-1 rounded-lg text-slate-400 hover:text-white';
+      });
+      renderPricingCharts();
+    }
+
+    function renderPricingCharts() {
+      const canvas = document.getElementById('pricingChartCanvas');
+      if (!canvas) return;
+      if (charts.pricing) charts.pricing.destroy();
+
+      const anchor = getActiveAnchor();
+      const comps = getFilteredShortlist();
+      const anchorPrice = getDisplayPrice(anchor);
+
+      if (state.pricingChartTab === 'ladder') {
+        document.getElementById('pricingChartTitle').textContent = 'Price Ladder vs. Shortlisted Rivals';
+        document.getElementById('pricingChartSubtitle').textContent = 'Champagne-gold bar highlights the active Wearnes JLR anchor';
+
+        const rows = [
+          { label: `${anchor.model} ${anchor.trim} (JLR)`, price: anchorPrice, isAnchor: true },
+          ...comps.map(c => ({ label: `${c.brand} ${c.model} ${c.trim}`, price: getDisplayPrice(c), isAnchor: false }))
+        ].sort((a, b) => a.price - b.price);
+
+        charts.pricing = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: rows.map(r => r.label),
+            datasets: [{
+              label: 'Normalized OTR (SGD)',
+              data: rows.map(r => r.price),
+              backgroundColor: rows.map(r => r.isAnchor ? '#D4AF37' : '#334155'),
+              borderColor: rows.map(r => r.isAnchor ? '#F3DF9A' : '#475569'),
+              borderWidth: 1,
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const val = ctx.raw;
+                    const pct = anchorPrice ? (((val - anchorPrice) / anchorPrice) * 100).toFixed(1) : '0.0';
+                    return ` ${formatSGD(val)} (${pct > 0 ? '+' : ''}${pct}% vs JLR)`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { grid: { color: '#1E2530' }, ticks: { color: '#94A3B8', callback: v => 'S$' + (v / 1000) + 'k' } },
+              y: { grid: { display: false }, ticks: { color: '#E2E8F0', font: { size: 11 } } }
+            }
+          }
+        });
+      } else if (state.pricingChartTab === 'trend') {
+        document.getElementById('pricingChartTitle').textContent = '6-Month Price Trajectory (Jul – Dec 2026)';
+        document.getElementById('pricingChartSubtitle').textContent = 'Comparing JLR Anchor against shortlisted rivals';
+
+        const palette = ['#38BDF8', '#A78BFA', '#34D399', '#FB7185', '#FBBF24', '#94A3B8'];
+        const datasets = [
+          {
+            label: `${anchor.model} ${anchor.trim} (JLR)`,
+            data: anchor.trend,
+            borderColor: '#D4AF37',
+            backgroundColor: '#D4AF37',
+            borderWidth: 3,
+            tension: 0.3
+          },
+          ...comps.slice(0, 6).map((c, i) => ({
+            label: `${c.brand} ${c.model}`,
+            data: c.trend.map(p => (state.priceMode === 'otr' && !c.inclCoe) ? p + state.coeCatB : p),
+            borderColor: palette[i % palette.length],
+            backgroundColor: palette[i % palette.length],
+            borderWidth: 2,
+            tension: 0.3
+          }))
+        ];
+
+        charts.pricing = new Chart(canvas, {
+          type: 'line',
+          data: { labels: MONTHS_6, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#CBD5E1', boxWidth: 12, font: { size: 11 } } },
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${formatSGD(ctx.raw)}` } }
+            },
+            scales: {
+              x: { grid: { color: '#1E2530' }, ticks: { color: '#94A3B8' } },
+              y: { grid: { color: '#1E2530' }, ticks: { color: '#94A3B8', callback: v => 'S$' + (v / 1000) + 'k' } }
+            }
+          }
+        });
+      } else {
+        document.getElementById('pricingChartTitle').textContent = 'Value Map: Horsepower (BHP) vs. Normalized OTR Price';
+        document.getElementById('pricingChartSubtitle').textContent = 'Bottom-right indicates higher power per dollar';
+
+        charts.pricing = new Chart(canvas, {
+          type: 'scatter',
+          data: {
+            datasets: [
+              {
+                label: `${anchor.model} ${anchor.trim} (JLR)`,
+                data: [{ x: anchor.hp, y: anchorPrice, name: `${anchor.model} ${anchor.trim}` }],
+                backgroundColor: '#D4AF37',
+                borderColor: '#FFFFFF',
+                borderWidth: 2,
+                pointRadius: 9
+              },
+              {
+                label: 'Shortlisted Rivals',
+                data: comps.map(c => ({ x: c.hp, y: getDisplayPrice(c), name: `${c.brand} ${c.model} ${c.trim}` })),
+                backgroundColor: '#38BDF8',
+                pointRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#CBD5E1' } },
+              tooltip: { callbacks: { label: ctx => ` ${ctx.raw.name}: ${ctx.raw.x} bhp • ${formatSGD(ctx.raw.y)}` } }
+            },
+            scales: {
+              x: { title: { display: true, text: 'Horsepower (BHP)', color: '#94A3B8' }, grid: { color: '#1E2530' }, ticks: { color: '#94A3B8' } },
+              y: { title: { display: true, text: 'Normalized OTR (SGD)', color: '#94A3B8' }, grid: { color: '#1E2530' }, ticks: { color: '#94A3B8', callback: v => 'S$' + (v / 1000) + 'k' } }
+            }
+          }
+        });
+      }
+    }
+
+    // Add Competitor & JLR Trim Modals
+    function openAddCompetitorModal() {
+      document.getElementById('catalogSearchInput').value = '';
+      renderCatalogSearchList();
+      openModal('addCompetitorModal');
+    }
+
+    function renderCatalogSearchList() {
+      const q = (document.getElementById('catalogSearchInput').value || '').toLowerCase().trim();
+      const anchor = getActiveAnchor();
+      const currentIds = new Set(state.shortlists[anchor.id] || []);
+      const matches = state.catalog.filter(c => !currentIds.has(c.id) && `${c.brand} ${c.model} ${c.trim} ${c.powertrain}`.toLowerCase().includes(q));
+
+      document.getElementById('catalogSearchList').innerHTML = matches.slice(0, 20).map(c => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian border border-line hover:border-gold-500/40">
+          <div>
+            <div class="font-semibold text-slate-100">${c.brand} ${c.model} <span class="font-normal text-slate-400">${c.trim}</span></div>
+            <div class="text-[11px] text-slate-500">${c.powertrain} • ${c.hp} bhp • ${formatSGD(getDisplayPrice(c))}</div>
+          </div>
+          <button onclick="addExistingCompetitor('${c.id}')" class="px-3 py-1 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 font-semibold">+ Add</button>
+        </div>
+      `).join('') || '<div class="text-center text-slate-500 py-4">No matching models available.</div>';
+    }
+
+    function addExistingCompetitor(compId) {
+      const anchor = getActiveAnchor();
+      state.shortlists[anchor.id] = state.shortlists[anchor.id] || [];
+      if (!state.shortlists[anchor.id].includes(compId)) {
+        state.shortlists[anchor.id].push(compId);
+      }
+      saveState();
+      renderCatalogSearchList();
+      renderPricingStudio();
+      showToast('Added competitor to shortlist');
+    }
+
+    function addCustomCompetitor() {
+      const brand = document.getElementById('custBrand').value.trim();
+      const model = document.getElementById('custModel').value.trim();
+      const price = Number(document.getElementById('custPrice').value);
+      if (!brand || !model || !price) return showToast('Enter Brand, Model, and Price');
+      const newId = 'cust-' + Date.now();
+      state.catalog.push({
+        id: newId,
+        brand,
+        model,
+        trim: document.getElementById('custTrim').value.trim() || 'Custom',
+        powertrain: document.getElementById('custPt').value,
+        trimTier: getActiveAnchor().trimTier,
+        type: 'SUV',
+        hp: Number(document.getElementById('custHp').value) || 350,
+        price,
+        inclCoe: document.getElementById('custInclCoe').checked,
+        dealer: 'Custom Entry',
+        source: 'MANUAL',
+        lastSynced: 'Custom',
+        manualOverride: true,
+        url: '',
+        trend: makeTrend(price, -0.01)
+      });
+      state.shortlists[state.activeAnchorId].push(newId);
+      saveState();
+      closeModal('addCompetitorModal');
+      renderPricingStudio();
+      showToast(`Added custom rival ${brand} ${model}`);
+    }
+
+    function openAddJlrModal() { openModal('addJlrModal'); }
+
+    function saveNewJlrTrim() {
+      const model = document.getElementById('newJlrModel').value.trim();
+      const trim = document.getElementById('newJlrTrim').value.trim();
+      const price = Number(document.getElementById('newJlrPrice').value);
+      if (!model || !trim || !price) return showToast('Enter Model, Trim, and Price');
+      const id = 'jlr-custom-' + Date.now();
+      state.jlrAnchors.push({
+        id,
+        house: document.getElementById('newJlrHouse').value,
+        model,
+        trim,
+        powertrain: document.getElementById('newJlrPt').value,
+        trimTier: 'Large Performance SUV',
+        hp: Number(document.getElementById('newJlrHp').value) || 400,
+        price,
+        inclCoe: true,
+        source: 'MANUAL',
+        lastSynced: 'Custom',
+        manualOverride: true,
+        url: '',
+        trend: makeTrend(price, -0.02)
+      });
+      state.shortlists[id] = ['por-cayenne', 'bmw-x5-40i', 'mb-gle450'];
+      state.activeAnchorId = id;
+      saveState();
+      closeModal('addJlrModal');
+      renderPricingStudio();
+      showToast(`Added JLR anchor ${model} ${trim}`);
+    }
+
+    function exportShortlistCsv() {
+      const anchor = getActiveAnchor();
+      const comps = getFilteredShortlist();
+      const rows = [
+        ['Role', 'Brand', 'Model', 'Trim', 'Powertrain', 'BHP', 'Listed Price', 'Incl COE', 'Normalized OTR'],
+        ['JLR Anchor', anchor.house, anchor.model, anchor.trim, anchor.powertrain, anchor.hp, anchor.price, anchor.inclCoe, getDisplayPrice(anchor)],
+        ...comps.map(c => ['Competitor', c.brand, c.model, c.trim, c.powertrain, c.hp, c.price, c.inclCoe, getDisplayPrice(c)])
+      ];
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `jlr_benchmark_${anchor.id}.csv`;
+      a.click();
+      showToast('Exported shortlist CSV');
+    }
+
+    function exportChartPng() {
+      const canvas = document.getElementById('pricingChartCanvas');
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `jlr_chart_${state.pricingChartTab}.png`;
+      a.click();
+      showToast('Exported chart PNG');
+    }
+
+    // =========================================================================
+    // 8. WORKSPACE 2: LTA MARKET VOLUME & SHARE (TABLE M03)
+    // =========================================================================
+    function getLtaMultiplier() {
+      return state.ltaPeriod === 'monthly' ? 1 : state.ltaPeriod === 'q4' ? 3 : 11;
+    }
+
+    function getBrandAvgOtrPrice(brandName) {
+      if (brandName === 'Land Rover') {
+        const vals = state.jlrAnchors.filter(a => a.house !== 'Jaguar').map(a => getDisplayPrice(a));
+        return vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 620000;
+      }
+      const matches = state.catalog.filter(c => c.brand.toLowerCase() === brandName.toLowerCase());
+      if (!matches.length) return 550000;
+      return matches.reduce((s, c) => s + getDisplayPrice(c), 0) / matches.length;
+    }
+
+    function setLtaPeriod(p) {
+      state.ltaPeriod = p;
+      document.querySelectorAll('.lta-period-btn').forEach(b => {
+        b.className = b.dataset.period === p
+          ? 'lta-period-btn px-2.5 py-1 rounded-md font-semibold bg-gold-500 text-obsidian'
+          : 'lta-period-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white';
+      });
+      renderLtaWorkspace();
+    }
+
+    function setLtaBody(body) {
+      state.ltaBody = body;
+      document.querySelectorAll('.lta-body-btn').forEach(b => {
+        b.className = b.dataset.body === body
+          ? 'lta-body-btn px-2.5 py-1 rounded-md font-semibold bg-gold-500/20 text-gold-300'
+          : 'lta-body-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white';
+      });
+      renderLtaWorkspace();
+    }
+
+    function setPiThreshold(val) {
+      state.piThreshold = Number(val);
+      document.getElementById('piThresholdLabel').textContent = `${state.piThreshold}%`;
+      saveState();
+      renderLtaWorkspace();
+    }
+
+    function renderLtaWorkspace() {
+      const mult = getLtaMultiplier();
+      const filtered = state.ltaBrands
+        .filter(b => state.ltaBody === 'all' || b.body === state.ltaBody)
+        .map(b => ({
+          ...b,
+          amdM: Math.round(b.amd * mult),
+          piM: Math.round(b.pi * mult),
+          iceM: Math.round(b.ice * mult),
+          phevM: Math.round(b.phev * mult),
+          evM: Math.round(b.ev * mult),
+          totalM: Math.round((b.amd + b.pi) * mult),
+          piShare: (b.amd + b.pi) ? (b.pi / (b.amd + b.pi)) * 100 : 0,
+          avgPrice: getBrandAvgOtrPrice(b.brand)
+        }));
+
+      const totalAmd = filtered.reduce((s, b) => s + b.amdM, 0);
+      const jlr = filtered.find(b => b.isJlr);
+      const jlrAmd = jlr ? jlr.amdM : 0;
+      const jlrShare = totalAmd ? (jlrAmd / totalAmd) * 100 : 0;
+      const highPi = filtered.filter(b => b.piShare >= state.piThreshold);
+      const totalElec = filtered.reduce((s, b) => s + b.phevM + b.evM, 0);
+      const totalPt = filtered.reduce((s, b) => s + b.iceM + b.phevM + b.evM, 0);
+      const elecShare = totalPt ? (totalElec / totalPt) * 100 : 0;
+
+      document.getElementById('kpiTotalAmd').textContent = totalAmd.toLocaleString('en-SG') + ' units';
+      document.getElementById('kpiJlrVol').textContent = `${jlrAmd.toLocaleString('en-SG')} units`;
+      document.getElementById('kpiJlrShare').textContent = `${jlrShare.toFixed(1)}% of tracked luxury AMD`;
+      document.getElementById('kpiPiCount').textContent = `${highPi.length} brand${highPi.length === 1 ? '' : 's'}`;
+      document.getElementById('kpiPiSub').textContent = `PI Share ≥ ${state.piThreshold}%`;
+      document.getElementById('kpiElecShare').textContent = `${elecShare.toFixed(1)}%`;
+      document.getElementById('ltaSourceNote').textContent = state.ltaSourceNote;
+      document.getElementById('piThresholdSlider').value = state.piThreshold;
+      document.getElementById('piThresholdLabel').textContent = `${state.piThreshold}%`;
+
+      // High-PI Watchlist
+      document.getElementById('piWatchCount').textContent = `${highPi.length} flagged`;
+      document.getElementById('piWatchlistContainer').innerHTML = highPi.length
+        ? highPi.map(b => `<span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 font-medium">${b.brand}: <strong class="font-mono">${b.piShare.toFixed(1)}% PI</strong> (${b.piM} units)</span>`).join('')
+        : '<span class="text-slate-500">No brands exceed the current PI threshold.</span>';
+
+      // Chart 1: Price vs Volume Bubble Chart
+      if (charts.bubble) charts.bubble.destroy();
+      charts.bubble = new Chart(document.getElementById('ltaBubbleCanvas'), {
+        type: 'bubble',
+        data: {
+          datasets: [
+            {
+              label: 'JLR (Wearnes)',
+              data: filtered.filter(b => b.isJlr).map(b => ({ x: b.avgPrice, y: b.amdM, r: Math.max(8, Math.min(28, Math.sqrt(b.totalM) * 2.2)), brand: b.brand })),
+              backgroundColor: 'rgba(212, 175, 55, 0.85)',
+              borderColor: '#FFFFFF',
+              borderWidth: 2
+            },
+            {
+              label: 'Competitor Brands',
+              data: filtered.filter(b => !b.isJlr).map(b => ({ x: b.avgPrice, y: b.amdM, r: Math.max(7, Math.min(28, Math.sqrt(b.totalM) * 2.0)), brand: b.brand })),
+              backgroundColor: 'rgba(56, 189, 248, 0.55)',
+              borderColor: '#38BDF8',
+              borderWidth: 1.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#CBD5E1' } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.raw.brand}: Avg OTR ${formatSGD(ctx.raw.x)} • ${ctx.raw.y} AMD units` } }
+          },
+          scales: {
+            x: { title: { display: true, text: 'Brand Avg Normalized OTR (SGD)', color: '#94A3B8' }, grid: { color: '#1E2530' }, ticks: { color: '#94A3B8', callback: v => 'S$' + Math.round(v / 1000) + 'k' } },
+            y: { title: { display: true, text: 'AMD Registration Volume', color: '#94A3B8' }, grid: { color: '#1E2530' }, ticks: { color: '#94A3B8' } }
+          }
+        }
+      });
+
+      // Chart 2: AMD vs PI Stacked Bar
+      if (charts.amdPi) charts.amdPi.destroy();
+      const sortedPi = [...filtered].sort((a, b) => b.totalM - a.totalM).slice(0, 9);
+      charts.amdPi = new Chart(document.getElementById('ltaAmdPiCanvas'), {
+        type: 'bar',
+        data: {
+          labels: sortedPi.map(b => b.brand),
+          datasets: [
+            { label: 'AMD (Authorised)', data: sortedPi.map(b => b.amdM), backgroundColor: '#D4AF37', borderRadius: 4 },
+            { label: 'PI (Parallel Import)', data: sortedPi.map(b => b.piM), backgroundColor: '#FB7185', borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', boxWidth: 12 } } },
+          scales: {
+            x: { stacked: true, grid: { color: '#1E2530' }, ticks: { color: '#94A3B8' } },
+            y: { stacked: true, grid: { display: false }, ticks: { color: '#E2E8F0', font: { size: 11 } } }
+          }
+        }
+      });
+
+      // Chart 3: Powertrain Shift Stacked Bar
+      if (charts.powertrain) charts.powertrain.destroy();
+      charts.powertrain = new Chart(document.getElementById('ltaPowertrainCanvas'), {
+        type: 'bar',
+        data: {
+          labels: sortedPi.map(b => b.brand),
+          datasets: [
+            { label: 'Petrol / MHEV', data: sortedPi.map(b => b.iceM), backgroundColor: '#475569' },
+            { label: 'Plug-In Hybrid (PHEV)', data: sortedPi.map(b => b.phevM), backgroundColor: '#D4AF37' },
+            { label: 'Full Electric (EV)', data: sortedPi.map(b => b.evM), backgroundColor: '#34D399' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', boxWidth: 12 } } },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: '#CBD5E1', font: { size: 10 } } },
+            y: { stacked: true, grid: { color: '#1E2530' }, ticks: { color: '#94A3B8' } }
+          }
+        }
+      });
+    }
+
+    // LTA Modal & Importer
+    function openLtaModal() {
+      const tbody = document.getElementById('ltaEditorBody');
+      tbody.innerHTML = state.ltaBrands.map((b, idx) => `
+        <tr class="hover:bg-surfaceHover/50">
+          <td class="py-2 pl-3 pr-2 font-semibold ${b.isJlr ? 'text-gold-300' : 'text-slate-200'}">${b.brand}</td>
+          <td class="py-2 px-2 text-right"><input type="number" value="${b.amd}" onchange="updateLtaCell(${idx}, 'amd', this.value)" class="w-16 bg-obsidian border border-line rounded px-1.5 py-1 text-right font-mono text-white" /></td>
+          <td class="py-2 px-2 text-right"><input type="number" value="${b.pi}" onchange="updateLtaCell(${idx}, 'pi', this.value)" class="w-16 bg-obsidian border border-line rounded px-1.5 py-1 text-right font-mono text-rose-300" /></td>
+          <td class="py-2 px-2 text-right"><input type="number" value="${b.ice}" onchange="updateLtaCell(${idx}, 'ice', this.value)" class="w-16 bg-obsidian border border-line rounded px-1.5 py-1 text-right font-mono text-slate-300" /></td>
+          <td class="py-2 px-2 text-right"><input type="number" value="${b.phev}" onchange="updateLtaCell(${idx}, 'phev', this.value)" class="w-16 bg-obsidian border border-line rounded px-1.5 py-1 text-right font-mono text-gold-300" /></td>
+          <td class="py-2 pl-2 pr-3 text-right"><input type="number" value="${b.ev}" onchange="updateLtaCell(${idx}, 'ev', this.value)" class="w-16 bg-obsidian border border-line rounded px-1.5 py-1 text-right font-mono text-emerald-300" /></td>
+        </tr>
+      `).join('');
+      openModal('ltaModal');
+    }
+
+    function updateLtaCell(idx, field, val) {
+      state.ltaBrands[idx][field] = Math.max(0, Number(val) || 0);
+      state.ltaSourceNote = 'Custom / Inline LTA M03 Edit';
+      saveState();
+      renderLtaWorkspace();
+    }
+
+    function handleLtaCsvUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const lines = String(e.target.result).split(/\r?\n/).filter(Boolean);
+        let updated = 0;
+        lines.slice(1).forEach(line => {
+          const cols = line.split(',').map(c => c.replace(/"/g, '').trim());
+          const brandName = cols[0] || '';
+          const match = state.ltaBrands.find(b => b.brand.toLowerCase() === brandName.toLowerCase());
+          if (match && cols.length >= 3) {
+            match.amd = Number(cols[1]) || match.amd;
+            match.pi = Number(cols[2]) || match.pi;
+            updated++;
+          }
+        });
+        state.ltaSourceNote = `Imported CSV: ${file.name}`;
+        saveState();
+        openLtaModal();
+        renderLtaWorkspace();
+        showToast(`Imported LTA CSV (${updated} brands updated)`);
+      };
+      reader.readAsText(file);
+    }
+
+    async function fetchLtaBaselineFromDataGov() {
+      const status = document.getElementById('ltaModalStatus');
+      status.textContent = 'Querying data.gov.sg...';
+      try {
+        const res = await fetch('https://data.gov.sg/api/action/datastore_search?resource_id=d_15048a20118987236404237b4b8b5170&limit=20');
+        if (!res.ok) throw new Error('API unavailable');
+        status.textContent = 'Connected to data.gov.sg historical dataset.';
+        showToast('Verified data.gov.sg LTA connection');
+      } catch (e) {
+        status.textContent = 'data.gov.sg unavailable; retaining verified baseline.';
+      }
+    }
+
+    // =========================================================================
+    // 9. MASTER RENDER & INITIALIZATION
+    // =========================================================================
+    function renderAll() {
+      document.getElementById('coeCatBInput').value = state.coeCatB;
+      document.getElementById('coeCatEInput').value = state.coeCatE;
+      document.getElementById('coeDateBadge').textContent = state.coeDateLabel;
+
+      document.getElementById('normOtrBtn').className = state.priceMode === 'otr'
+        ? 'px-2.5 py-1 rounded-md font-semibold transition-all bg-gold-500/20 text-gold-300 border border-gold-500/40'
+        : 'px-2.5 py-1 rounded-md font-medium transition-all text-slate-400 hover:text-white border border-transparent';
+      document.getElementById('normRawBtn').className = state.priceMode === 'raw'
+        ? 'px-2.5 py-1 rounded-md font-semibold transition-all bg-gold-500/20 text-gold-300 border border-gold-500/40'
+        : 'px-2.5 py-1 rounded-md font-medium transition-all text-slate-400 hover:text-white border border-transparent';
+
+      updateFeedHeaderStatus();
+      renderPricingStudio();
+      if (state.workspace === 'lta') renderLtaWorkspace();
+    }
+
+    window.onload = function () {
+      loadState();
+      renderAll();
+      if (state.autoSyncOnLoad && state.feedUrl) {
+        fetchLiveFeed({ apply: true, silent: true });
+      }
+    };
+  </script>
+</body>
+</html>
+```
