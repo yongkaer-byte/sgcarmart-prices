@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-30 12:24 SGT",
-  "count": 131,
+  "last_updated": "2026-12-30 13:34 SGT",
+  "count": 132,
   "live_count": 125,
-  "estimate_count": 6,
+  "estimate_count": 7,
   "models": [
     {
       "model": "( 1 )",
@@ -443,6 +443,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/21947/bmw-x3-mild-hybrid"
+    },
+    {
+      "model": "BMW X5 40 xDrive (G65)",
+      "segment": "POA-Estimate",
+      "price_min": 480000,
+      "price_max": 480000,
+      "incl_coe": false,
+      "is_estimate": true,
+      "price_tier": "estimate",
+      "source_label": "G65 Indicative (2027 SG Launch)",
+      "url": "https://www.pml-bmw.com.sg/models/bmw-x5-2026/"
     },
     {
       "model": "BMW X6 Mild Hybrid",
