@@ -11,7 +11,7 @@
     --gold: #d4af37; --gold-bright: #eccb5c; --gold-bg: rgba(212, 175, 55, 0.14);
     --green: #22c55e; --green-bg: rgba(34, 197, 94, 0.14); --red: #f43f5e; --red-bg: rgba(244, 63, 94, 0.14);
     --blue: #38bdf8; --blue-bg: rgba(56, 189, 248, 0.14); --teal: #14b8a6; --teal-bg: rgba(20, 184, 166, 0.14);
-    --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.14); --purple: #a78bfa; --purple-bg: rgba(167, 139, 250, 0.14);
+    --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.14); --purple: #a78bfa; --purple-bg: rgba(167, 139, 250, 0.16);
     --radius: 12px; --radius-sm: 8px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,9 +66,10 @@
 
   .tag { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
   .tag-live { background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(34, 197, 94, 0.3); }
+  .tag-est { background: var(--purple-bg); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.42); }
   .tag-poa { background: rgba(148, 163, 184, 0.14); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
   .tag-manual { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-  .tag-range { background: var(--purple-bg); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
+  .tag-range { background: var(--blue-bg); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35); }
   .tag-phev { background: var(--teal-bg); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.3); }
   .tag-mhev { background: var(--blue-bg); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
   .tag-ev { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
@@ -105,6 +106,7 @@
   .bar-fill { height: 100%; border-radius: 5px; transition: width 0.25s ease; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.92); }
   .bar-fill.anchor { background: linear-gradient(90deg, #b89222, #e5c158); color: #0a0d12; }
   .bar-fill.rival-live { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+  .bar-fill.rival-est { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
   .bar-fill.rival-manual { background: linear-gradient(90deg, #d97706, #f59e0b); color: #0a0d12; }
   .ladder-val { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; }
   .ladder-delta { font-size: 11px; font-weight: 600; }
@@ -229,9 +231,10 @@
         <div class="card-header" style="margin-bottom:6px;">
           <div>
             <div class="card-title">Competitive Price Ladder</div>
-            <div class="card-sub">Live Sgcarmart and manually entered prices only (POA / unlisted rivals shown in matrix below).</div>
+            <div class="card-sub">Live Sgcarmart AD prices (blue), POA market estimates (purple), and manual overrides (amber).</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <label class="check-label" style="font-size:12px;"><input type="checkbox" id="chkShowEstPricing" checked onchange="toggleEstimates('pricing')" /> Show POA Estimates</label>
             <select id="ptFilter" onchange="renderPricingView()">
               <option value="ALL">All Powertrains</option>
               <option value="MHEV">MHEV / HEV</option>
@@ -320,9 +323,10 @@
         <div class="card-header">
           <div>
             <div class="card-title">Avg Live OTR Price vs. LTA Volume</div>
-            <div class="card-sub" id="bubbleSub">Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol) &bull; Live/manual prices only</div>
+            <div class="card-sub" id="bubbleSub">Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol)</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <label class="check-label" style="font-size:11.5px;"><input type="checkbox" id="chkBubbleEst" checked onchange="toggleEstimates('bubble')" /> Incl. Est.</label>
             <div class="segmented" title="Bubble area metric">
               <button id="bubbleSizeVal" class="active" onclick="setBubbleSize('value')">Est. Value</button>
               <button id="bubbleSizeSuv" onclick="setBubbleSize('suvVol')">SUV Vol</button>
@@ -339,6 +343,7 @@
           <span class="legend-item"><span class="swatch" style="background:var(--gold-bright);"></span> Land Rover / Jaguar</span>
           <span class="legend-item"><span class="swatch" style="background:var(--blue);"></span> Mainstream / Exec Luxury</span>
           <span class="legend-item"><span class="swatch" style="background:var(--purple);"></span> Ultra-Luxury / GT</span>
+          <span class="mini-note">Dashed ring = includes POA estimate</span>
         </div>
       </div>
     </div>
@@ -451,7 +456,7 @@
         <div class="table-wrap" style="max-height:220px; overflow-y:auto;">
           <table>
             <thead>
-              <tr><th>Type</th><th>Local Model / Trim</th><th>Scraped Row</th><th class="num">Current &rarr; Live</th><th class="num">Delta</th></tr>
+              <tr><th>Tier</th><th>Local Model / Trim</th><th>Matched Source Row</th><th class="num">Current &rarr; Feed</th><th class="num">Delta</th></tr>
             </thead>
             <tbody id="diffPreviewBody"></tbody>
           </table>
@@ -468,7 +473,7 @@
         <div class="table-wrap" style="max-height:240px; overflow-y:auto;">
           <table>
             <thead>
-              <tr><th>Scraped Model</th><th class="num">Min</th><th class="num">Max</th><th>COE</th><th>Seg</th><th class="num">Action</th></tr>
+              <tr><th>Model</th><th>Tier / Source</th><th class="num">Min</th><th class="num">Max</th><th>COE</th><th class="num">Action</th></tr>
             </thead>
             <tbody id="rawFeedBody"></tbody>
           </table>
@@ -476,8 +481,8 @@
       </div>
     </div>
     <div class="modal-body hidden" id="modalBodyPaste">
-      <div class="mini-note">Paste one line per model/price (e.g. <code>Defender 110 OCTA $968,888</code> or <code>Bentley Bentayga $1,180,000 w/o COE</code>). Matching items update locally as <strong>MANUAL</strong>.</div>
-      <textarea id="pasteInput" rows="9" placeholder="Range Rover 3.0 LWB SV PHEV $1,257,888&#10;Defender 110 OCTA $968,888&#10;Bentley Bentayga $1,180,000 w/o COE"></textarea>
+      <div class="mini-note">Paste one line per model/price (e.g. <code>Defender 110 OCTA $968,888</code> or <code>Bentley Bentayga $1,098,000</code>). Matching items update locally as <strong>MANUAL</strong>.</div>
+      <textarea id="pasteInput" rows="9" placeholder="Range Rover 3.0 LWB SV PHEV $1,257,888&#10;Defender 110 OCTA $817,888 w/o COE&#10;Bentley Bentayga $1,098,000"></textarea>
       <div class="field-row">
         <button class="btn-gold" onclick="applySmartPaste()">Parse &amp; Apply Pasted Prices</button>
         <span class="mini-note" id="pasteStatus"></span>
@@ -541,7 +546,6 @@ const OFFLINE_LTA_FALLBACK = {
 const LUXURY_COHORT = new Set(["LANDROVER","JAGUAR","PORSCHE","MERCEDESBENZ","BMW","AUDI","VOLVO","LEXUS","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","MINI","POLESTAR","ROLLSROYCE"]);
 const ULTRA_COHORT = new Set(["LANDROVER","PORSCHE","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","ROLLSROYCE"]);
 
-// Active Wearnes JLR anchors (no hardcoded fallback prices — live from prices.json or manual entry)
 const DEFAULT_ANCHORS = [
   { id:"rr_velar_s", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover Velar", trim:"3.0 S MHEV", pt:"MHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","velar"], familyExclude:[], trimRequired:["3.0"], trimForbidden:["phev","hse"], pick:"min" },
@@ -570,7 +574,7 @@ const DEFAULT_ANCHORS = [
   { id:"def_130_se", group:"DEFENDER", make:"Land Rover", model:"Defender 130", trim:"3.0 X-Dynamic SE MHEV", pt:"MHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","defender","130"], familyExclude:["110","90"], trimRequired:[], trimForbidden:["octa"], pick:"min" },
     rivals:["bmw_x7","mb_gls","audi_q7","volvo_xc90"] },
-  { id:"def_110_octa", group:"DEFENDER", make:"Land Rover", model:"Defender 110", trim:"OCTA / V8 MHEV", pt:"MHEV", inclCoe:true, poaHint:true,
+  { id:"def_110_octa", group:"DEFENDER", make:"Land Rover", model:"Defender 110", trim:"OCTA / V8 MHEV", pt:"MHEV", inclCoe:false, poaHint:true,
     match:{ familyTokens:["land","rover","defender"], familyExclude:[], trimRequired:["octa"], trimForbidden:[], pick:"max" },
     rivals:["mb_gclass","por_cayenne_e","aston_dbx","lambo_urus"] },
   { id:"jag_epace", group:"JAGUAR", make:"Jaguar", model:"Jaguar E-PACE", trim:"1.5 / 2.0 MHEV", pt:"MHEV", inclCoe:true,
@@ -578,7 +582,6 @@ const DEFAULT_ANCHORS = [
     rivals:["por_macan","volvo_xc60","mb_glc","bmw_x3"] }
 ];
 
-// Competitors — live from prices.json or POA / Unlisted (no fake snapshot prices)
 const DEFAULT_RIVALS = {
   por_macan:        { id:"por_macan", make:"Porsche", name:"Macan", pt:"ICE", inclCoe:false, match:{ familyTokens:["porsche","macan"], familyExclude:["electric"], trimRequired:[], trimForbidden:[], pick:"min" } },
   por_cayenne:      { id:"por_cayenne", make:"Porsche", name:"Cayenne", pt:"ICE", inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["e-hybrid","electric","phev","plug-in","hybrid","coupe","gt"], trimRequired:[], trimForbidden:[], pick:"min" } },
@@ -598,16 +601,17 @@ const DEFAULT_RIVALS = {
   volvo_xc60:       { id:"volvo_xc60", make:"Volvo", name:"XC60", pt:"MHEV", inclCoe:true, match:{ familyTokens:["volvo","xc60"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   volvo_xc90:       { id:"volvo_xc90", make:"Volvo", name:"XC90", pt:"MHEV", inclCoe:true, match:{ familyTokens:["volvo","xc90"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   lexus_rx:         { id:"lexus_rx", make:"Lexus", name:"RX Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["lexus","rx"], familyExclude:["phev","plug-in","450h+","450h"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bentley_bentayga: { id:"bentley_bentayga", make:"Bentley", name:"Bentayga", pt:"ICE", inclCoe:false, poaHint:true, match:{ familyTokens:["bentley","bentayga"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bentley_bentayga: { id:"bentley_bentayga", make:"Bentley", name:"Bentayga", pt:"ICE", inclCoe:true, poaHint:true, match:{ familyTokens:["bentley","bentayga"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
   aston_dbx:        { id:"aston_dbx", make:"Aston Martin", name:"DBX707 / DBX S", pt:"ICE", inclCoe:false, match:{ familyTokens:["aston","martin","dbx"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  lambo_urus:       { id:"lambo_urus", make:"Lamborghini", name:"Urus SE", pt:"PHEV", inclCoe:false, match:{ familyTokens:["lamborghini","urus"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  rr_cullinan:      { id:"rr_cullinan", make:"Rolls-Royce", name:"Cullinan", pt:"ICE", inclCoe:false, poaHint:true, match:{ familyTokens:["rolls","royce","cullinan"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } }
+  lambo_urus:       { id:"lambo_urus", make:"Lamborghini", name:"Urus SE", pt:"PHEV", inclCoe:false, poaHint:true, match:{ familyTokens:["lamborghini","urus"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  rr_cullinan:      { id:"rr_cullinan", make:"Rolls-Royce", name:"Cullinan", pt:"ICE", inclCoe:true, poaHint:true, match:{ familyTokens:["rolls","royce","cullinan"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } }
 };
 
 let state = {
   tab: "pricing", basis: "otr", activeAnchorId: "rr_sport_s",
   pricesUrl: DEFAULT_PRICES_URL, ltaUrl: DEFAULT_LTA_URL,
   autoSync: true, overwriteManual: false, coe: { ...DEFAULT_COE },
+  showEstimatesPricing: true, showEstimatesBubble: true,
   pricesFeed: null, ltaFeed: null, ltaIsLive: false,
   ltaYear: "2026", ltaPeriod: "YTD", ltaCohort: "LUXURY",
   ltaTrendMake: "LAND ROVER", ltaTrendMode: "Q",
@@ -630,8 +634,9 @@ const getAllRivals = () => ({ ...DEFAULT_RIVALS, ...state.customRivals });
 const getAnchorRivalIds = (anchor) => state.anchorRivalLinks[anchor.id] || anchor.rivals || [];
 const ptTagClass = (pt) => pt === "PHEV" ? "tag-phev" : (pt === "EV" ? "tag-ev" : (pt === "ICE" ? "tag-ice" : "tag-mhev"));
 
-function effectivePrice(p) {
+function effectivePrice(p, allowEst = true) {
   if (!p || p.price == null) return null;
+  if (!allowEst && p.status === "estimate") return null;
   return (state.basis === "otr" && p.inclCoe === false) ? p.price + (state.coe.catB || 0) : p.price;
 }
 
@@ -694,7 +699,7 @@ async function syncAllFeeds(manual) {
   await Promise.allSettled([fetchPricesFeed(true), syncLtaFeed(manual)]);
 }
 
-/* ===================== SGCARMART MATCHING ENGINE ===================== */
+/* ===================== SGCARMART + POA ESTIMATE MATCHING ===================== */
 function findBestMatch(item, models) {
   if (!models || !models.length || !item.match) return null;
   const rule = item.match, cands = [];
@@ -704,11 +709,16 @@ function findBestMatch(item, models) {
     if ((rule.familyExclude || []).some(t => hasWord(hay, t))) continue;
     if ((rule.trimRequired || []).some(t => !hasWord(hay, t))) continue;
     if ((rule.trimForbidden || []).some(t => hasWord(hay, t))) continue;
+    const isEst = Boolean(m.is_estimate) || m.price_tier === "estimate";
     const isExact = Boolean(m.is_trim) || (m.price_min && m.price_max && m.price_min === m.price_max);
     const val = rule.pick === "max" ? (m.price_max || m.price_min) : (m.price_min || m.price_max);
     if (!val || val < 50000) continue;
-    let score = (isExact ? 100 : 40) + (rule.trimRequired || []).length * 15 + (m.segment === "JLR-Trim" ? 20 : 0);
-    cands.push({ row: m, value: val, isExact, score });
+    // Live AD always outranks Tier 2 PI, which outranks Tier 3 Benchmarks
+    let score = (!isEst ? 1000 : (m.segment === "PI-SUV" ? 200 : 100))
+      + (isExact ? 60 : 20)
+      + (rule.trimRequired || []).length * 15
+      + (m.segment === "JLR-Trim" ? 25 : 0);
+    cands.push({ row: m, value: val, isExact, isEst, score });
   }
   if (!cands.length) return null;
   cands.sort((a, b) => b.score - a.score || (rule.pick === "max" ? b.value - a.value : a.value - b.value));
@@ -718,23 +728,31 @@ function findBestMatch(item, models) {
 function recomputeMatches() {
   const models = (state.pricesFeed && Array.isArray(state.pricesFeed.models)) ? state.pricesFeed.models : [];
   const next = {};
-  let matched = 0;
+  let liveMatched = 0, estMatched = 0;
 
   const resolve = (item) => {
     const manual = state.manualEdits[item.id];
     const match = findBestMatch(item, models);
     if (manual && manual.price && !state.overwriteManual) {
-      next[item.id] = { price: manual.price, inclCoe: manual.inclCoe !== false, status: "manual", matchType: match ? (match.isExact ? "exact" : "range") : "manual", scrapedModel: match ? match.row.model : null, url: match ? match.row.url : null };
-      if (match) matched++;
+      next[item.id] = { price: manual.price, inclCoe: manual.inclCoe !== false, status: "manual", matchType: "manual", scrapedModel: match ? match.row.model : null, sourceLabel: "Manual Entry", url: match ? match.row.url : null };
       return;
     }
     if (match) {
-      next[item.id] = { price: match.value, inclCoe: match.row.incl_coe !== false, status: "live", matchType: match.isExact ? "exact" : "range", scrapedModel: match.row.model, url: match.row.url };
-      matched++;
+      const st = match.isEst ? "estimate" : "live";
+      if (st === "live") liveMatched++; else estMatched++;
+      next[item.id] = {
+        price: match.value,
+        inclCoe: match.row.incl_coe !== false,
+        status: st,
+        matchType: match.isEst ? "estimate" : (match.isExact ? "exact" : "range"),
+        scrapedModel: match.row.model,
+        sourceLabel: match.row.source_label || (match.isEst ? "Market Estimate" : "Sgcarmart AD"),
+        url: match.row.url
+      };
     } else if (item.manualPrice) {
-      next[item.id] = { price: item.manualPrice, inclCoe: item.inclCoe !== false, status: "manual", matchType: "manual", scrapedModel: null, url: null };
+      next[item.id] = { price: item.manualPrice, inclCoe: item.inclCoe !== false, status: "manual", matchType: "manual", scrapedModel: null, sourceLabel: "Manual Entry", url: null };
     } else {
-      next[item.id] = { price: null, inclCoe: item.inclCoe !== false, status: "poa", matchType: "poa", scrapedModel: null, poaHint: Boolean(item.poaHint), url: null };
+      next[item.id] = { price: null, inclCoe: item.inclCoe !== false, status: "poa", matchType: "poa", scrapedModel: null, sourceLabel: null, poaHint: Boolean(item.poaHint), url: null };
     }
   };
 
@@ -746,7 +764,7 @@ function recomputeMatches() {
   if (state.pricesFeed) {
     const total = state.pricesFeed.count || models.length;
     pill.className = total > 0 ? "pill live" : "pill warn";
-    pill.innerHTML = `<span class="dot ${total > 0 ? "green" : "amber"}"></span> Prices: <strong>${esc(state.pricesFeed.last_updated || "Loaded")}</strong> &middot; ${matched} matched / ${total} in feed`;
+    pill.innerHTML = `<span class="dot ${total > 0 ? "green" : "amber"}"></span> Prices: <strong>${esc(state.pricesFeed.last_updated || "Loaded")}</strong> &middot; ${liveMatched} live, ${estMatched} est / ${total} in feed`;
   } else {
     pill.className = "pill warn";
     pill.innerHTML = `<span class="dot amber"></span> Prices: <strong>Not Synced</strong>`;
@@ -938,6 +956,15 @@ function setBasis(b) {
   renderPricingView();
   if (state.tab === "lta") renderLtaBubbleChart();
 }
+function toggleEstimates(scope) {
+  if (scope === "pricing") {
+    state.showEstimatesPricing = document.getElementById("chkShowEstPricing").checked;
+    renderPricingView();
+  } else {
+    state.showEstimatesBubble = document.getElementById("chkBubbleEst").checked;
+    renderLtaBubbleChart();
+  }
+}
 function setLtaPeriod(p) {
   state.ltaPeriod = p;
   document.querySelectorAll("#ltaPeriodGroup button").forEach(b => b.classList.toggle("active", b.dataset.p === p));
@@ -966,9 +993,9 @@ function setBubbleSize(mode) {
   document.getElementById("bubbleSizeSuv").classList.toggle("active", mode === "suvVol");
   document.getElementById("bubbleSizePct").classList.toggle("active", mode === "suvPct");
   const sub = document.getElementById("bubbleSub");
-  if (mode === "value") sub.innerHTML = "Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol) &bull; Live/manual prices only";
-  else if (mode === "suvVol") sub.innerHTML = "Bubble area scales with actual SUV registration volume &bull; Live/manual prices only";
-  else sub.innerHTML = "Bubble size scales with each brand's internal SUV % mix &bull; Live/manual prices only";
+  if (mode === "value") sub.innerHTML = "Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol)";
+  else if (mode === "suvVol") sub.innerHTML = "Bubble area scales with actual SUV registration volume";
+  else sub.innerHTML = "Bubble size scales with each brand's internal SUV % mix";
   renderLtaBubbleChart();
 }
 function sortLta(col) {
@@ -987,26 +1014,28 @@ function getMakePeriodVol(makeName) {
   return sumMakeMonths(state.ltaFeed, key, getMonthsForPeriod(state.ltaFeed, state.ltaYear, state.ltaPeriod)).t;
 }
 
-function statusBadgeHtml(rp) {
+function statusBadgeHtml(rp, allowEst = true) {
   if (rp.status === "live") return `<span class="tag tag-live">LIVE</span>`;
   if (rp.status === "manual") return `<span class="tag tag-manual">MANUAL</span>`;
+  if (rp.status === "estimate" && allowEst) return `<span class="tag tag-est" title="${esc(rp.sourceLabel || "")}">ESTIMATE</span>`;
   return `<span class="tag tag-poa">${rp.poaHint ? "POA" : "UNLISTED"}</span>`;
 }
 
 function renderPricingView() {
+  const allowEst = state.showEstimatesPricing;
   const rail = document.getElementById("jlrRail");
   let railHtml = "";
   for (const g of ["RANGE ROVER", "DEFENDER", "JAGUAR"]) {
     railHtml += `<div class="rail-group-label">${g}</div>`;
     for (const a of DEFAULT_ANCHORS.filter(x => x.group === g)) {
       const rp = resolvedPrices[a.id] || { price: null, status: "poa", inclCoe: true };
-      const disp = effectivePrice(rp);
+      const disp = effectivePrice(rp, allowEst);
       railHtml += `
         <div class="jlr-item ${a.id === state.activeAnchorId ? "active" : ""}" onclick="selectAnchor('${a.id}')">
           <div><div class="jlr-model">${esc(a.model)}</div><div class="jlr-trim">${esc(a.trim)}</div></div>
           <div class="jlr-price">
             <div class="amt ${disp == null ? "muted" : ""}">${disp == null ? (rp.poaHint ? "POA" : "Unlisted") : fmtSgd(disp)}</div>
-            <div class="jlr-tags">${statusBadgeHtml(rp)}<span class="tag ${ptTagClass(a.pt)}">${esc(a.pt)}</span></div>
+            <div class="jlr-tags">${statusBadgeHtml(rp, allowEst)}<span class="tag ${ptTagClass(a.pt)}">${esc(a.pt)}</span></div>
           </div>
         </div>`;
     }
@@ -1015,26 +1044,29 @@ function renderPricingView() {
 
   const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
   const arp = resolvedPrices[anchor.id] || { price: null, status: "poa", inclCoe: true };
-  const anchorVal = effectivePrice(arp);
+  const anchorVal = effectivePrice(arp, allowEst);
   const anchorVol = getMakePeriodVol(anchor.make);
   document.getElementById("pricingLtaTag").textContent = `${state.ltaPeriod} ${state.ltaYear}`;
+
+  const anchorMeta = arp.status === "estimate" && allowEst
+    ? `Est. via <strong>${esc(arp.sourceLabel || "SG Market")}</strong> (${esc(arp.scrapedModel || "")})`
+    : (arp.scrapedModel && arp.status === "live"
+      ? `Matched Sgcarmart row: <strong>${esc(arp.scrapedModel)}</strong> (${arp.matchType === "exact" ? "Exact Trim" : "Model Range"})`
+      : "No published live AD price on Sgcarmart &mdash; enter a manual price on the right if needed");
 
   document.getElementById("anchorHero").innerHTML = `
     <div>
       <div class="mini-note" style="text-transform:uppercase; font-weight:700; letter-spacing:0.6px; color:var(--gold-bright);">${esc(anchor.make)} &bull; Selected Anchor</div>
       <div style="font-size:21px; font-weight:800; margin-top:2px;">${esc(anchor.model)} <span style="font-weight:400; color:var(--muted);">${esc(anchor.trim)}</span></div>
-      <div class="hero-meta">
-        ${arp.scrapedModel ? `Matched Sgcarmart row: <strong>${esc(arp.scrapedModel)}</strong> (${arp.matchType === "exact" ? "Exact Trim" : "Model Range"})` : "No published live dollar price on Sgcarmart &mdash; enter a manual price on the right if needed"}
-        ${arp.url ? ` &middot; <a href="${esc(arp.url)}" target="_blank" rel="noopener">View listing &#x2197;</a>` : ""}
-      </div>
+      <div class="hero-meta">${anchorMeta}${arp.url ? ` &middot; <a href="${esc(arp.url)}" target="_blank" rel="noopener">Source &#x2197;</a>` : ""}</div>
     </div>
     <div style="text-align:right;">
       <div class="hero-price ${anchorVal == null ? "muted" : ""}">${fmtSgd(anchorVal)}</div>
       <div class="hero-meta" style="display:flex; justify-content:flex-end; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;">
-        ${statusBadgeHtml(arp)}
+        ${statusBadgeHtml(arp, allowEst)}
         <span class="tag ${ptTagClass(anchor.pt)}">${esc(anchor.pt)}</span>
-        <input type="number" class="inline-price-input" value="${arp.price != null ? Math.round(arp.price) : ""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}', this.value, ${arp.inclCoe !== false})" title="Override anchor price manually (clear to revert)" />
-        ${state.manualEdits[anchor.id] ? `<button class="btn-sm" onclick="clearManualEdit('${esc(anchor.id)}')" title="Revert manual edit">Revert</button>` : ""}
+        <input type="number" class="inline-price-input" value="${(arp.price != null && (allowEst || arp.status !== "estimate")) ? Math.round(arp.price) : ""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}', this.value, ${arp.inclCoe !== false})" title="Override anchor price manually (clear to revert)" />
+        ${state.manualEdits[anchor.id] ? `<button class="btn-sm" onclick="clearManualEdit('${esc(anchor.id)}')">Revert</button>` : ""}
         ${anchorVol != null ? `<span class="pill" style="padding:2px 8px; font-size:11px;">LTA ${esc(anchor.make)} ${state.ltaPeriod} ${state.ltaYear}: <strong>${fmtInt(anchorVol)}</strong></span>` : ""}
       </div>
     </div>`;
@@ -1047,7 +1079,7 @@ function renderPricingView() {
     ...(anchorVal != null ? [{ id: anchor.id, isAnchor: true, name: `${anchor.model} ${anchor.trim}`, pt: anchor.pt, rp: arp, val: anchorVal }] : []),
     ...rivalObjs.map(r => {
       const rp = resolvedPrices[r.id] || { price: null, status: "poa", inclCoe: r.inclCoe };
-      return { id: r.id, isAnchor: false, name: `${r.make} ${r.name}`, pt: r.pt, rp, val: effectivePrice(rp) };
+      return { id: r.id, isAnchor: false, name: `${r.make} ${r.name}`, pt: r.pt, rp, val: effectivePrice(rp, allowEst) };
     }).filter(x => x.val != null)
   ].sort((a, b) => a.val - b.val);
 
@@ -1058,37 +1090,39 @@ function renderPricingView() {
     const diff = hasDiff ? r.val - anchorVal : 0;
     const diffTxt = r.isAnchor ? "ANCHOR" : (hasDiff ? `${diff >= 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}` : "—");
     const diffCls = r.isAnchor ? "color:var(--gold-bright)" : (hasDiff ? (diff > 0 ? "color:#34d399" : "color:#fb7185") : "color:var(--muted)");
-    const barCls = r.isAnchor ? "anchor" : (r.rp.status === "manual" ? "rival-manual" : "rival-live");
+    const barCls = r.isAnchor ? "anchor" : (r.rp.status === "manual" ? "rival-manual" : (r.rp.status === "estimate" ? "rival-est" : "rival-live"));
+    const barTxt = r.rp.status === "estimate" ? "EST" : r.rp.status.toUpperCase();
     return `
       <div class="ladder-row">
         <div>
           <div class="ladder-name" title="${esc(r.name)}">${esc(r.name)}</div>
-          <div class="ladder-sub">${esc(r.pt)} &middot; ${r.rp.inclCoe === false && state.basis === "otr" ? "w/o COE + Cat B" : (r.rp.inclCoe === false ? "w/o COE" : "incl. COE")}</div>
+          <div class="ladder-sub">${esc(r.pt)} &middot; ${r.rp.status === "estimate" ? esc(r.rp.sourceLabel || "Estimate") : (r.rp.inclCoe === false && state.basis === "otr" ? "w/o COE + Cat B" : (r.rp.inclCoe === false ? "w/o COE" : "incl. COE"))}</div>
         </div>
-        <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%;">${pct >= 26 ? esc(r.rp.status.toUpperCase()) : ""}</div></div>
+        <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%;">${pct >= 24 ? esc(barTxt) : ""}</div></div>
         <div class="ladder-val"><div>${fmtSgd(r.val)}</div><div class="ladder-delta" style="${diffCls}">${diffTxt}</div></div>
       </div>`;
-  }).join("") : `<div class="mini-note" style="padding:12px 0;">No live or manual prices available for this shortlist yet. Enter manual prices in the matrix below or sync <code>prices.json</code>.</div>`;
+  }).join("") : `<div class="mini-note" style="padding:12px 0;">No priced models in this shortlist. Enable POA Estimates, sync <code>prices.json</code>, or enter manual prices below.</div>`;
 
   document.getElementById("matrixCount").textContent = `${rivalObjs.length} rivals shown`;
   document.getElementById("competitorTableBody").innerHTML = rivalObjs.map(r => {
     const rp = resolvedPrices[r.id] || { price: null, status: "poa", inclCoe: r.inclCoe };
-    const val = effectivePrice(rp);
+    const val = effectivePrice(rp, allowEst);
     const hasDiff = val != null && anchorVal != null;
     const diff = hasDiff ? val - anchorVal : null;
     const diffPct = hasDiff && anchorVal ? ((diff / anchorVal) * 100).toFixed(1) : null;
     const vol = getMakePeriodVol(r.make);
+    const subText = (rp.status === "estimate" && allowEst)
+      ? `Est. via ${rp.sourceLabel || "Market Benchmark"}`
+      : (rp.status === "live" && rp.scrapedModel ? rp.scrapedModel : (rp.status === "manual" ? "Manual entry" : (rp.poaHint ? "POA on Sgcarmart" : "Not currently listed on Sgcarmart")));
+    const inputVal = (rp.price != null && (allowEst || rp.status !== "estimate")) ? Math.round(rp.price) : "";
     return `
       <tr>
-        <td>
-          <div style="font-weight:600;">${esc(r.make)} ${esc(r.name)}</div>
-          <div class="mini-note">${rp.scrapedModel ? esc(rp.scrapedModel) : (rp.status === "manual" ? "Manual entry" : (rp.poaHint ? "POA on Sgcarmart" : "Not currently listed on Sgcarmart"))}</div>
-        </td>
+        <td><div style="font-weight:600;">${esc(r.make)} ${esc(r.name)}</div><div class="mini-note">${esc(subText)}</div></td>
         <td><span class="tag ${ptTagClass(r.pt)}">${esc(r.pt)}</span></td>
-        <td>${statusBadgeHtml(rp)}</td>
+        <td>${statusBadgeHtml(rp, allowEst)}</td>
         <td class="num">
           <div style="display:inline-flex; gap:4px; align-items:center;">
-            <input type="number" class="inline-price-input" value="${rp.price != null ? Math.round(rp.price) : ""}" placeholder="POA / Enter S$" onchange="editItemPrice('${esc(r.id)}', this.value, ${rp.inclCoe !== false})" />
+            <input type="number" class="inline-price-input" value="${inputVal}" placeholder="POA / Enter S$" onchange="editItemPrice('${esc(r.id)}', this.value, ${rp.inclCoe !== false})" />
             ${state.manualEdits[r.id] ? `<button class="btn-sm" onclick="clearManualEdit('${esc(r.id)}')" title="Clear manual price">&#x21ba;</button>` : ""}
           </div>
           ${val != null && rp.inclCoe === false && state.basis === "otr" ? `<div class="mini-note">OTR: ${fmtSgd(val)}</div>` : ""}
@@ -1143,18 +1177,15 @@ function getCohortRows() {
     sgTotal += cur.t; sgPrev += prev.t;
     if (!inCohort(makeKey, state.ltaCohort)) continue;
 
-    // Only BEV + PHEV counted as Electrified; MHEV/HEV grouped under ICE
+    // Strictly BEV + PHEV counted as Electrified; MHEV/HEV grouped under ICE
     const elecUnits = cur.ev + cur.phev;
     const iceTotal = cur.ice + cur.hev;
     rows.push({
       make: makeKey, vol: cur.t, prevVol: prev.t,
       yoy: prev.t > 0 ? ((cur.t - prev.t) / prev.t) * 100 : null,
-      q1: sumMakeMonths(feed, makeKey, q1M).t,
-      q2: sumMakeMonths(feed, makeKey, q2M).t,
-      q3: sumMakeMonths(feed, makeKey, q3M).t,
-      q4: sumMakeMonths(feed, makeKey, q4M).t,
-      amd: cur.amd, pi: cur.pi,
-      piPct: cur.t > 0 ? (cur.pi / cur.t) * 100 : 0,
+      q1: sumMakeMonths(feed, makeKey, q1M).t, q2: sumMakeMonths(feed, makeKey, q2M).t,
+      q3: sumMakeMonths(feed, makeKey, q3M).t, q4: sumMakeMonths(feed, makeKey, q4M).t,
+      amd: cur.amd, pi: cur.pi, piPct: cur.t > 0 ? (cur.pi / cur.t) * 100 : 0,
       suv: cur.suv, suvPct: cur.t > 0 ? (cur.suv / cur.t) * 100 : 0,
       ev: cur.ev, phev: cur.phev, hev: cur.hev, ice: cur.ice, iceTotal,
       elecUnits, elecPct: cur.t > 0 ? (elecUnits / cur.t) * 100 : 0
@@ -1278,36 +1309,42 @@ function renderLtaTrendChart() {
     : `<span class="legend-item"><span class="swatch" style="background:#e5c158;"></span> ${esc(curYr)}</span>`;
 }
 
-function getAvgLivePriceByMake() {
+function getAvgPriceByMake(allowEst) {
   const buckets = {};
   const add = (make, rp) => {
-    if (!rp || (rp.status !== "live" && rp.status !== "manual")) return;
-    const val = effectivePrice(rp);
+    if (!rp) return;
+    const valid = rp.status === "live" || rp.status === "manual" || (allowEst && rp.status === "estimate");
+    if (!valid) return;
+    const val = effectivePrice(rp, allowEst);
     if (!val || val < 100000) return;
     const nm = normMake(make);
-    if (!buckets[nm]) buckets[nm] = [];
-    buckets[nm].push(val);
+    if (!buckets[nm]) buckets[nm] = { vals: [], hasEst: false };
+    buckets[nm].vals.push(val);
+    if (rp.status === "estimate") buckets[nm].hasEst = true;
   };
   DEFAULT_ANCHORS.forEach(a => add(a.make, resolvedPrices[a.id]));
   Object.values(getAllRivals()).forEach(r => add(r.make, resolvedPrices[r.id]));
   const avgs = {};
-  Object.keys(buckets).forEach(nm => { avgs[nm] = buckets[nm].reduce((s, v) => s + v, 0) / buckets[nm].length; });
+  Object.keys(buckets).forEach(nm => {
+    const b = buckets[nm];
+    avgs[nm] = { avg: b.vals.reduce((s, v) => s + v, 0) / b.vals.length, hasEst: b.hasEst };
+  });
   return avgs;
 }
 
 function renderLtaBubbleChart(cachedRows) {
   const rows = cachedRows || getCohortRows().rows;
-  const priceMap = getAvgLivePriceByMake();
+  const priceMap = getAvgPriceByMake(state.showEstimatesBubble);
   const points = rows
     .filter(r => r.vol > 0 && priceMap[normMake(r.make)])
     .map(r => {
-      const avgP = priceMap[normMake(r.make)];
-      return { make: r.make, nm: normMake(r.make), x: avgP, y: r.vol, suv: r.suv, suvPct: r.suvPct, estVal: avgP * r.vol };
+      const pm = priceMap[normMake(r.make)];
+      return { make: r.make, nm: normMake(r.make), x: pm.avg, hasEst: pm.hasEst, y: r.vol, suv: r.suv, suvPct: r.suvPct, estVal: pm.avg * r.vol };
     });
 
   const wrap = document.getElementById("bubbleSvgWrap");
   if (!points.length) {
-    wrap.innerHTML = `<div class="mini-note" style="padding:30px; text-align:center;">Sync <code>prices.json</code> or enter manual prices to plot Live OTR Price vs. LTA Volume.</div>`;
+    wrap.innerHTML = `<div class="mini-note" style="padding:30px; text-align:center;">Sync <code>prices.json</code> or enable Estimates to plot OTR Price vs. LTA Volume.</div>`;
     return;
   }
 
@@ -1318,7 +1355,6 @@ function renderLtaBubbleChart(cachedRows) {
     else if (state.ltaBubbleSize === "suvVol") p.r = p.suv > 0 ? 5 + Math.sqrt(p.suv / maxSuvVol) * 20 : 4;
     else p.r = 5 + (p.suvPct / 100) * 14;
   });
-  // Draw largest bubbles first so smaller bubbles (e.g. Land Rover) sit cleanly on top
   points.sort((a, b) => b.r - a.r);
 
   const W = 560, H = 260, padL = 48, padR = 26, padT = 22, padB = 34;
@@ -1350,10 +1386,11 @@ function renderLtaBubbleChart(cachedRows) {
     const isSel = p.make === state.ltaTrendMake;
     const shortLbl = p.make.replace("MERCEDES BENZ","MB").replace("ASTON MARTIN","ASTON").replace("LAMBORGHINI","LAMBO").replace("ROLLS ROYCE","R-R");
     const valM = (p.estVal / 1e6).toFixed(1);
+    const dash = p.hasEst ? 'stroke-dasharray="3,2"' : "";
     return `
       <g style="cursor:pointer;" onclick="focusLtaMake('${esc(p.make)}')">
-        <circle cx="${cx}" cy="${cy}" r="${p.r.toFixed(1)}" fill="${fill}" fill-opacity="${isJlr ? 0.85 : 0.62}" stroke="${isSel ? "#ffffff" : fill}" stroke-width="${isSel ? 2.2 : 1}">
-          <title>${p.make}: ${p.y} units | Avg ${fmtSgd(p.x)} | Est. Value S$${valM}M | SUV: ${p.suv} (${p.suvPct.toFixed(0)}%)</title>
+        <circle cx="${cx}" cy="${cy}" r="${p.r.toFixed(1)}" fill="${fill}" fill-opacity="${isJlr ? 0.85 : 0.62}" stroke="${isSel ? "#ffffff" : fill}" stroke-width="${isSel ? 2.2 : 1.3}" ${dash}>
+          <title>${p.make}: ${p.y} units | Avg ${fmtSgd(p.x)}${p.hasEst ? " (incl. POA est.)" : ""} | Est. Value S$${valM}M | SUV: ${p.suv} (${p.suvPct.toFixed(0)}%)</title>
         </circle>
         <text x="${cx}" y="${cy - p.r - 3}" text-anchor="middle" fill="${isJlr ? "#fef08a" : "#cbd5e1"}" font-size="9" font-weight="${isJlr ? 700 : 500}">${esc(shortLbl)}</text>
       </g>`;
@@ -1461,11 +1498,12 @@ function renderDiffPreview(feed) {
     matched++;
     const prev = resolvedPrices[item.id] ? resolvedPrices[item.id].price : null;
     const diff = prev != null ? m.value - prev : null;
+    const badge = m.isEst ? `<span class="tag tag-est">Estimate</span>` : `<span class="tag ${m.isExact ? "tag-live" : "tag-range"}">${m.isExact ? "Exact Trim" : "Model Range"}</span>`;
     rows.push(`
       <tr>
-        <td><span class="tag ${m.isExact ? "tag-live" : "tag-range"}">${m.isExact ? "Exact Trim" : "Model Range"}</span></td>
+        <td>${badge}</td>
         <td><strong>${esc(item.model || item.name)}</strong><div class="mini-note">${esc(item.trim || item.make)}</div></td>
-        <td class="mini-note">${esc(m.row.model)}</td>
+        <td class="mini-note">${esc(m.row.model)}${m.row.source_label ? ` &middot; ${esc(m.row.source_label)}` : ""}</td>
         <td class="num">${prev != null ? fmtSgd(prev) : "POA"} &rarr; <strong>${fmtSgd(m.value)}</strong></td>
         <td class="num" style="color:${diff == null ? "var(--muted)" : (diff > 0 ? "#fb7185" : (diff < 0 ? "#34d399" : "var(--muted)"))}">${diff == null || diff === 0 ? "—" : `${diff > 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}`}</td>
       </tr>`);
@@ -1481,14 +1519,17 @@ function renderRawFeedTable(feedOverride) {
   const filtered = models.filter(m => !q || String(m.model || "").toLowerCase().includes(q));
   lastFilteredRaw = filtered.slice(0, 200);
   document.getElementById("rawFeedCount").textContent = `${filtered.length} / ${models.length} items`;
-  document.getElementById("rawFeedBody").innerHTML = lastFilteredRaw.map((m, idx) => `
+  document.getElementById("rawFeedBody").innerHTML = lastFilteredRaw.map((m, idx) => {
+    const isEst = Boolean(m.is_estimate) || m.price_tier === "estimate";
+    return `
     <tr>
       <td><div style="font-weight:600;">${esc(m.model)}</div></td>
+      <td><span class="tag ${isEst ? "tag-est" : "tag-live"}">${isEst ? "EST" : "LIVE"}</span> <span class="mini-note">${esc(m.source_label || m.segment || "")}</span></td>
       <td class="num">${fmtSgd(m.price_min)}</td><td class="num">${fmtSgd(m.price_max)}</td>
       <td>${m.incl_coe === false ? "w/o COE" : "Incl."}</td>
-      <td class="mini-note">${esc(m.segment || "")}</td>
       <td class="num"><button class="btn-sm btn-gold" onclick="addFromFeedIdx(${idx})">+ Add</button></td>
-    </tr>`).join("") || `<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--muted);">No items in prices.json.</td></tr>`;
+    </tr>`;
+  }).join("") || `<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--muted);">No items in prices.json.</td></tr>`;
 }
 
 function addFromFeedIdx(idx) {
