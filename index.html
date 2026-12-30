@@ -1489,4 +1489,284 @@ function renderLtaBubbleChart(cachedRows) {
   const maxEstVal = Math.max(1, ...points.map(p => p.estVal)), maxSuvVol = Math.max(1, ...points.map(p => p.suv));
   points.forEach(p => {
     if (state.ltaBubbleSize === "value") p.r = 5 + Math.sqrt(p.estVal / maxEstVal) * 20;
-    else if (state.ltaBubbleSize === "suvVol") p.r =
+    else if (state.ltaBubbleSize === "suvVol") p.r = p.suv > 0 ? 5 + Math.sqrt(p.suv / maxSuvVol) * 20 : 4;
+    else p.r = 5 + (p.suvPct / 100) * 14;
+  });
+  points.sort((a, b) => b.r - a.r);
+
+  const W = 560, H = 260, padL = 48, padR = 26, padT = 22, padB = 34, innerW = W - padL - padR, innerH = H - padT - padB;
+  const minXRaw = Math.min(...points.map(p => p.x)), maxXRaw = Math.max(...points.map(p => p.x)), spanX = Math.max(150000, maxXRaw - minXRaw);
+  const minX = Math.max(0, minXRaw - spanX * 0.12), maxX = maxXRaw + spanX * 0.12;
+  const useLog = state.ltaBubbleScale === "log", txY = (v) => useLog ? Math.log10(Math.max(1, v)) : v;
+  const maxY = Math.max(useLog ? 1 : 10, ...points.map(p => txY(p.y))) * (useLog ? 1.08 : 1.16);
+  const sx = (x) => padL + ((x - minX) / Math.max(1, maxX - minX)) * innerW;
+  const sy = (y) => padT + innerH - (txY(y) / Math.max(0.1, maxY)) * innerH;
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const gy = padT + (innerH * i) / 4, rawV = maxY * (1 - i / 4);
+    grid += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#1f293a" /><text x="${padL - 6}" y="${gy + 4}" text-anchor="end" fill="#7c8ca3" font-size="9.5">${(useLog ? Math.round(Math.pow(10, rawV)) : Math.round(rawV)).toLocaleString()}</text>`;
+    const gx = padL + (innerW * i) / 4, px = minX + ((maxX - minX) * i) / 4;
+    grid += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#1a2231" /><text x="${gx}" y="${H - 12}" text-anchor="middle" fill="#7c8ca3" font-size="9.5">$${Math.round(px / 1000)}k</text>`;
+  }
+
+  const circles = points.map(p => {
+    const cx = sx(p.x), cy = sy(p.y), isJlr = p.nm === "LANDROVER" || p.nm === "JAGUAR";
+    const fill = isJlr ? "#eccb5c" : (ULTRA_COHORT.has(p.nm) ? "#a78bfa" : "#38bdf8"), isSel = p.make === state.ltaTrendMake;
+    const shortLbl = p.make.replace("MERCEDES BENZ","MB").replace("ASTON MARTIN","ASTON").replace("LAMBORGHINI","LAMBO").replace("ROLLS ROYCE","R-R");
+    return `<g style="cursor:pointer;" onclick="focusLtaMake('${esc(p.make)}')"><circle cx="${cx}" cy="${cy}" r="${p.r.toFixed(1)}" fill="${fill}" fill-opacity="${isJlr ? 0.85 : 0.62}" stroke="${isSel ? "#ffffff" : fill}" stroke-width="${isSel ? 2.2 : 1.3}" ${p.hasEst ? 'stroke-dasharray="3,2"' : ""}><title>${p.make}: ${p.y} units | Avg ${fmtSgd(p.x)}${p.hasEst ? " (incl. est.)" : ""} | Est. Value S$${(p.estVal/1e6).toFixed(1)}M | SUV: ${p.suv} (${p.suvPct.toFixed(0)}%)</title></circle><text x="${cx}" y="${cy - p.r - 3}" text-anchor="middle" fill="${isJlr ? "#fef08a" : "#cbd5e1"}" font-size="9" font-weight="${isJlr ? 700 : 500}">${esc(shortLbl)}</text></g>`;
+  }).join("");
+
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${circles}</svg>`;
+}
+
+function renderAmdPiChart(rows) {
+  const sorted = [...rows].filter(r => r.vol > 0).sort((a, b) => b.vol - a.vol).slice(0, 18);
+  document.getElementById("amdPiChart").innerHTML = sorted.map(r => {
+    const amdPct = (r.amd / r.vol) * 100, piPct = (r.pi / r.vol) * 100;
+    return `<div class="stack-row"><div class="stack-label ${normMake(r.make) === "LANDROVER" ? "is-lr" : ""}" title="${esc(r.make)}">${esc(r.make)}</div><div class="stack-track" title="AMD: ${r.amd} (${amdPct.toFixed(1)}%) | PI: ${r.pi} (${piPct.toFixed(1)}%)"><div class="stack-seg" style="width:${amdPct}%; background:#22c55e;"></div><div class="stack-seg" style="width:${piPct}%; background:#f43f5e;"></div></div><div class="stack-num">${piPct > 0 ? `${piPct.toFixed(0)}% PI` : "0% PI"} &middot; ${r.vol}</div></div>`;
+  }).join("") || `<div class="mini-note">No records in this window.</div>`;
+}
+
+function renderPowertrainChart(rows) {
+  const sorted = [...rows].filter(r => r.vol > 0).sort((a, b) => b.vol - a.vol).slice(0, 18);
+  document.getElementById("powertrainChart").innerHTML = sorted.map(r => {
+    const d = Math.max(1, r.ev + r.phev + r.iceTotal);
+    return `<div class="stack-row"><div class="stack-label ${normMake(r.make) === "LANDROVER" ? "is-lr" : ""}" title="${esc(r.make)}">${esc(r.make)}</div><div class="stack-track" title="BEV: ${r.ev} | PHEV: ${r.phev} | ICE total: ${r.iceTotal} (MHEV/HEV: ${r.hev}, Petrol/Diesel: ${r.ice})"><div class="stack-seg" style="width:${(r.ev/d)*100}%; background:#22c55e;"></div><div class="stack-seg" style="width:${(r.phev/d)*100}%; background:#14b8a6;"></div><div class="stack-seg" style="width:${(r.iceTotal/d)*100}%; background:#f59e0b;"></div></div><div class="stack-num">${r.elecPct.toFixed(0)}% Elec</div></div>`;
+  }).join("") || `<div class="mini-note">No records in this window.</div>`;
+}
+
+function renderLtaTable(cachedRows) {
+  const rows = cachedRows || getCohortRows().rows;
+  const q = (document.getElementById("ltaSearchInput").value || "").trim().toLowerCase();
+  const filtered = rows.filter(r => !q || r.make.toLowerCase().includes(q));
+  const { col, dir } = state.ltaSort, mul = dir === "asc" ? 1 : -1;
+  filtered.sort((a, b) => col === "make" ? a.make.localeCompare(b.make) * mul : (((a[col] ?? -99999) - (b[col] ?? -99999)) * mul || b.vol - a.vol));
+
+  document.getElementById("ltaTableBody").innerHTML = filtered.map(r => {
+    const nm = normMake(r.make);
+    const cls = nm === "LANDROVER" ? "highlight-lr clickable" : (nm === "JAGUAR" ? "highlight-jag clickable" : "clickable");
+    const yoyHtml = r.yoy == null ? "—" : `<span class="${r.yoy >= 0 ? "delta-down" : "delta-up"}">${r.yoy >= 0 ? "+" : ""}${r.yoy.toFixed(1)}%</span>`;
+    return `<tr class="${cls}" onclick="focusLtaMake('${esc(r.make)}')"><td><strong>${esc(r.make)}</strong></td><td class="num"><strong>${fmtInt(r.vol)}</strong></td><td class="num">${yoyHtml}</td><td class="num">${fmtInt(r.q1)}</td><td class="num">${fmtInt(r.q2)}</td><td class="num">${fmtInt(r.q3)}</td><td class="num">${fmtInt(r.q4)}</td><td class="num">${fmtInt(r.amd)}</td><td class="num">${fmtInt(r.pi)}</td><td class="num">${r.piPct.toFixed(1)}%</td><td class="num">${r.suvPct.toFixed(0)}%</td><td class="num" style="color:var(--teal); font-weight:600;">${r.elecPct.toFixed(0)}%</td><td class="num" style="white-space:nowrap; font-size:11.5px; color:var(--muted);" title="MHEV/HEV: ${r.hev} | Pure Petrol/Diesel: ${r.ice}"><span style="color:#86efac;">${r.ev}</span> / <span style="color:#5eead4;">${r.phev}</span> / <span style="color:#fcd34d;">${r.iceTotal}</span></td></tr>`;
+  }).join("") || `<tr><td colspan="13" style="text-align:center; padding:20px; color:var(--muted);">No matching makes found.</td></tr>`;
+}
+
+function focusLtaMake(makeKey) {
+  state.ltaTrendMake = makeKey;
+  const sel = document.getElementById("trendMakeSelect"); if (sel) sel.value = makeKey;
+  renderLtaTrendChart(); renderLtaBubbleChart();
+}
+
+/* ===================== TAB 3: MARKET INTEL (2027-2029) ===================== */
+function getAllIntel() {
+  return [...DEFAULT_INTEL, ...(state.customIntel || [])];
+}
+
+function renderIntelView() {
+  const all = getAllIntel();
+  const c27 = all.filter(x => x.year === "2027").length;
+  const c28 = all.filter(x => x.year === "2028").length;
+  const c29 = all.filter(x => x.year === "2029").length;
+  const hi = all.filter(x => x.threat === "HIGH").length;
+  const jlrOwn = all.filter(x => x.threat === "JLR").length;
+  const elecPipe = all.filter(x => x.pt === "BEV" || x.pt === "PHEV" || x.pt === "Multi").length;
+
+  document.getElementById("intelKpis").innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">Tracked Pipeline (2027–2029)</div><div class="kpi-val">${all.length}</div><div class="kpi-foot">2027: <strong>${c27}</strong> &middot; 2028: <strong>${c28}</strong> &middot; 2029: <strong>${c29}</strong></div></div>
+    <div class="kpi-card"><div class="kpi-label">High-Threat Rival Launches</div><div class="kpi-val" style="color:var(--red);">${hi}</div><div class="kpi-foot">Direct Range Rover &amp; Defender cross-shops</div></div>
+    <div class="kpi-card"><div class="kpi-label">JLR Own Pipeline Tracked</div><div class="kpi-val gold">${jlrOwn}</div><div class="kpi-foot">RR Electric, RR GT/Velar EV, Defender Sport</div></div>
+    <div class="kpi-card"><div class="kpi-label">Electrified / Multi-Energy</div><div class="kpi-val" style="color:var(--teal);">${Math.round((elecPipe / Math.max(1, all.length)) * 100)}%</div><div class="kpi-foot">${elecPipe} of ${all.length} launches offer BEV or PHEV</div></div>`;
+
+  const f = state.intelFilter;
+  const q = (document.getElementById("intelSearchInput").value || "").trim().toLowerCase();
+  const filtered = all.filter(x => {
+    if (f.year !== "ALL" && x.year !== f.year) return false;
+    if (f.target !== "ALL" && x.target !== f.target) return false;
+    if (f.pt !== "ALL" && x.pt !== f.pt) return false;
+    if (f.threat !== "ALL" && x.threat !== f.threat) return false;
+    if (q && !`${x.brand} ${x.model} ${x.specs || ""} ${x.notes || ""} ${x.target}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const years = ["2027", "2028", "2029"].filter(y => filtered.some(x => x.year === y));
+  const wrap = document.getElementById("intelTimeline");
+  if (!years.length) {
+    wrap.innerHTML = `<div class="card mini-note" style="text-align:center; padding:28px;">No pipeline launches match your current filters.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = years.map(y => {
+    const items = filtered.filter(x => x.year === y);
+    return `
+      <div class="year-section">
+        <div class="year-heading">
+          <span class="year-pill">${y} LAUNCHES (${items.length})</span>
+          <div class="year-line"></div>
+        </div>
+        <div class="intel-grid">
+          ${items.map(x => {
+            const threatTag = x.threat === "JLR"
+              ? `<span class="tag tag-jlr">JLR PIPELINE</span>`
+              : (x.threat === "HIGH" ? `<span class="tag tag-high">HIGH THREAT</span>` : `<span class="tag tag-med">MEDIUM</span>`);
+            return `
+              <div class="intel-card ${x.threat === "JLR" ? "is-jlr" : (x.threat === "HIGH" ? "is-high" : "")}">
+                <div class="intel-top">
+                  <div>
+                    <div class="intel-brand">${esc(x.brand)} &bull; ${esc(x.window)}</div>
+                    <div class="intel-model">${esc(x.model)}</div>
+                  </div>
+                  <div class="intel-tags">
+                    ${threatTag}
+                    <span class="tag ${ptTagClass(x.pt)}">${esc(x.pt)}</span>
+                  </div>
+                </div>
+                <div class="intel-meta-grid">
+                  <div><div class="intel-meta-k">JLR Target</div><div class="intel-meta-v">${esc(x.target)}</div></div>
+                  <div><div class="intel-meta-k">Est. SG Price</div><div class="intel-meta-v" style="color:var(--gold-bright);">${esc(x.estPrice || "TBC")}</div></div>
+                </div>
+                ${x.specs ? `<div style="font-size:11.5px; color:#cbd5e1;"><strong>Key Spec:</strong> ${esc(x.specs)}</div>` : ""}
+                <div class="intel-notes">${esc(x.notes)}</div>
+                <div class="intel-foot">
+                  <span>${x.isCustom ? "Private Local Note" : "Market Intel Baseline (Dec 2026)"}</span>
+                  ${x.isCustom ? `<button class="btn-sm" onclick="deleteCustomIntel('${esc(x.id)}')">Delete</button>` : ""}
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function openAddIntelModal() { document.getElementById("addIntelModal").classList.add("open"); }
+function closeAddIntelModal() { document.getElementById("addIntelModal").classList.remove("open"); }
+function submitAddIntel() {
+  const brand = document.getElementById("inBrand").value.trim(), model = document.getElementById("inModel").value.trim();
+  if (!brand || !model) { alert("Please enter brand and model."); return; }
+  state.customIntel.push({
+    id: "ci_" + Date.now(), isCustom: true,
+    year: document.getElementById("inYear").value,
+    window: document.getElementById("inWindow").value.trim() || document.getElementById("inYear").value,
+    brand, model, pt: document.getElementById("inPt").value,
+    target: document.getElementById("inTarget").value, threat: document.getElementById("inThreat").value,
+    estPrice: document.getElementById("inPrice").value.trim() || "TBC",
+    specs: "", notes: document.getElementById("inNotes").value.trim() || "Custom field intel."
+  });
+  saveSettings(); closeAddIntelModal(); renderIntelView();
+  ["inBrand","inModel","inWindow","inPrice","inNotes"].forEach(id => { document.getElementById(id).value = ""; });
+}
+function deleteCustomIntel(id) {
+  state.customIntel = (state.customIntel || []).filter(x => x.id !== id);
+  saveSettings(); renderIntelView();
+}
+
+/* ===================== MODALS & FEED EXPLORER ===================== */
+function syncModalInputs() {
+  document.getElementById("pricesUrlInput").value = state.pricesUrl;
+  document.getElementById("ltaUrlInput").value = state.ltaUrl;
+  document.getElementById("chkAutoSync").checked = state.autoSync;
+  document.getElementById("chkOverwriteManual").checked = state.overwriteManual;
+}
+function openModal(tab) {
+  syncModalInputs(); switchModalTab(tab || "live");
+  document.getElementById("syncModal").classList.add("open");
+  if (state.pricesFeed) { renderDiffPreview(state.pricesFeed); renderRawFeedTable(state.pricesFeed); }
+}
+function closeModal() { document.getElementById("syncModal").classList.remove("open"); }
+function switchModalTab(tab) {
+  document.getElementById("modalTabLive").classList.toggle("active", tab === "live");
+  document.getElementById("modalTabPaste").classList.toggle("active", tab === "paste");
+  document.getElementById("modalBodyLive").classList.toggle("hidden", tab !== "live");
+  document.getElementById("modalBodyPaste").classList.toggle("hidden", tab !== "paste");
+}
+
+function renderDiffPreview(feed) {
+  const models = (feed && feed.models) || []; const rows = []; let matched = 0;
+  for (const item of [...DEFAULT_ANCHORS, ...Object.values(getAllRivals())]) {
+    const m = findBestMatch(item, models); if (!m) continue;
+    matched++;
+    const prev = resolvedPrices[item.id] ? resolvedPrices[item.id].price : null;
+    const diff = prev != null ? m.value - prev : null;
+    const badge = m.isEst ? `<span class="tag tag-est">Estimate</span>` : `<span class="tag ${m.isExact ? "tag-live" : "tag-range"}">${m.isExact ? "Exact Trim" : "Model Range"}</span>`;
+    rows.push(`<tr><td>${badge}</td><td><strong>${esc(item.model || item.name)}</strong><div class="mini-note">${esc(item.trim || item.make)}</div></td><td class="mini-note">${esc(m.row.model)}${m.row.source_label ? ` &middot; ${esc(m.row.source_label)}` : ""}</td><td class="num">${prev != null ? fmtSgd(prev) : "POA"} &rarr; <strong>${fmtSgd(m.value)}</strong></td><td class="num" style="color:${diff == null ? "var(--muted)" : (diff > 0 ? "#fb7185" : (diff < 0 ? "#34d399" : "var(--muted)"))}">${diff == null || diff === 0 ? "—" : `${diff > 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}`}</td></tr>`);
+  }
+  document.getElementById("diffSummary").textContent = `${matched} matched items`;
+  document.getElementById("diffPreviewBody").innerHTML = rows.join("") || `<tr><td colspan="5" style="text-align:center; padding:16px; color:var(--muted);">No matching trims found in current feed.</td></tr>`;
+}
+
+function renderRawFeedTable(feedOverride) {
+  const feed = feedOverride || state.pricesFeed, models = (feed && Array.isArray(feed.models)) ? feed.models : [];
+  const q = (document.getElementById("rawSearchInput").value || "").trim().toLowerCase();
+  const filtered = models.filter(m => !q || String(m.model || "").toLowerCase().includes(q));
+  lastFilteredRaw = filtered.slice(0, 200);
+  document.getElementById("rawFeedCount").textContent = `${filtered.length} / ${models.length} items`;
+  document.getElementById("rawFeedBody").innerHTML = lastFilteredRaw.map((m, idx) => {
+    const isEst = Boolean(m.is_estimate) || m.price_tier === "estimate";
+    return `<tr><td><div style="font-weight:600;">${esc(m.model)}</div></td><td><span class="tag ${isEst ? "tag-est" : "tag-live"}">${isEst ? "EST" : "LIVE"}</span> <span class="mini-note">${esc(m.source_label || m.segment || "")}</span></td><td class="num">${fmtSgd(m.price_min)}</td><td class="num">${fmtSgd(m.price_max)}</td><td>${m.incl_coe === false ? "w/o COE" : "Incl."}</td><td class="num"><button class="btn-sm btn-gold" onclick="addFromFeedIdx(${idx})">+ Add</button></td></tr>`;
+  }).join("") || `<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--muted);">No items in prices.json.</td></tr>`;
+}
+
+function addFromFeedIdx(idx) {
+  const m = lastFilteredRaw[idx]; if (!m) return;
+  const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
+  const parts = String(m.model || "").split(" "), make = parts.slice(0, ["Land","Aston","Rolls"].includes(parts[0]) ? 2 : 1).join(" ");
+  const id = "custom_" + Date.now(), tokens = normalizeModelText(m.model).split(" ").filter(t => t.length >= 2).slice(0, 4);
+  state.customRivals[id] = {
+    id, make, name: m.model.replace(make, "").trim() || m.model,
+    pt: /phev|plug/i.test(m.model) ? "PHEV" : (/electric|\bev\b/i.test(m.model) ? "EV" : (/hybrid|mhev/i.test(m.model) ? "MHEV" : "ICE")),
+    inclCoe: m.incl_coe !== false, match: { familyTokens: tokens, familyExclude: [], trimRequired: [], trimForbidden: [], pick: "min" }
+  };
+  state.anchorRivalLinks[anchor.id] = [...new Set([...getAnchorRivalIds(anchor), id])];
+  saveSettings(); recomputeMatches(); renderPricingView();
+  alert(`Added "${m.model}" to ${anchor.model} shortlist.`);
+}
+
+function openAddRivalModal() { document.getElementById("addRivalModal").classList.add("open"); }
+function closeAddRivalModal() { document.getElementById("addRivalModal").classList.remove("open"); }
+function submitAddRival() {
+  const make = document.getElementById("addRivalMake").value.trim(), name = document.getElementById("addRivalName").value.trim();
+  const pt = document.getElementById("addRivalPt").value, rawP = document.getElementById("addRivalPrice").value.trim();
+  const price = rawP ? parseInt(rawP, 10) : null, inclCoe = document.getElementById("addRivalInclCoe").checked;
+  if (!make || !name) { alert("Please enter make and model name."); return; }
+  const id = "custom_" + Date.now();
+  state.customRivals[id] = {
+    id, make, name, pt, inclCoe, manualPrice: price || null,
+    match: { familyTokens: normalizeModelText(`${make} ${name}`).split(" ").filter(t => t.length >= 2).slice(0, 3), familyExclude: [], trimRequired: [], trimForbidden: [], pick: "min" }
+  };
+  if (price) state.manualEdits[id] = { price, inclCoe };
+  const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
+  state.anchorRivalLinks[anchor.id] = [...getAnchorRivalIds(anchor), id];
+  saveSettings(); recomputeMatches(); renderPricingView(); closeAddRivalModal();
+}
+
+function applySmartPaste() {
+  const lines = (document.getElementById("pasteInput").value || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const allItems = [...DEFAULT_ANCHORS, ...Object.values(getAllRivals())]; let updated = 0;
+  for (const line of lines) {
+    const pm = line.match(/\$\s*([\d,]+)/); if (!pm) continue;
+    const price = parseInt(pm[1].replace(/,/g, ""), 10); if (price < 50000) continue;
+    const woCoe = /w\/o\s*coe|bef\.?\s*coe/i.test(line), normLine = normalizeModelText(line);
+    for (const item of allItems) {
+      const tokens = item.match ? [...item.match.familyTokens, ...(item.match.trimRequired || [])] : normalizeModelText(`${item.make} ${item.model || item.name}`).split(" ").slice(0, 2);
+      if (tokens.length && tokens.every(t => hasWord(normLine, t))) {
+        if (!(item.match && (item.match.trimForbidden || []).some(t => hasWord(normLine, t)))) {
+          state.manualEdits[item.id] = { price, inclCoe: !woCoe }; updated++;
+        }
+      }
+    }
+  }
+  saveSettings(); recomputeMatches(); renderPricingView();
+  if (state.tab === "lta") renderLtaBubbleChart();
+  document.getElementById("pasteStatus").textContent = `Updated ${updated} matching entries.`;
+}
+
+(function init() {
+  loadPersisted(); syncModalInputs(); renderCoeBar();
+  state.ltaFeed = OFFLINE_LTA_FALLBACK;
+  indexLtaMakes(OFFLINE_LTA_FALLBACK);
+  populateYearSelect(["2026"]); populateTrendMakeSelect();
+  recomputeMatches(); renderAll();
+  if (state.autoSync) syncAllFeeds(false);
+})();
+</script>
+</body>
+</html>
