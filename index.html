@@ -3,200 +3,48 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JLR Competitive Pricing & LTA Volume Studio</title>
+<title>JLR Competitive Pricing &amp; LTA Volume Studio</title>
 <style>
   :root {
-    --bg: #0a0d12;
-    --panel: #121720;
-    --panel-2: #181f2b;
-    --panel-3: #1f2837;
-    --border: #263143;
-    --border-soft: #1d2533;
-    --text: #eef2f7;
-    --muted: #93a1b5;
-    --dim: #66758c;
-    --gold: #d4af37;
-    --gold-bright: #eccb5c;
-    --gold-bg: rgba(212, 175, 55, 0.14);
-    --green: #22c55e;
-    --green-bg: rgba(34, 197, 94, 0.14);
-    --red: #f43f5e;
-    --red-bg: rgba(244, 63, 94, 0.14);
-    --blue: #38bdf8;
-    --blue-bg: rgba(56, 189, 248, 0.14);
-    --teal: #14b8a6;
-    --teal-bg: rgba(20, 184, 166, 0.14);
-    --amber: #f59e0b;
-    --amber-bg: rgba(245, 158, 11, 0.14);
-    --purple: #a78bfa;
-    --purple-bg: rgba(167, 139, 250, 0.14);
-    --radius: 12px;
-    --radius-sm: 8px;
+    --bg: #0a0d12; --panel: #121720; --panel-2: #181f2b; --panel-3: #1f2837;
+    --border: #263143; --border-soft: #1d2533; --text: #eef2f7; --muted: #93a1b5; --dim: #66758c;
+    --gold: #d4af37; --gold-bright: #eccb5c; --gold-bg: rgba(212, 175, 55, 0.14);
+    --green: #22c55e; --green-bg: rgba(34, 197, 94, 0.14); --red: #f43f5e; --red-bg: rgba(244, 63, 94, 0.14);
+    --blue: #38bdf8; --blue-bg: rgba(56, 189, 248, 0.14); --teal: #14b8a6; --teal-bg: rgba(20, 184, 166, 0.14);
+    --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.14); --purple: #a78bfa; --purple-bg: rgba(167, 139, 250, 0.14);
+    --radius: 12px; --radius-sm: 8px;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.45;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; min-height: 100vh; -webkit-font-smoothing: antialiased; }
   a { color: var(--gold-bright); text-decoration: none; }
   a:hover { text-decoration: underline; }
-
-  button, input, select, textarea {
-    font-family: inherit;
-    font-size: 13px;
-    color: var(--text);
-  }
-
-  button {
-    cursor: pointer;
-    border: 1px solid var(--border);
-    background: var(--panel-2);
-    border-radius: var(--radius-sm);
-    padding: 7px 12px;
-    min-height: 36px;
-    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    white-space: nowrap;
-  }
-
+  button, input, select, textarea { font-family: inherit; font-size: 13px; color: var(--text); }
+  button { cursor: pointer; border: 1px solid var(--border); background: var(--panel-2); border-radius: var(--radius-sm); padding: 7px 12px; min-height: 36px; transition: background 0.15s, border-color 0.15s, opacity 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
   button:hover { background: var(--panel-3); border-color: #36455d; }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .btn-gold {
-    background: linear-gradient(135deg, #d4af37, #b89222);
-    color: #0b0e14;
-    border-color: #e5c158;
-    font-weight: 600;
-  }
+  .btn-gold { background: linear-gradient(135deg, #d4af37, #b89222); color: #0b0e14; border-color: #e5c158; font-weight: 600; }
   .btn-gold:hover { background: linear-gradient(135deg, #e5c158, #c7a02a); border-color: #f3d77c; }
-
-  .btn-green {
-    background: rgba(34, 197, 94, 0.16);
-    color: #6ee7b7;
-    border-color: rgba(34, 197, 94, 0.35);
-    font-weight: 600;
-  }
+  .btn-green { background: rgba(34, 197, 94, 0.16); color: #6ee7b7; border-color: rgba(34, 197, 94, 0.35); font-weight: 600; }
   .btn-green:hover { background: rgba(34, 197, 94, 0.25); }
-
   .btn-sm { padding: 4px 9px; min-height: 28px; font-size: 12px; }
-
-  input[type="text"], input[type="number"], input[type="url"], select, textarea {
-    background: #0d1118;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 7px 10px;
-    outline: none;
-    transition: border-color 0.15s;
-  }
+  input[type="text"], input[type="number"], input[type="url"], select, textarea { background: #0d1118; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 10px; outline: none; transition: border-color 0.15s; }
   input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
-  .app-shell {
-    max-width: 1460px;
-    margin: 0 auto;
-    padding: 14px 16px 40px;
-  }
-
-  /* Header */
-  .topbar {
-    background: linear-gradient(180deg, #141a24, #0f141c);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .topbar-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .brand-block {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
-    background: var(--gold-bg);
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    color: var(--gold-bright);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 14px;
-    letter-spacing: 0.6px;
-    flex-shrink: 0;
-  }
-
+  .app-shell { max-width: 1460px; margin: 0 auto; padding: 14px 16px 40px; }
+  .topbar { background: linear-gradient(180deg, #141a24, #0f141c); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .topbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .brand-block { display: flex; align-items: center; gap: 12px; }
+  .brand-badge { width: 44px; height: 44px; border-radius: 11px; background: var(--gold-bg); border: 1px solid rgba(212, 175, 55, 0.45); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; letter-spacing: 0.6px; flex-shrink: 0; }
   .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
   .brand-sub { font-size: 12px; color: var(--muted); }
 
-  .tabs {
-    display: inline-flex;
-    background: #0c1017;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 3px;
-    gap: 3px;
-    flex-wrap: wrap;
-  }
-
-  .tab-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-weight: 600;
-    padding: 7px 14px;
-    min-height: 34px;
-    border-radius: 7px;
-  }
+  .tabs { display: inline-flex; background: #0c1017; border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+  .tab-btn { border: none; background: transparent; color: var(--muted); font-weight: 600; padding: 7px 14px; min-height: 34px; border-radius: 7px; }
   .tab-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
-  .tab-btn.active {
-    background: var(--gold-bg);
-    color: var(--gold-bright);
-    border: 1px solid rgba(212, 175, 55, 0.35);
-  }
+  .tab-btn.active { background: var(--gold-bg); color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.35); }
 
-  .status-strip {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-soft);
-  }
-
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
+  .status-strip, .coe-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); }
   .pill strong { color: var(--text); font-weight: 600; }
   .pill.live { border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.08); color: #86efac; }
   .pill.warn { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.1); color: #fcd34d; }
@@ -204,69 +52,21 @@
   .dot.green { background: var(--green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.65); }
   .dot.amber { background: var(--amber); }
 
-  .coe-strip {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-soft);
-  }
-
-  .coe-chip {
-    background: #0d121a;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-  }
+  .coe-chip { background: #0d121a; border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 12px; display: inline-flex; align-items: center; gap: 7px; }
   .coe-chip .label { color: var(--muted); }
   .coe-chip .val { font-weight: 700; color: var(--text); }
   .delta-down { color: #34d399; font-weight: 600; font-size: 11px; }
   .delta-up { color: #fb7185; font-weight: 600; font-size: 11px; }
   .delta-flat { color: var(--dim); font-size: 11px; }
 
-  .segmented {
-    display: inline-flex;
-    background: #0b0f15;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 2px;
-    gap: 2px;
-  }
-  .segmented button {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    min-height: 28px;
-    padding: 4px 10px;
-    font-size: 12px;
-    border-radius: 6px;
-  }
-  .segmented button.active {
-    background: var(--panel-3);
-    color: var(--text);
-    font-weight: 600;
-  }
-
+  .segmented { display: inline-flex; background: #0b0f15; border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+  .segmented button { border: none; background: transparent; color: var(--muted); min-height: 28px; padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+  .segmented button.active { background: var(--panel-3); color: var(--text); font-weight: 600; }
   .spacer { flex: 1; }
 
-  /* Tags */
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-  }
+  .tag { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
   .tag-live { background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(34, 197, 94, 0.3); }
-  .tag-snap { background: rgba(148, 163, 184, 0.14); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
+  .tag-poa { background: rgba(148, 163, 184, 0.14); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
   .tag-manual { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
   .tag-range { background: var(--purple-bg); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
   .tag-phev { background: var(--teal-bg); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.3); }
@@ -274,135 +74,45 @@
   .tag-ev { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
   .tag-ice { background: rgba(244, 63, 94, 0.12); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.25); }
 
-  /* Pricing Layout */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    gap: 14px;
-    align-items: start;
-  }
-
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-  }
-
-  .card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
+  .pricing-grid { display: grid; grid-template-columns: 350px 1fr; gap: 14px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
   .card-title { font-size: 14px; font-weight: 700; }
   .card-sub { font-size: 12px; color: var(--muted); }
 
-  .rail-group-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    margin: 12px 0 6px;
-    padding-left: 2px;
-  }
+  .rail-group-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.7px; text-transform: uppercase; margin: 12px 0 6px; padding-left: 2px; }
   .rail-group-label:first-child { margin-top: 0; }
-
-  .jlr-item {
-    border: 1px solid var(--border);
-    background: var(--panel-2);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 7px;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
+  .jlr-item { border: 1px solid var(--border); background: var(--panel-2); border-radius: 10px; padding: 10px 12px; margin-bottom: 7px; cursor: pointer; transition: border-color 0.15s, background 0.15s; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .jlr-item:hover { border-color: #3f4f6b; background: #1c2432; }
-  .jlr-item.active {
-    border-color: var(--gold);
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), rgba(24, 31, 43, 0.95));
-  }
+  .jlr-item.active { border-color: var(--gold); background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), rgba(24, 31, 43, 0.95)); }
   .jlr-model { font-size: 13px; font-weight: 700; }
   .jlr-trim { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .jlr-price { text-align: right; flex-shrink: 0; }
   .jlr-price .amt { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .jlr-price .amt.muted { color: var(--dim); font-size: 12.5px; font-weight: 600; }
   .jlr-tags { display: flex; gap: 4px; justify-content: flex-end; margin-top: 4px; }
 
-  .detail-hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-soft);
-    margin-bottom: 14px;
-  }
+  .detail-hero { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); margin-bottom: 14px; }
   .hero-price { font-size: 28px; font-weight: 800; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+  .hero-price.muted { color: var(--muted); font-size: 22px; }
   .hero-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-  /* Horizontal Bar Ladder */
   .ladder-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-  .ladder-row {
-    display: grid;
-    grid-template-columns: 205px 1fr 110px;
-    gap: 10px;
-    align-items: center;
-  }
+  .ladder-row { display: grid; grid-template-columns: 205px 1fr 115px; gap: 10px; align-items: center; }
   .ladder-name { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ladder-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar-track {
-    height: 22px;
-    background: #0c1017;
-    border: 1px solid var(--border-soft);
-    border-radius: 6px;
-    position: relative;
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    border-radius: 5px;
-    transition: width 0.25s ease;
-    display: flex;
-    align-items: center;
-    padding-left: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.92);
-  }
+  .bar-track { height: 22px; background: #0c1017; border: 1px solid var(--border-soft); border-radius: 6px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 5px; transition: width 0.25s ease; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.92); }
   .bar-fill.anchor { background: linear-gradient(90deg, #b89222, #e5c158); color: #0a0d12; }
   .bar-fill.rival-live { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
-  .bar-fill.rival-snap { background: linear-gradient(90deg, #475569, #64748b); }
+  .bar-fill.rival-manual { background: linear-gradient(90deg, #d97706, #f59e0b); color: #0a0d12; }
   .ladder-val { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; }
   .ladder-delta { font-size: 11px; font-weight: 600; }
 
-  /* Tables */
   .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  th, td {
-    padding: 9px 10px;
-    text-align: left;
-    border-bottom: 1px solid var(--border-soft);
-    vertical-align: middle;
-  }
-  th {
-    background: #0f141d;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.45px;
-    white-space: nowrap;
-    position: sticky;
-    top: 0;
-  }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+  th { background: #0f141d; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.45px; white-space: nowrap; position: sticky; top: 0; }
   th.sortable { cursor: pointer; user-select: none; }
   th.sortable:hover { color: var(--text); }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -414,166 +124,56 @@
   tbody tr.clickable { cursor: pointer; }
   tbody tr:last-child td { border-bottom: none; }
 
-  /* Inline price edit */
-  .inline-price-input {
-    width: 102px;
-    text-align: right;
-    padding: 4px 6px !important;
-    font-size: 12.5px !important;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
+  .inline-price-input { width: 108px; text-align: right; padding: 4px 6px !important; font-size: 12.5px !important; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .inline-price-input::placeholder { color: var(--dim); font-weight: 400; font-size: 11.5px; }
 
-  /* LTA Workspace */
-  .lta-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px 14px;
-    margin-bottom: 14px;
-  }
-
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .kpi-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+  .lta-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .kpi-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 4px; }
   .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
   .kpi-val { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
   .kpi-val.gold { color: var(--gold-bright); }
   .kpi-foot { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-  .charts-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
   .svg-box { width: 100%; overflow-x: auto; }
   .svg-box svg { display: block; width: 100%; height: auto; }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 8px;
-  }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
   .legend-item { display: inline-flex; align-items: center; gap: 5px; }
   .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-  /* Stacked Bar Rows */
   .stack-list { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
-  .stack-row {
-    display: grid;
-    grid-template-columns: 120px 1fr 78px;
-    gap: 8px;
-    align-items: center;
-    font-size: 12px;
-  }
+  .stack-row { display: grid; grid-template-columns: 120px 1fr 84px; gap: 8px; align-items: center; font-size: 12px; }
   .stack-label { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .stack-label.is-lr { color: var(--gold-bright); }
-  .stack-track {
-    height: 18px;
-    border-radius: 4px;
-    overflow: hidden;
-    background: #0c1017;
-    display: flex;
-    border: 1px solid var(--border-soft);
-  }
+  .stack-track { height: 18px; border-radius: 4px; overflow: hidden; background: #0c1017; display: flex; border: 1px solid var(--border-soft); }
   .stack-seg { height: 100%; transition: width 0.25s; }
   .stack-num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 11.5px; white-space: nowrap; }
 
-  /* Banner */
-  .banner {
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12.5px;
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    background: rgba(245, 158, 11, 0.08);
-    color: #fde68a;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .banner.ok {
-    border-color: rgba(34, 197, 94, 0.35);
-    background: rgba(34, 197, 94, 0.08);
-    color: #bbf7d0;
-  }
+  .banner { border-radius: 10px; padding: 10px 12px; font-size: 12.5px; border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); color: #fde68a; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .banner.ok { border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.08); color: #bbf7d0; }
 
-  /* Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(3, 5, 9, 0.78);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 1000;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 5, 9, 0.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
   .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    width: 100%;
-    max-width: 980px;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  }
-  .modal-head {
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
+  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 980px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+  .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
   .field-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .field-row input[type="url"] { flex: 1; min-width: 220px; }
   .field-label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 5px; display: block; }
   .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text); cursor: pointer; }
   .mini-note { font-size: 11.5px; color: var(--muted); }
-
   .hidden { display: none !important; }
 
-  /* Responsive */
   @media (max-width: 1080px) {
-    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-grid, .charts-grid { grid-template-columns: 1fr; }
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .charts-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .app-shell { padding: 10px 10px 32px; }
     .kpi-grid { grid-template-columns: 1fr 1fr; }
-    .ladder-row { grid-template-columns: 140px 1fr 88px; }
-    .stack-row { grid-template-columns: 95px 1fr 68px; }
+    .ladder-row { grid-template-columns: 138px 1fr 90px; }
+    .stack-row { grid-template-columns: 95px 1fr 72px; }
     .hero-price { font-size: 22px; }
   }
 </style>
@@ -581,7 +181,6 @@
 <body>
 <div class="app-shell">
 
-  <!-- TOP HEADER -->
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand-block">
@@ -597,17 +196,15 @@
       </div>
     </div>
 
-    <!-- Live Feed Status Strip -->
     <div class="status-strip">
       <span id="priceStatusPill" class="pill"><span class="dot amber"></span> Prices: <strong>Loading...</strong></span>
       <span id="ltaStatusPill" class="pill"><span class="dot amber"></span> LTA M03: <strong>Loading...</strong></span>
       <span class="spacer"></span>
       <button class="btn-green" onclick="syncAllFeeds(true)">&#x21bb; Sync All Live Feeds</button>
       <button onclick="openModal('live')">Sync &amp; Import</button>
-      <button onclick="resetLocalData()" title="Clear manual edits & added rivals">Reset</button>
+      <button onclick="resetLocalData()" title="Clear manual edits &amp; added rivals">Reset</button>
     </div>
 
-    <!-- COE Bar -->
     <div class="coe-strip">
       <span class="pill"><strong id="coeRoundLabel">23 Dec 2026 (2nd Bid)</strong></span>
       <span class="coe-chip"><span class="label">Cat A:</span> <span class="val" id="coeCatA">S$115,001</span> <span id="coeDeltaA" class="delta-down">&#x25bc;13,789</span></span>
@@ -623,33 +220,28 @@
     </div>
   </header>
 
-  <!-- ==================== TAB 1: PRICING STUDIO ==================== -->
+  <!-- TAB 1: PRICING STUDIO -->
   <section id="viewPricing">
     <div class="pricing-grid">
-      <!-- Left Rail: JLR Anchors -->
       <aside class="card" id="jlrRail"></aside>
-
-      <!-- Right Detail Panel -->
       <main class="card">
         <div class="detail-hero" id="anchorHero"></div>
-
         <div class="card-header" style="margin-bottom:6px;">
           <div>
             <div class="card-title">Competitive Price Ladder</div>
-            <div class="card-sub" id="ladderSubtitle">Click any rival price below to edit inline, or add new models from Raw Feed Explorer.</div>
+            <div class="card-sub">Live Sgcarmart and manually entered prices only (POA / unlisted rivals shown in matrix below).</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <select id="ptFilter" onchange="renderPricingView()">
               <option value="ALL">All Powertrains</option>
               <option value="MHEV">MHEV / HEV</option>
               <option value="PHEV">PHEV</option>
-              <option value="EV">EV</option>
+              <option value="EV">BEV</option>
               <option value="ICE">ICE</option>
             </select>
             <button class="btn-sm btn-gold" onclick="openAddRivalModal()">+ Add Rival</button>
           </div>
         </div>
-
         <div id="priceLadder" class="ladder-list"></div>
 
         <div style="margin-top:18px;">
@@ -664,7 +256,7 @@
                   <th>Model / Trim</th>
                   <th>PT</th>
                   <th>Status</th>
-                  <th class="num">Display Price</th>
+                  <th class="num">Price (Edit / Manual)</th>
                   <th class="num">vs. Anchor</th>
                   <th class="num">LTA Vol (<span id="pricingLtaTag">YTD</span>)</th>
                   <th class="num">Action</th>
@@ -678,17 +270,14 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 2: LTA MARKET VOLUME (M03) ==================== -->
+  <!-- TAB 2: LTA MARKET VOLUME (M03) -->
   <section id="viewLta" class="hidden">
     <div id="ltaBanner" class="banner hidden"></div>
-
-    <!-- Period & Cohort Controls -->
     <div class="lta-controls">
       <div style="display:flex; align-items:center; gap:6px;">
         <span class="mini-note" style="font-weight:700; text-transform:uppercase;">Year</span>
         <select id="ltaYearSelect" onchange="renderLtaView()"></select>
       </div>
-
       <div class="segmented" id="ltaPeriodGroup">
         <button data-p="YTD" class="active" onclick="setLtaPeriod('YTD')">YTD</button>
         <button data-p="Q1" onclick="setLtaPeriod('Q1')">Q1</button>
@@ -696,22 +285,18 @@
         <button data-p="Q3" onclick="setLtaPeriod('Q3')">Q3</button>
         <button data-p="Q4" onclick="setLtaPeriod('Q4')">Q4</button>
       </div>
-
       <div class="segmented" id="ltaCohortGroup">
         <button data-c="LUXURY" class="active" onclick="setLtaCohort('LUXURY')">JLR &amp; Luxury Rivals</button>
         <button data-c="ULTRA" onclick="setLtaCohort('ULTRA')">Ultra-Luxury / GT</button>
         <button data-c="ALL" onclick="setLtaCohort('ALL')">All Makes</button>
       </div>
-
       <span class="spacer"></span>
       <span class="mini-note" id="ltaWindowNote"></span>
       <button class="btn-sm btn-green" onclick="syncLtaFeed(true)">&#x21bb; Sync lta_m03.json</button>
     </div>
 
-    <!-- KPI Cards -->
     <div class="kpi-grid" id="ltaKpis"></div>
 
-    <!-- Charts Row 1: Quarterly/Monthly Trend + Price vs Volume Bubble -->
     <div class="charts-grid">
       <div class="card">
         <div class="card-header">
@@ -735,7 +320,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">Avg Live OTR Price vs. LTA Volume</div>
-            <div class="card-sub" id="bubbleSub">Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol) &bull; Click a brand to highlight</div>
+            <div class="card-sub" id="bubbleSub">Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol) &bull; Live/manual prices only</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <div class="segmented" title="Bubble area metric">
@@ -758,7 +343,6 @@
       </div>
     </div>
 
-    <!-- Charts Row 2: AMD vs PI + Powertrain Shift -->
     <div class="charts-grid">
       <div class="card">
         <div class="card-header">
@@ -778,7 +362,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">Powertrain Mix Shift</div>
-            <div class="card-sub">Only BEV + PHEV counted as Electrified &bull; MHEV / HEV grouped with ICE</div>
+            <div class="card-sub">Only BEV + PHEV counted as Electrified &bull; MHEV / HEV grouped under ICE</div>
           </div>
         </div>
         <div class="legend" style="margin:0 0 8px;">
@@ -790,12 +374,11 @@
       </div>
     </div>
 
-    <!-- Brand Breakdown Table -->
     <div class="card">
       <div class="card-header">
         <div>
           <div class="card-title">Make-Level Registration Breakdown (LTA Table M03)</div>
-          <div class="card-sub" id="ltaTableSub">Click any row to load that brand in the Quarterly / Monthly trend chart above.</div>
+          <div class="card-sub">Click any row to load that brand in the Quarterly / Monthly trend chart above.</div>
         </div>
         <input type="text" id="ltaSearchInput" placeholder="Search make (e.g. Porsche, BYD)..." oninput="renderLtaTable()" style="min-width:220px;" />
       </div>
@@ -814,6 +397,7 @@
               <th class="num sortable" onclick="sortLta('pi')">PI</th>
               <th class="num sortable" onclick="sortLta('piPct')">PI %</th>
               <th class="num sortable" onclick="sortLta('suvPct')">SUV %</th>
+              <th class="num sortable" onclick="sortLta('elecPct')" title="BEV + PHEV share (MHEV/HEV counted as ICE)">Elec %</th>
               <th class="num" title="ICE includes Petrol, Diesel, and MHEV/HEV">BEV / PHEV / ICE</th>
             </tr>
           </thead>
@@ -822,25 +406,22 @@
       </div>
     </div>
   </section>
-
 </div>
 
-<!-- ==================== SYNC & IMPORT MODAL ==================== -->
+<!-- SYNC & IMPORT MODAL -->
 <div class="modal-backdrop" id="syncModal" onclick="if(event.target===this) closeModal()">
   <div class="modal">
     <div class="modal-head">
       <div>
         <div style="font-size:15px; font-weight:700;">Live Feeds &amp; Smart Paste Sync</div>
-        <div class="mini-note">Auto-sync both GitHub JSON feeds (<code>prices.json</code> &amp; <code>lta_m03.json</code>) or paste prices manually</div>
+        <div class="mini-note">Auto-sync GitHub JSON feeds (<code>prices.json</code> &amp; <code>lta_m03.json</code>) or paste prices manually</div>
       </div>
       <button class="btn-sm" onclick="closeModal()">&#x2715; Close</button>
     </div>
-
     <div style="padding:10px 18px 0; border-bottom:1px solid var(--border-soft); display:flex; gap:6px;">
       <button id="modalTabLive" class="tab-btn active" onclick="switchModalTab('live')">1. Live GitHub Feeds</button>
       <button id="modalTabPaste" class="tab-btn" onclick="switchModalTab('paste')">2. Smart Paste Prices</button>
     </div>
-
     <div class="modal-body" id="modalBodyLive">
       <div>
         <label class="field-label" for="pricesUrlInput">Sgcarmart Prices Raw JSON URL</label>
@@ -850,7 +431,6 @@
           <button class="btn-green" onclick="fetchPricesFeed(true)">Apply Prices</button>
         </div>
       </div>
-
       <div>
         <label class="field-label" for="ltaUrlInput">LTA M03 Volume Raw JSON URL</label>
         <div class="field-row">
@@ -858,14 +438,11 @@
           <button class="btn-green" onclick="syncLtaFeed(true)">Sync LTA M03</button>
         </div>
       </div>
-
       <div class="field-row" style="gap:16px;">
         <label class="check-label"><input type="checkbox" id="chkAutoSync" checked onchange="saveSettings()" /> Auto-sync on load</label>
         <label class="check-label"><input type="checkbox" id="chkOverwriteManual" onchange="saveSettings()" /> Overwrite manual edits on sync</label>
       </div>
-
       <div id="syncDiagBox" class="banner hidden"></div>
-
       <div>
         <div class="card-header" style="margin-bottom:6px;">
           <div class="card-title">Matched Diff Preview</div>
@@ -874,19 +451,12 @@
         <div class="table-wrap" style="max-height:220px; overflow-y:auto;">
           <table>
             <thead>
-              <tr>
-                <th>Type</th>
-                <th>Local Model / Trim</th>
-                <th>Scraped Row</th>
-                <th class="num">Current &rarr; Live</th>
-                <th class="num">Delta</th>
-              </tr>
+              <tr><th>Type</th><th>Local Model / Trim</th><th>Scraped Row</th><th class="num">Current &rarr; Live</th><th class="num">Delta</th></tr>
             </thead>
             <tbody id="diffPreviewBody"></tbody>
           </table>
         </div>
       </div>
-
       <div>
         <div class="card-header" style="margin-bottom:6px;">
           <div class="card-title">Raw Feed Explorer (All items in prices.json)</div>
@@ -898,26 +468,16 @@
         <div class="table-wrap" style="max-height:240px; overflow-y:auto;">
           <table>
             <thead>
-              <tr>
-                <th>Scraped Model</th>
-                <th class="num">Min</th>
-                <th class="num">Max</th>
-                <th>COE</th>
-                <th>Seg</th>
-                <th class="num">Action</th>
-              </tr>
+              <tr><th>Scraped Model</th><th class="num">Min</th><th class="num">Max</th><th>COE</th><th>Seg</th><th class="num">Action</th></tr>
             </thead>
             <tbody id="rawFeedBody"></tbody>
           </table>
         </div>
       </div>
     </div>
-
     <div class="modal-body hidden" id="modalBodyPaste">
-      <div class="mini-note">
-        Paste one line per model/price from Sgcarmart or a Wearnes pricelist (example: <code>Range Rover Sport 3.0 S $581,888</code>). Matching trims will update locally as <strong>MANUAL</strong> edits.
-      </div>
-      <textarea id="pasteInput" rows="9" placeholder="Range Rover Sport 3.0 S $581,888&#10;Defender 110 2.0 Trophy Edition 1 PHEV $495,888&#10;Porsche Cayenne E-Hybrid $487,788 w/o COE"></textarea>
+      <div class="mini-note">Paste one line per model/price (e.g. <code>Defender 110 OCTA $968,888</code> or <code>Bentley Bentayga $1,180,000 w/o COE</code>). Matching items update locally as <strong>MANUAL</strong>.</div>
+      <textarea id="pasteInput" rows="9" placeholder="Range Rover 3.0 LWB SV PHEV $1,257,888&#10;Defender 110 OCTA $968,888&#10;Bentley Bentayga $1,180,000 w/o COE"></textarea>
       <div class="field-row">
         <button class="btn-gold" onclick="applySmartPaste()">Parse &amp; Apply Pasted Prices</button>
         <span class="mini-note" id="pasteStatus"></span>
@@ -926,7 +486,7 @@
   </div>
 </div>
 
-<!-- ==================== ADD RIVAL MODAL ==================== -->
+<!-- ADD RIVAL MODAL -->
 <div class="modal-backdrop" id="addRivalModal" onclick="if(event.target===this) closeAddRivalModal()">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
@@ -934,28 +494,13 @@
       <button class="btn-sm" onclick="closeAddRivalModal()">&#x2715;</button>
     </div>
     <div class="modal-body">
-      <div>
-        <label class="field-label">Make (matches LTA name)</label>
-        <input type="text" id="addRivalMake" placeholder="e.g. Porsche, BMW, Mercedes-Benz" style="width:100%;" />
-      </div>
-      <div>
-        <label class="field-label">Model &amp; Trim Name</label>
-        <input type="text" id="addRivalName" placeholder="e.g. Cayenne S E-Hybrid" style="width:100%;" />
-      </div>
+      <div><label class="field-label">Make (matches LTA name)</label><input type="text" id="addRivalMake" placeholder="e.g. Porsche, BMW, Mercedes-Benz" style="width:100%;" /></div>
+      <div><label class="field-label">Model &amp; Trim Name</label><input type="text" id="addRivalName" placeholder="e.g. Cayenne S E-Hybrid" style="width:100%;" /></div>
       <div class="field-row">
-        <div style="flex:1;">
-          <label class="field-label">Powertrain</label>
-          <select id="addRivalPt" style="width:100%;">
-            <option value="MHEV">MHEV / HEV</option>
-            <option value="PHEV">PHEV</option>
-            <option value="EV">EV</option>
-            <option value="ICE">ICE</option>
-          </select>
+        <div style="flex:1;"><label class="field-label">Powertrain</label>
+          <select id="addRivalPt" style="width:100%;"><option value="MHEV">MHEV / HEV</option><option value="PHEV">PHEV</option><option value="EV">BEV</option><option value="ICE">ICE</option></select>
         </div>
-        <div style="flex:1;">
-          <label class="field-label">Price (SGD)</label>
-          <input type="number" id="addRivalPrice" placeholder="520000" style="width:100%;" />
-        </div>
+        <div style="flex:1;"><label class="field-label">Manual Price (SGD, optional)</label><input type="number" id="addRivalPrice" placeholder="Leave blank if POA" style="width:100%;" /></div>
       </div>
       <label class="check-label"><input type="checkbox" id="addRivalInclCoe" checked /> Price already includes COE</label>
       <button class="btn-gold" onclick="submitAddRival()">Add to Active Anchor Shortlist</button>
@@ -964,21 +509,13 @@
 </div>
 
 <script>
-/* ===================== CONSTANTS & CONFIG ===================== */
 const DEFAULT_PRICES_URL = "https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/prices.json";
 const DEFAULT_LTA_URL = "https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/lta_m03.json";
 const COE_API_URL = "https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&sort=_id%20desc&limit=40";
 const STORAGE_KEY = "jlr_pricing_lta_studio_v3";
 
-// Verified baseline from 23 Dec 2026 (2nd Bidding Exercise)
-const DEFAULT_COE = {
-  label: "23 Dec 2026 (2nd Bid)",
-  catA: 115001, deltaA: -13789,
-  catB: 90001,  deltaB: -38988,
-  catE: 117042, deltaE: -11847
-};
+const DEFAULT_COE = { label: "23 Dec 2026 (2nd Bid)", catA: 115001, deltaA: -13789, catB: 90001, deltaB: -38988, catE: 117042, deltaE: -11847 };
 
-// Verified Land Rover Jan-Nov 2026 fallback (shown only if offline before lta_m03.json loads)
 const OFFLINE_LTA_FALLBACK = {
   last_updated: "Offline Baseline",
   source: "Verified LTA M03 Summary (Land Rover only)",
@@ -986,233 +523,146 @@ const OFFLINE_LTA_FALLBACK = {
   months: ["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],
   makes: {
     "LAND ROVER": {
-      "2026-01": { t:29, amd:29, pi:0, suv:29, cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:9, hev:18, ice:2, other_fuel:0 },
-      "2026-02": { t:9,  amd:9,  pi:0, suv:9,  cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:3, hev:5,  ice:1, other_fuel:0 },
-      "2026-03": { t:14, amd:14, pi:0, suv:14, cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:5, hev:8,  ice:1, other_fuel:0 },
-      "2026-04": { t:9,  amd:9,  pi:0, suv:9,  cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:3, hev:5,  ice:1, other_fuel:0 },
-      "2026-05": { t:4,  amd:4,  pi:0, suv:4,  cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:1, hev:3,  ice:0, other_fuel:0 },
-      "2026-06": { t:10, amd:10, pi:0, suv:10, cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:3, hev:6,  ice:1, other_fuel:0 },
-      "2026-07": { t:10, amd:10, pi:0, suv:10, cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:3, hev:6,  ice:1, other_fuel:0 },
-      "2026-08": { t:3,  amd:3,  pi:0, suv:3,  cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:1, hev:2,  ice:0, other_fuel:0 },
-      "2026-09": { t:7,  amd:7,  pi:0, suv:7,  cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:3, hev:4,  ice:0, other_fuel:0 },
-      "2026-10": { t:6,  amd:6,  pi:0, suv:6,  cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:2, hev:4,  ice:0, other_fuel:0 },
-      "2026-11": { t:5,  amd:5,  pi:0, suv:5,  cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:2, hev:3,  ice:0, other_fuel:0 }
+      "2026-01":{t:29,amd:29,pi:0,suv:29,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:9,hev:18,ice:2,other_fuel:0},
+      "2026-02":{t:9,amd:9,pi:0,suv:9,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:5,ice:1,other_fuel:0},
+      "2026-03":{t:14,amd:14,pi:0,suv:14,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:5,hev:8,ice:1,other_fuel:0},
+      "2026-04":{t:9,amd:9,pi:0,suv:9,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:5,ice:1,other_fuel:0},
+      "2026-05":{t:4,amd:4,pi:0,suv:4,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:1,hev:3,ice:0,other_fuel:0},
+      "2026-06":{t:10,amd:10,pi:0,suv:10,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:6,ice:1,other_fuel:0},
+      "2026-07":{t:10,amd:10,pi:0,suv:10,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:6,ice:1,other_fuel:0},
+      "2026-08":{t:3,amd:3,pi:0,suv:3,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:1,hev:2,ice:0,other_fuel:0},
+      "2026-09":{t:7,amd:7,pi:0,suv:7,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:4,ice:0,other_fuel:0},
+      "2026-10":{t:6,amd:6,pi:0,suv:6,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:2,hev:4,ice:0,other_fuel:0},
+      "2026-11":{t:5,amd:5,pi:0,suv:5,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:2,hev:3,ice:0,other_fuel:0}
     }
   }
 };
 
-// Luxury & Ultra-Luxury cohorts (normalized alphanumeric uppercase)
-const LUXURY_COHORT = new Set([
-  "LANDROVER","JAGUAR","PORSCHE","MERCEDESBENZ","BMW","AUDI","VOLVO","LEXUS",
-  "ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN",
-  "MINI","POLESTAR","ROLLSROYCE"
-]);
-const ULTRA_COHORT = new Set([
-  "LANDROVER","PORSCHE","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS",
-  "MASERATI","MCLAREN","ROLLSROYCE"
-]);
+const LUXURY_COHORT = new Set(["LANDROVER","JAGUAR","PORSCHE","MERCEDESBENZ","BMW","AUDI","VOLVO","LEXUS","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","MINI","POLESTAR","ROLLSROYCE"]);
+const ULTRA_COHORT = new Set(["LANDROVER","PORSCHE","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","ROLLSROYCE"]);
 
-// Active Wearnes JLR anchors (discontinued F-TYPE and Discovery 5 excluded)
+// Active Wearnes JLR anchors (no hardcoded fallback prices — live from prices.json or manual entry)
 const DEFAULT_ANCHORS = [
-  {
-    id: "rr_velar_s", group: "RANGE ROVER", make: "Land Rover", model: "Range Rover Velar",
-    trim: "3.0 S MHEV", pt: "MHEV", snapshotPrice: 466888, inclCoe: true,
-    match: { familyTokens: ["land","rover","velar"], familyExclude: [], trimRequired: ["3.0"], trimForbidden: ["phev","hse"], pick: "min" },
-    rivals: ["por_macan", "bmw_x5", "mb_gle", "audi_q7", "volvo_xc90"]
-  },
-  {
-    id: "rr_sport_s", group: "RANGE ROVER", make: "Land Rover", model: "Range Rover Sport",
-    trim: "3.0 S MHEV", pt: "MHEV", snapshotPrice: 581888, inclCoe: true,
-    match: { familyTokens: ["land","rover","range","rover","sport"], familyExclude: ["velar","evoque"], trimRequired: ["3.0","s"], trimForbidden: ["hse","autobiography","sv","phev"], pick: "min" },
-    rivals: ["por_cayenne", "bmw_x5", "mb_gle", "bmw_x6", "audi_q8"]
-  },
-  {
-    id: "rr_sport_hse", group: "RANGE ROVER", make: "Land Rover", model: "Range Rover Sport",
-    trim: "3.0 Dynamic HSE MHEV", pt: "MHEV", snapshotPrice: 669888, inclCoe: true,
-    match: { familyTokens: ["land","rover","range","rover","sport"], familyExclude: ["velar","evoque"], trimRequired: ["hse"], trimForbidden: ["phev","sv"], pick: "max" },
-    rivals: ["por_cayenne_e", "bmw_x5", "mb_gle_coupe", "audi_q8", "bmw_x7"]
-  },
-  {
-    id: "rr_swb_hse", group: "RANGE ROVER", make: "Land Rover", model: "Range Rover",
-    trim: "3.0 SWB HSE PHEV", pt: "PHEV", snapshotPrice: 853888, inclCoe: true,
-    match: { familyTokens: ["land","rover","range","rover"], familyExclude: ["sport","velar","evoque"], trimRequired: ["hse"], trimForbidden: ["autobiography","sv"], pick: "min" },
-    rivals: ["mb_gls", "bmw_x7", "por_cayenne_e", "mb_gclass"]
-  },
-  {
-    id: "rr_swb_ab", group: "RANGE ROVER", make: "Land Rover", model: "Range Rover",
-    trim: "3.0 SWB Autobiography PHEV", pt: "PHEV", snapshotPrice: 928888, inclCoe: true,
-    match: { familyTokens: ["land","rover","range","rover"], familyExclude: ["sport","velar","evoque"], trimRequired: ["autobiography"], trimForbidden: ["sv"], pick: "min" },
-    rivals: ["mb_gls", "mb_maybach_gls", "mb_gclass", "bentley_bentayga"]
-  },
-  {
-    id: "rr_lwb_sv", group: "RANGE ROVER", make: "Land Rover", model: "Range Rover",
-    trim: "3.0 LWB SV PHEV", pt: "PHEV", snapshotPrice: 1257888, inclCoe: true,
-    match: { familyTokens: ["land","rover","range","rover"], familyExclude: ["sport","velar","evoque"], trimRequired: ["sv"], trimForbidden: ["mhev"], pick: "max" },
-    rivals: ["mb_maybach_gls", "bentley_bentayga", "aston_dbx", "rr_cullinan"]
-  },
-  {
-    id: "def_110_trophy", group: "DEFENDER", make: "Land Rover", model: "Defender 110",
-    trim: "2.0 Trophy Edition 1 PHEV", pt: "PHEV", snapshotPrice: 495888, inclCoe: true,
-    match: { familyTokens: ["land","rover","defender","110"], familyExclude: ["130","90"], trimRequired: ["phev","trophy"], trimForbidden: ["octa"], pick: "max" },
-    rivals: ["mb_gle", "bmw_x5", "volvo_xc90", "por_cayenne", "lexus_rx"]
-  },
-  {
-    id: "def_110_hse", group: "DEFENDER", make: "Land Rover", model: "Defender 110",
-    trim: "2.0 X-Dynamic HSE PHEV", pt: "PHEV", snapshotPrice: 495888, inclCoe: true,
-    match: { familyTokens: ["land","rover","defender","110"], familyExclude: ["130","90"], trimRequired: ["phev","hse"], trimForbidden: ["octa"], pick: "max" },
-    rivals: ["por_cayenne", "bmw_x5", "mb_gle", "audi_q7", "volvo_xc90"]
-  },
-  {
-    id: "def_130_se", group: "DEFENDER", make: "Land Rover", model: "Defender 130",
-    trim: "3.0 X-Dynamic SE MHEV", pt: "MHEV", snapshotPrice: 534888, inclCoe: true,
-    match: { familyTokens: ["land","rover","defender","130"], familyExclude: ["110","90"], trimRequired: [], trimForbidden: ["octa"], pick: "min" },
-    rivals: ["bmw_x7", "mb_gls", "audi_q7", "volvo_xc90"]
-  },
-  {
-    id: "def_110_octa", group: "DEFENDER", make: "Land Rover", model: "Defender 110",
-    trim: "OCTA / V8 MHEV", pt: "MHEV", snapshotPrice: 968888, inclCoe: true, poaHint: true,
-    match: { familyTokens: ["land","rover","defender"], familyExclude: [], trimRequired: ["octa"], trimForbidden: [], pick: "max" },
-    rivals: ["mb_gclass", "por_cayenne_e", "aston_dbx", "lambo_urus"]
-  },
-  {
-    id: "jag_epace", group: "JAGUAR", make: "Jaguar", model: "Jaguar E-PACE",
-    trim: "1.5 / 2.0 MHEV", pt: "MHEV", snapshotPrice: 389888, inclCoe: true,
-    match: { familyTokens: ["jaguar","e-pace"], familyExclude: ["f-pace","i-pace"], trimRequired: [], trimForbidden: [], pick: "min" },
-    rivals: ["por_macan", "volvo_xc60", "mb_glc", "bmw_x3"]
-  }
+  { id:"rr_velar_s", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover Velar", trim:"3.0 S MHEV", pt:"MHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","velar"], familyExclude:[], trimRequired:["3.0"], trimForbidden:["phev","hse"], pick:"min" },
+    rivals:["por_macan","bmw_x5","mb_gle","audi_q7","volvo_xc90"] },
+  { id:"rr_sport_s", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover Sport", trim:"3.0 S MHEV", pt:"MHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","range","rover","sport"], familyExclude:["velar","evoque"], trimRequired:["3.0","s"], trimForbidden:["hse","autobiography","sv","phev"], pick:"min" },
+    rivals:["por_cayenne","bmw_x5","mb_gle","bmw_x6","audi_q8"] },
+  { id:"rr_sport_hse", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover Sport", trim:"3.0 Dynamic HSE MHEV", pt:"MHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","range","rover","sport"], familyExclude:["velar","evoque"], trimRequired:["hse"], trimForbidden:["phev","sv"], pick:"max" },
+    rivals:["por_cayenne_e","bmw_x5","mb_gle_coupe","audi_q8","bmw_x7"] },
+  { id:"rr_swb_hse", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover", trim:"3.0 SWB HSE PHEV", pt:"PHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","range","rover"], familyExclude:["sport","velar","evoque"], trimRequired:["hse"], trimForbidden:["autobiography","sv"], pick:"min" },
+    rivals:["mb_gls","bmw_x7","por_cayenne_e","mb_gclass"] },
+  { id:"rr_swb_ab", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover", trim:"3.0 SWB Autobiography PHEV", pt:"PHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","range","rover"], familyExclude:["sport","velar","evoque"], trimRequired:["autobiography"], trimForbidden:["sv"], pick:"min" },
+    rivals:["mb_gls","mb_maybach_gls","mb_gclass","bentley_bentayga"] },
+  { id:"rr_lwb_sv", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover", trim:"3.0 LWB SV PHEV", pt:"PHEV", inclCoe:true, poaHint:true,
+    match:{ familyTokens:["land","rover","range","rover"], familyExclude:["sport","velar","evoque"], trimRequired:["sv"], trimForbidden:["mhev"], pick:"max" },
+    rivals:["mb_maybach_gls","bentley_bentayga","aston_dbx","rr_cullinan"] },
+  { id:"def_110_trophy", group:"DEFENDER", make:"Land Rover", model:"Defender 110", trim:"2.0 Trophy Edition 1 PHEV", pt:"PHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","defender","110"], familyExclude:["130","90"], trimRequired:["phev","trophy"], trimForbidden:["octa"], pick:"max" },
+    rivals:["mb_gle","bmw_x5","volvo_xc90","por_cayenne","lexus_rx"] },
+  { id:"def_110_hse", group:"DEFENDER", make:"Land Rover", model:"Defender 110", trim:"2.0 X-Dynamic HSE PHEV", pt:"PHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","defender","110"], familyExclude:["130","90"], trimRequired:["phev","hse"], trimForbidden:["octa"], pick:"max" },
+    rivals:["por_cayenne","bmw_x5","mb_gle","audi_q7","volvo_xc90"] },
+  { id:"def_130_se", group:"DEFENDER", make:"Land Rover", model:"Defender 130", trim:"3.0 X-Dynamic SE MHEV", pt:"MHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","defender","130"], familyExclude:["110","90"], trimRequired:[], trimForbidden:["octa"], pick:"min" },
+    rivals:["bmw_x7","mb_gls","audi_q7","volvo_xc90"] },
+  { id:"def_110_octa", group:"DEFENDER", make:"Land Rover", model:"Defender 110", trim:"OCTA / V8 MHEV", pt:"MHEV", inclCoe:true, poaHint:true,
+    match:{ familyTokens:["land","rover","defender"], familyExclude:[], trimRequired:["octa"], trimForbidden:[], pick:"max" },
+    rivals:["mb_gclass","por_cayenne_e","aston_dbx","lambo_urus"] },
+  { id:"jag_epace", group:"JAGUAR", make:"Jaguar", model:"Jaguar E-PACE", trim:"1.5 / 2.0 MHEV", pt:"MHEV", inclCoe:true,
+    match:{ familyTokens:["jaguar","e-pace"], familyExclude:["f-pace","i-pace"], trimRequired:[], trimForbidden:[], pick:"min" },
+    rivals:["por_macan","volvo_xc60","mb_glc","bmw_x3"] }
 ];
 
+// Competitors — live from prices.json or POA / Unlisted (no fake snapshot prices)
 const DEFAULT_RIVALS = {
-  por_macan:     { id:"por_macan", make:"Porsche", name:"Macan", pt:"ICE", snapshotPrice:295000, inclCoe:false, match:{ familyTokens:["porsche","macan"], familyExclude:["electric"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  por_cayenne:   { id:"por_cayenne", make:"Porsche", name:"Cayenne", pt:"ICE", snapshotPrice:435000, inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["e-hybrid","electric","phev","plug-in","hybrid","coupe","gt"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  por_cayenne_e: { id:"por_cayenne_e", make:"Porsche", name:"Cayenne E-Hybrid", pt:"PHEV", snapshotPrice:487788, inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["electric","coupe","gt"], trimRequired:["phev"], trimForbidden:[], pick:"min" } },
-  bmw_x3:        { id:"bmw_x3", make:"BMW", name:"X3 xDrive", pt:"MHEV", snapshotPrice:348888, inclCoe:true, match:{ familyTokens:["bmw","x3"], familyExclude:["ix3"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bmw_x5:        { id:"bmw_x5", make:"BMW", name:"X5 xDrive40i", pt:"MHEV", snapshotPrice:518888, inclCoe:true, match:{ familyTokens:["bmw","x5"], familyExclude:["ix5"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bmw_x6:        { id:"bmw_x6", make:"BMW", name:"X6 xDrive40i", pt:"MHEV", snapshotPrice:545888, inclCoe:true, match:{ familyTokens:["bmw","x6"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bmw_x7:        { id:"bmw_x7", make:"BMW", name:"X7 xDrive40i", pt:"MHEV", snapshotPrice:648888, inclCoe:true, match:{ familyTokens:["bmw","x7"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_glc:        { id:"mb_glc", make:"Mercedes-Benz", name:"GLC-Class", pt:"MHEV", snapshotPrice:368888, inclCoe:true, match:{ familyTokens:["mercedes","glc"], familyExclude:["coupe","amg"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gle:        { id:"mb_gle", make:"Mercedes-Benz", name:"GLE-Class", pt:"MHEV", snapshotPrice:545888, inclCoe:true, match:{ familyTokens:["mercedes","gle"], familyExclude:["coupe","gle53","gle63","gle43","53","63","43","maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gle_coupe:  { id:"mb_gle_coupe", make:"Mercedes-Benz", name:"GLE Coupe", pt:"MHEV", snapshotPrice:518888, inclCoe:true, match:{ familyTokens:["mercedes","gle","coupe"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gls:        { id:"mb_gls", make:"Mercedes-Benz", name:"GLS-Class", pt:"MHEV", snapshotPrice:618888, inclCoe:true, match:{ familyTokens:["mercedes","gls"], familyExclude:["maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_maybach_gls:{ id:"mb_maybach_gls", make:"Mercedes-Benz", name:"Maybach GLS", pt:"MHEV", snapshotPrice:998888, inclCoe:true, match:{ familyTokens:["mercedes","maybach","gls"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gclass:     { id:"mb_gclass", make:"Mercedes-Benz", name:"G-Class / G580", pt:"ICE", snapshotPrice:888888, inclCoe:false, match:{ familyTokens:["mercedes","g-class"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  audi_q7:       { id:"audi_q7", make:"Audi", name:"Q7 Mild Hybrid", pt:"MHEV", snapshotPrice:449999, inclCoe:true, match:{ familyTokens:["audi","q7"], familyExclude:["sq7"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  audi_q8:       { id:"audi_q8", make:"Audi", name:"Q8 Mild Hybrid", pt:"MHEV", snapshotPrice:498999, inclCoe:true, match:{ familyTokens:["audi","q8"], familyExclude:["rs","e-tron","sq8"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  volvo_xc60:    { id:"volvo_xc60", make:"Volvo", name:"XC60", pt:"MHEV", snapshotPrice:309000, inclCoe:true, match:{ familyTokens:["volvo","xc60"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  volvo_xc90:    { id:"volvo_xc90", make:"Volvo", name:"XC90", pt:"MHEV", snapshotPrice:419000, inclCoe:true, match:{ familyTokens:["volvo","xc90"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  lexus_rx:      { id:"lexus_rx", make:"Lexus", name:"RX Hybrid", pt:"MHEV", snapshotPrice:445800, inclCoe:true, match:{ familyTokens:["lexus","rx"], familyExclude:["phev","plug-in","450h+","450h"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bentley_bentayga:{ id:"bentley_bentayga", make:"Bentley", name:"Bentayga", pt:"ICE", snapshotPrice:1180000, inclCoe:false, match:{ familyTokens:["bentley","bentayga"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  aston_dbx:     { id:"aston_dbx", make:"Aston Martin", name:"DBX707", pt:"ICE", snapshotPrice:1198000, inclCoe:false, match:{ familyTokens:["aston","martin","dbx"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  lambo_urus:    { id:"lambo_urus", make:"Lamborghini", name:"Urus SE", pt:"PHEV", snapshotPrice:1280000, inclCoe:false, match:{ familyTokens:["lamborghini","urus"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  rr_cullinan:   { id:"rr_cullinan", make:"Rolls-Royce", name:"Cullinan", pt:"ICE", snapshotPrice:1980000, inclCoe:false, match:{ familyTokens:["rolls","royce","cullinan"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } }
+  por_macan:        { id:"por_macan", make:"Porsche", name:"Macan", pt:"ICE", inclCoe:false, match:{ familyTokens:["porsche","macan"], familyExclude:["electric"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  por_cayenne:      { id:"por_cayenne", make:"Porsche", name:"Cayenne", pt:"ICE", inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["e-hybrid","electric","phev","plug-in","hybrid","coupe","gt"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  por_cayenne_e:    { id:"por_cayenne_e", make:"Porsche", name:"Cayenne E-Hybrid", pt:"PHEV", inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["electric","coupe","gt"], trimRequired:["phev"], trimForbidden:[], pick:"min" } },
+  bmw_x3:           { id:"bmw_x3", make:"BMW", name:"X3 xDrive", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x3"], familyExclude:["ix3"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bmw_x5:           { id:"bmw_x5", make:"BMW", name:"X5 xDrive40i", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x5"], familyExclude:["ix5"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bmw_x6:           { id:"bmw_x6", make:"BMW", name:"X6 xDrive40i", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x6"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bmw_x7:           { id:"bmw_x7", make:"BMW", name:"X7 xDrive40i", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x7"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_glc:           { id:"mb_glc", make:"Mercedes-Benz", name:"GLC-Class", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","glc"], familyExclude:["coupe","amg"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_gle:           { id:"mb_gle", make:"Mercedes-Benz", name:"GLE-Class", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gle"], familyExclude:["coupe","gle53","gle63","gle43","53","63","43","maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_gle_coupe:     { id:"mb_gle_coupe", make:"Mercedes-Benz", name:"GLE Coupe", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gle","coupe"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_gls:           { id:"mb_gls", make:"Mercedes-Benz", name:"GLS-Class", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gls"], familyExclude:["maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_maybach_gls:   { id:"mb_maybach_gls", make:"Mercedes-Benz", name:"Maybach GLS", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","maybach","gls"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_gclass:        { id:"mb_gclass", make:"Mercedes-Benz", name:"G-Class / G580", pt:"ICE", inclCoe:false, match:{ familyTokens:["mercedes","g-class"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  audi_q7:          { id:"audi_q7", make:"Audi", name:"Q7 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["audi","q7"], familyExclude:["sq7"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  audi_q8:          { id:"audi_q8", make:"Audi", name:"Q8 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["audi","q8"], familyExclude:["rs","e-tron","sq8"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  volvo_xc60:       { id:"volvo_xc60", make:"Volvo", name:"XC60", pt:"MHEV", inclCoe:true, match:{ familyTokens:["volvo","xc60"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  volvo_xc90:       { id:"volvo_xc90", make:"Volvo", name:"XC90", pt:"MHEV", inclCoe:true, match:{ familyTokens:["volvo","xc90"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  lexus_rx:         { id:"lexus_rx", make:"Lexus", name:"RX Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["lexus","rx"], familyExclude:["phev","plug-in","450h+","450h"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bentley_bentayga: { id:"bentley_bentayga", make:"Bentley", name:"Bentayga", pt:"ICE", inclCoe:false, poaHint:true, match:{ familyTokens:["bentley","bentayga"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  aston_dbx:        { id:"aston_dbx", make:"Aston Martin", name:"DBX707 / DBX S", pt:"ICE", inclCoe:false, match:{ familyTokens:["aston","martin","dbx"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  lambo_urus:       { id:"lambo_urus", make:"Lamborghini", name:"Urus SE", pt:"PHEV", inclCoe:false, match:{ familyTokens:["lamborghini","urus"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  rr_cullinan:      { id:"rr_cullinan", make:"Rolls-Royce", name:"Cullinan", pt:"ICE", inclCoe:false, poaHint:true, match:{ familyTokens:["rolls","royce","cullinan"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } }
 };
 
-/* ===================== STATE ===================== */
 let state = {
-  tab: "pricing",
-  basis: "otr",
-  activeAnchorId: "rr_sport_s",
-  pricesUrl: DEFAULT_PRICES_URL,
-  ltaUrl: DEFAULT_LTA_URL,
-  autoSync: true,
-  overwriteManual: false,
-  coe: { ...DEFAULT_COE },
-  pricesFeed: null,
-  ltaFeed: null,
-  ltaIsLive: false,
-  ltaYear: "2026",
-  ltaPeriod: "YTD",
-  ltaCohort: "LUXURY",
-  ltaTrendMake: "LAND ROVER",
-  ltaTrendMode: "Q",
-  ltaBubbleScale: "lin",
-  ltaBubbleSize: "value", // 'value' | 'suvVol' | 'suvPct'
+  tab: "pricing", basis: "otr", activeAnchorId: "rr_sport_s",
+  pricesUrl: DEFAULT_PRICES_URL, ltaUrl: DEFAULT_LTA_URL,
+  autoSync: true, overwriteManual: false, coe: { ...DEFAULT_COE },
+  pricesFeed: null, ltaFeed: null, ltaIsLive: false,
+  ltaYear: "2026", ltaPeriod: "YTD", ltaCohort: "LUXURY",
+  ltaTrendMake: "LAND ROVER", ltaTrendMode: "Q",
+  ltaBubbleScale: "lin", ltaBubbleSize: "value",
   ltaSort: { col: "vol", dir: "desc" },
-  manualEdits: {},       // id -> { price, inclCoe }
-  customRivals: {},      // id -> rivalDef
-  anchorRivalLinks: {}   // anchorId -> [rivalId, ...]
+  manualEdits: {}, customRivals: {}, anchorRivalLinks: {}
 };
 
-let resolvedPrices = {}; // id -> { price, inclCoe, status:'live'|'manual'|'snapshot', matchType, scrapedModel, url }
-let ltaMakeIndex = {};   // normMake -> originalMakeKey
+let resolvedPrices = {};
+let ltaMakeIndex = {};
 let lastFilteredRaw = [];
 
-/* ===================== UTILITIES ===================== */
-function esc(str) {
-  return String(str == null ? "" : str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+const esc = (s) => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const fmtSgd = (n) => (n == null || isNaN(n)) ? "POA / Unlisted" : "S$" + Math.round(n).toLocaleString("en-SG");
+const fmtInt = (n) => Math.round(n || 0).toLocaleString("en-SG");
+const normMake = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const normalizeModelText = (s) => String(s || "").toLowerCase().replace(/plug[\s-]?in\s+hybrid/g,"phev").replace(/mild\s+hybrid/g,"mhev").replace(/\(a\)|\(m\)/g," ").replace(/[^a-z0-9.\-]+/g," ").trim();
+const hasWord = (text, token) => new RegExp(`(?:^|\\s|-)${token.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}(?:$|\\s|-)`, "i").test(text);
+const getAllRivals = () => ({ ...DEFAULT_RIVALS, ...state.customRivals });
+const getAnchorRivalIds = (anchor) => state.anchorRivalLinks[anchor.id] || anchor.rivals || [];
+const ptTagClass = (pt) => pt === "PHEV" ? "tag-phev" : (pt === "EV" ? "tag-ev" : (pt === "ICE" ? "tag-ice" : "tag-mhev"));
 
-function fmtSgd(n) {
-  if (n == null || isNaN(n)) return "POA";
-  return "S$" + Math.round(n).toLocaleString("en-SG");
-}
-
-function fmtInt(n) {
-  return Math.round(n || 0).toLocaleString("en-SG");
-}
-
-function normMake(s) {
-  return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-}
-
-function normalizeModelText(s) {
-  return String(s || "")
-    .toLowerCase()
-    .replace(/plug[\s-]?in\s+hybrid/g, "phev")
-    .replace(/mild\s+hybrid/g, "mhev")
-    .replace(/\(a\)|\(m\)/g, " ")
-    .replace(/[^a-z0-9.\-]+/g, " ")
-    .trim();
-}
-
-function hasWord(text, token) {
-  const escTok = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?:^|\\s|-)${escTok}(?:$|\\s|-)`, "i").test(text);
+function effectivePrice(p) {
+  if (!p || p.price == null) return null;
+  return (state.basis === "otr" && p.inclCoe === false) ? p.price + (state.coe.catB || 0) : p.price;
 }
 
 function loadPersisted() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
-    const saved = JSON.parse(raw);
-    if (saved.pricesUrl) state.pricesUrl = saved.pricesUrl;
-    if (saved.ltaUrl) state.ltaUrl = saved.ltaUrl;
-    if (typeof saved.autoSync === "boolean") state.autoSync = saved.autoSync;
-    if (typeof saved.overwriteManual === "boolean") state.overwriteManual = saved.overwriteManual;
-    if (saved.manualEdits) state.manualEdits = saved.manualEdits;
-    if (saved.customRivals) state.customRivals = saved.customRivals;
-    if (saved.anchorRivalLinks) state.anchorRivalLinks = saved.anchorRivalLinks;
-    if (saved.coe && saved.coe.catB) state.coe = saved.coe;
-  } catch (e) {
-    console.warn("Storage load error:", e);
-  }
+    const s = JSON.parse(raw);
+    if (s.pricesUrl) state.pricesUrl = s.pricesUrl;
+    if (s.ltaUrl) state.ltaUrl = s.ltaUrl;
+    if (typeof s.autoSync === "boolean") state.autoSync = s.autoSync;
+    if (typeof s.overwriteManual === "boolean") state.overwriteManual = s.overwriteManual;
+    if (s.manualEdits) state.manualEdits = s.manualEdits;
+    if (s.customRivals) state.customRivals = s.customRivals;
+    if (s.anchorRivalLinks) state.anchorRivalLinks = s.anchorRivalLinks;
+    if (s.coe && s.coe.catB) state.coe = s.coe;
+  } catch (e) {}
 }
 
 function saveSettings() {
-  const elAuto = document.getElementById("chkAutoSync");
-  const elOver = document.getElementById("chkOverwriteManual");
-  if (elAuto) state.autoSync = elAuto.checked;
-  if (elOver) state.overwriteManual = elOver.checked;
-  const pUrl = document.getElementById("pricesUrlInput");
-  const lUrl = document.getElementById("ltaUrlInput");
-  if (pUrl && pUrl.value.trim()) state.pricesUrl = pUrl.value.trim();
-  if (lUrl && lUrl.value.trim()) state.ltaUrl = lUrl.value.trim();
-
+  const elA = document.getElementById("chkAutoSync"), elO = document.getElementById("chkOverwriteManual");
+  if (elA) state.autoSync = elA.checked;
+  if (elO) state.overwriteManual = elO.checked;
+  const pU = document.getElementById("pricesUrlInput"), lU = document.getElementById("ltaUrlInput");
+  if (pU && pU.value.trim()) state.pricesUrl = pU.value.trim();
+  if (lU && lU.value.trim()) state.ltaUrl = lU.value.trim();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      pricesUrl: state.pricesUrl,
-      ltaUrl: state.ltaUrl,
-      autoSync: state.autoSync,
-      overwriteManual: state.overwriteManual,
-      manualEdits: state.manualEdits,
-      customRivals: state.customRivals,
-      anchorRivalLinks: state.anchorRivalLinks,
-      coe: state.coe
+      pricesUrl: state.pricesUrl, ltaUrl: state.ltaUrl, autoSync: state.autoSync,
+      overwriteManual: state.overwriteManual, manualEdits: state.manualEdits,
+      customRivals: state.customRivals, anchorRivalLinks: state.anchorRivalLinks, coe: state.coe
     }));
   } catch (e) {}
 }
@@ -1220,60 +670,24 @@ function saveSettings() {
 function resetLocalData() {
   if (!confirm("Clear manual price edits, custom rivals, and reset feed URLs to defaults?")) return;
   localStorage.removeItem(STORAGE_KEY);
-  state.manualEdits = {};
-  state.customRivals = {};
-  state.anchorRivalLinks = {};
-  state.pricesUrl = DEFAULT_PRICES_URL;
-  state.ltaUrl = DEFAULT_LTA_URL;
-  state.coe = { ...DEFAULT_COE };
-  syncModalInputs();
-  renderCoeBar();
-  recomputeMatches();
-  renderAll();
+  state.manualEdits = {}; state.customRivals = {}; state.anchorRivalLinks = {};
+  state.pricesUrl = DEFAULT_PRICES_URL; state.ltaUrl = DEFAULT_LTA_URL; state.coe = { ...DEFAULT_COE };
+  syncModalInputs(); renderCoeBar(); recomputeMatches(); renderAll();
 }
 
-function getAllRivals() {
-  return { ...DEFAULT_RIVALS, ...state.customRivals };
-}
-
-function getAnchorRivalIds(anchor) {
-  return state.anchorRivalLinks[anchor.id] || anchor.rivals || [];
-}
-
-function effectivePrice(priceObj) {
-  if (!priceObj || priceObj.price == null) return null;
-  if (state.basis === "otr" && priceObj.inclCoe === false) {
-    return priceObj.price + (state.coe.catB || 0);
-  }
-  return priceObj.price;
-}
-
-function ptTagClass(pt) {
-  if (pt === "PHEV") return "tag-phev";
-  if (pt === "EV") return "tag-ev";
-  if (pt === "ICE") return "tag-ice";
-  return "tag-mhev";
-}
-
-/* ===================== FETCH HELPERS ===================== */
 async function fetchJsonWithFallback(primaryUrl, relPath) {
-  const stamp = `t=${Date.now()}`;
-  const bust = (u) => u + (u.includes("?") ? "&" : "?") + stamp;
-  const attempts = [bust(primaryUrl)];
-  if (relPath && location.protocol.startsWith("http")) {
-    attempts.push(bust(relPath));
-  }
+  const bust = (u) => u + (u.includes("?") ? "&" : "?") + "t=" + Date.now();
+  const urls = [bust(primaryUrl)];
+  if (relPath && location.protocol.startsWith("http")) urls.push(bust(relPath));
   let lastErr = null;
-  for (const url of attempts) {
+  for (const u of urls) {
     try {
-      const resp = await fetch(url, { cache: "no-store" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      return await resp.json();
-    } catch (err) {
-      lastErr = err;
-    }
+      const r = await fetch(u, { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (e) { lastErr = e; }
   }
-  throw lastErr || new Error("Network fetch failed");
+  throw lastErr || new Error("Fetch failed");
 }
 
 async function syncAllFeeds(manual) {
@@ -1283,89 +697,59 @@ async function syncAllFeeds(manual) {
 /* ===================== SGCARMART MATCHING ENGINE ===================== */
 function findBestMatch(item, models) {
   if (!models || !models.length || !item.match) return null;
-  const rule = item.match;
-  const candidates = [];
-
+  const rule = item.match, cands = [];
   for (const m of models) {
     const hay = normalizeModelText(`${m.model || ""} ${m.parent_model || ""}`);
-    if (!rule.familyTokens.every(tok => hasWord(hay, tok))) continue;
-    if ((rule.familyExclude || []).some(tok => hasWord(hay, tok))) continue;
-    if ((rule.trimRequired || []).some(tok => !hasWord(hay, tok))) continue;
-    if ((rule.trimForbidden || []).some(tok => hasWord(hay, tok))) continue;
-
+    if (!rule.familyTokens.every(t => hasWord(hay, t))) continue;
+    if ((rule.familyExclude || []).some(t => hasWord(hay, t))) continue;
+    if ((rule.trimRequired || []).some(t => !hasWord(hay, t))) continue;
+    if ((rule.trimForbidden || []).some(t => hasWord(hay, t))) continue;
     const isExact = Boolean(m.is_trim) || (m.price_min && m.price_max && m.price_min === m.price_max);
     const val = rule.pick === "max" ? (m.price_max || m.price_min) : (m.price_min || m.price_max);
     if (!val || val < 50000) continue;
-
-    let score = isExact ? 100 : 40;
-    score += (rule.trimRequired || []).length * 15;
-    if (m.segment === "JLR-Trim") score += 20;
-    candidates.push({ row: m, value: val, isExact, score });
+    let score = (isExact ? 100 : 40) + (rule.trimRequired || []).length * 15 + (m.segment === "JLR-Trim" ? 20 : 0);
+    cands.push({ row: m, value: val, isExact, score });
   }
-
-  if (!candidates.length) return null;
-  candidates.sort((a, b) => b.score - a.score || (rule.pick === "max" ? b.value - a.value : a.value - b.value));
-  return candidates[0];
+  if (!cands.length) return null;
+  cands.sort((a, b) => b.score - a.score || (rule.pick === "max" ? b.value - a.value : a.value - b.value));
+  return cands[0];
 }
 
 function recomputeMatches() {
   const models = (state.pricesFeed && Array.isArray(state.pricesFeed.models)) ? state.pricesFeed.models : [];
   const next = {};
-  let matchedCount = 0;
+  let matched = 0;
 
-  const processItem = (item) => {
+  const resolve = (item) => {
     const manual = state.manualEdits[item.id];
     const match = findBestMatch(item, models);
-
-    if (manual && !state.overwriteManual) {
-      next[item.id] = {
-        price: manual.price,
-        inclCoe: manual.inclCoe,
-        status: "manual",
-        matchType: match ? (match.isExact ? "exact" : "range") : "snapshot",
-        scrapedModel: match ? match.row.model : null,
-        liveCandidate: match ? match.value : null,
-        url: match ? match.row.url : null
-      };
-      if (match) matchedCount++;
+    if (manual && manual.price && !state.overwriteManual) {
+      next[item.id] = { price: manual.price, inclCoe: manual.inclCoe !== false, status: "manual", matchType: match ? (match.isExact ? "exact" : "range") : "manual", scrapedModel: match ? match.row.model : null, url: match ? match.row.url : null };
+      if (match) matched++;
       return;
     }
-
     if (match) {
-      next[item.id] = {
-        price: match.value,
-        inclCoe: match.row.incl_coe !== false,
-        status: "live",
-        matchType: match.isExact ? "exact" : "range",
-        scrapedModel: match.row.model,
-        url: match.row.url
-      };
-      matchedCount++;
+      next[item.id] = { price: match.value, inclCoe: match.row.incl_coe !== false, status: "live", matchType: match.isExact ? "exact" : "range", scrapedModel: match.row.model, url: match.row.url };
+      matched++;
+    } else if (item.manualPrice) {
+      next[item.id] = { price: item.manualPrice, inclCoe: item.inclCoe !== false, status: "manual", matchType: "manual", scrapedModel: null, url: null };
     } else {
-      next[item.id] = {
-        price: item.snapshotPrice,
-        inclCoe: item.inclCoe !== false,
-        status: "snapshot",
-        matchType: "snapshot",
-        scrapedModel: null,
-        poa: Boolean(item.poaHint),
-        url: null
-      };
+      next[item.id] = { price: null, inclCoe: item.inclCoe !== false, status: "poa", matchType: "poa", scrapedModel: null, poaHint: Boolean(item.poaHint), url: null };
     }
   };
 
-  DEFAULT_ANCHORS.forEach(processItem);
-  Object.values(getAllRivals()).forEach(processItem);
+  DEFAULT_ANCHORS.forEach(resolve);
+  Object.values(getAllRivals()).forEach(resolve);
   resolvedPrices = next;
 
   const pill = document.getElementById("priceStatusPill");
   if (state.pricesFeed) {
-    const feedTotal = state.pricesFeed.count || models.length;
-    pill.className = feedTotal > 0 ? "pill live" : "pill warn";
-    pill.innerHTML = `<span class="dot ${feedTotal > 0 ? "green" : "amber"}"></span> Prices: <strong>${esc(state.pricesFeed.last_updated || "Loaded")}</strong> &middot; ${matchedCount} matched / ${feedTotal} in feed`;
+    const total = state.pricesFeed.count || models.length;
+    pill.className = total > 0 ? "pill live" : "pill warn";
+    pill.innerHTML = `<span class="dot ${total > 0 ? "green" : "amber"}"></span> Prices: <strong>${esc(state.pricesFeed.last_updated || "Loaded")}</strong> &middot; ${matched} matched / ${total} in feed`;
   } else {
     pill.className = "pill warn";
-    pill.innerHTML = `<span class="dot amber"></span> Prices: <strong>Snapshot Fallback</strong>`;
+    pill.innerHTML = `<span class="dot amber"></span> Prices: <strong>Not Synced</strong>`;
   }
 }
 
@@ -1384,17 +768,13 @@ async function fetchPricesFeed(applyNow) {
     }
     renderDiffPreview(data);
     renderRawFeedTable(data);
-
-    if (data.models.length === 0) {
-      diag.className = "banner";
-      diag.innerHTML = `<span><strong>Connected to prices.json, but 0 models returned.</strong> Check your tablet scraper run and push again.</span>`;
-    } else {
-      diag.className = "banner ok";
-      diag.innerHTML = `<span>Connected to <strong>prices.json</strong> (${esc(data.last_updated || "")}) &mdash; <strong>${data.models.length}</strong> entries loaded.</span>`;
-    }
+    diag.className = data.models.length ? "banner ok" : "banner";
+    diag.innerHTML = data.models.length
+      ? `<span>Connected to <strong>prices.json</strong> (${esc(data.last_updated || "")}) &mdash; <strong>${data.models.length}</strong> entries loaded.</span>`
+      : `<span><strong>Connected to prices.json, but 0 models returned.</strong> Re-run your tablet scraper.</span>`;
   } catch (err) {
     diag.className = "banner";
-    diag.innerHTML = `<span>Could not fetch <code>prices.json</code>: ${esc(err.message)}. Check your URL or GitHub Pages connection.</span>`;
+    diag.innerHTML = `<span>Could not fetch <code>prices.json</code>: ${esc(err.message)}.</span>`;
     recomputeMatches();
     renderPricingView();
   }
@@ -1404,14 +784,11 @@ async function fetchPricesFeed(applyNow) {
 function indexLtaMakes(feed) {
   ltaMakeIndex = {};
   if (!feed || !feed.makes) return;
-  Object.keys(feed.makes).forEach(k => {
-    ltaMakeIndex[normMake(k)] = k;
-  });
+  Object.keys(feed.makes).forEach(k => { ltaMakeIndex[normMake(k)] = k; });
 }
-
-function getLtaMakeKey(name) {
-  return ltaMakeIndex[normMake(name)] || null;
-}
+const getLtaMakeKey = (name) => ltaMakeIndex[normMake(name)] || null;
+const emptyBucket = () => ({ t:0, amd:0, pi:0, suv:0, cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:0, hev:0, ice:0, other_fuel:0 });
+function addBucket(t, s) { if (!s) return; for (const k of Object.keys(t)) t[k] += (s[k] || 0); }
 
 function getAvailableYears(feed) {
   if (!feed || !Array.isArray(feed.months)) return ["2026"];
@@ -1419,174 +796,120 @@ function getAvailableYears(feed) {
   return yrs.length ? yrs : ["2026"];
 }
 
-function emptyBucket() {
-  return { t:0, amd:0, pi:0, suv:0, cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:0, hev:0, ice:0, other_fuel:0 };
-}
-
-function addBucket(target, src) {
-  if (!src) return;
-  for (const k of Object.keys(target)) target[k] += (src[k] || 0);
-}
-
 function getMonthsForPeriod(feed, year, period) {
-  const all = (feed && Array.isArray(feed.months)) ? feed.months : [];
-  const yrMonths = all.filter(m => m.startsWith(year + "-"));
-  if (period === "YTD") return yrMonths;
+  const yrM = ((feed && feed.months) || []).filter(m => m.startsWith(year + "-"));
+  if (period === "YTD") return yrM;
   const qMap = { Q1:["01","02","03"], Q2:["04","05","06"], Q3:["07","08","09"], Q4:["10","11","12"] };
   const set = new Set(qMap[period] || []);
-  return yrMonths.filter(m => set.has(m.slice(5, 7)));
+  return yrM.filter(m => set.has(m.slice(5, 7)));
 }
 
 function getPrevYearSameMonths(feed, monthsArr) {
-  if (!feed || !Array.isArray(feed.months) || !monthsArr.length) return [];
+  if (!feed || !feed.months || !monthsArr.length) return [];
   const avail = new Set(feed.months);
-  return monthsArr
-    .map(m => `${parseInt(m.slice(0, 4), 10) - 1}-${m.slice(5, 7)}`)
-    .filter(m => avail.has(m));
+  return monthsArr.map(m => `${parseInt(m.slice(0,4),10) - 1}-${m.slice(5,7)}`).filter(m => avail.has(m));
 }
 
 function sumMakeMonths(feed, makeKey, monthsArr) {
-  const b = emptyBucket();
-  const makeMap = feed && feed.makes ? feed.makes[makeKey] : null;
-  if (!makeMap || !monthsArr.length) return b;
-  for (const m of monthsArr) addBucket(b, makeMap[m]);
+  const b = emptyBucket(), mm = feed && feed.makes ? feed.makes[makeKey] : null;
+  if (!mm || !monthsArr.length) return b;
+  for (const m of monthsArr) addBucket(b, mm[m]);
   return b;
 }
 
-function formatMonthSpan(monthsArr) {
-  if (!monthsArr.length) return "No data";
+function formatMonthSpan(arr) {
+  if (!arr.length) return "No data";
   const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const m1 = names[parseInt(monthsArr[0].slice(5,7),10) - 1];
-  const m2 = names[parseInt(monthsArr[monthsArr.length-1].slice(5,7),10) - 1];
-  const yr = monthsArr[0].slice(0,4);
-  return monthsArr.length === 1 ? `${m1} ${yr}` : `${m1}–${m2} ${yr}`;
+  const m1 = names[parseInt(arr[0].slice(5,7),10)-1], m2 = names[parseInt(arr[arr.length-1].slice(5,7),10)-1], yr = arr[0].slice(0,4);
+  return arr.length === 1 ? `${m1} ${yr}` : `${m1}–${m2} ${yr}`;
 }
 
 function inCohort(makeKey, cohort) {
   const n = normMake(makeKey);
-  if (cohort === "ALL") return true;
-  if (cohort === "ULTRA") return ULTRA_COHORT.has(n);
-  return LUXURY_COHORT.has(n);
+  return cohort === "ALL" ? true : (cohort === "ULTRA" ? ULTRA_COHORT.has(n) : LUXURY_COHORT.has(n));
 }
 
 async function syncLtaFeed(manual) {
   saveSettings();
-  const banner = document.getElementById("ltaBanner");
-  const pill = document.getElementById("ltaStatusPill");
+  const banner = document.getElementById("ltaBanner"), pill = document.getElementById("ltaStatusPill");
   try {
     const data = await fetchJsonWithFallback(state.ltaUrl, "./lta_m03.json");
-    if (!data || !data.makes || !Array.isArray(data.months)) {
-      throw new Error("Invalid lta_m03.json schema.");
-    }
-    state.ltaFeed = data;
-    state.ltaIsLive = true;
+    if (!data || !data.makes || !Array.isArray(data.months)) throw new Error("Invalid lta_m03.json schema.");
+    state.ltaFeed = data; state.ltaIsLive = true;
     indexLtaMakes(data);
-
     const years = getAvailableYears(data);
     if (!years.includes(state.ltaYear)) state.ltaYear = years[0];
-    populateYearSelect(years);
-    populateTrendMakeSelect();
-
-    const makeCount = Object.keys(data.makes).length;
+    populateYearSelect(years); populateTrendMakeSelect();
     pill.className = "pill live";
-    pill.innerHTML = `<span class="dot green"></span> LTA M03: <strong>${esc(data.latest_month || "")}</strong> &middot; ${makeCount} makes`;
-
-    if (banner) {
-      banner.className = manual ? "banner ok" : "banner hidden";
-      if (manual) {
-        banner.innerHTML = `<span>Synced live <strong>lta_m03.json</strong> through <strong>${esc(data.latest_month)}</strong> (updated ${esc(data.last_updated || "")}).</span>`;
-      }
-    }
-    renderPricingView();
-    renderLtaView();
+    pill.innerHTML = `<span class="dot green"></span> LTA M03: <strong>${esc(data.latest_month || "")}</strong> &middot; ${Object.keys(data.makes).length} makes`;
+    banner.className = manual ? "banner ok" : "banner hidden";
+    if (manual) banner.innerHTML = `<span>Synced live <strong>lta_m03.json</strong> through <strong>${esc(data.latest_month)}</strong> (updated ${esc(data.last_updated || "")}).</span>`;
   } catch (err) {
     if (!state.ltaFeed) {
-      state.ltaFeed = OFFLINE_LTA_FALLBACK;
-      state.ltaIsLive = false;
-      indexLtaMakes(OFFLINE_LTA_FALLBACK);
-      populateYearSelect(["2026"]);
-      populateTrendMakeSelect();
+      state.ltaFeed = OFFLINE_LTA_FALLBACK; state.ltaIsLive = false;
+      indexLtaMakes(OFFLINE_LTA_FALLBACK); populateYearSelect(["2026"]); populateTrendMakeSelect();
     }
     pill.className = "pill warn";
     pill.innerHTML = `<span class="dot amber"></span> LTA M03: <strong>Offline Fallback</strong>`;
-    if (banner) {
-      banner.className = "banner";
-      banner.innerHTML = `<span>Could not load live <code>lta_m03.json</code> (${esc(err.message)}). Showing verified Land Rover Jan–Nov 2026 fallback (106 units) only.</span>`;
-    }
-    renderPricingView();
-    renderLtaView();
+    banner.className = "banner";
+    banner.innerHTML = `<span>Could not load live <code>lta_m03.json</code> (${esc(err.message)}). Showing Land Rover Jan–Nov 2026 fallback (106 units) only.</span>`;
   }
+  renderPricingView();
+  renderLtaView();
 }
 
 function populateYearSelect(years) {
   const sel = document.getElementById("ltaYearSelect");
-  if (!sel) return;
-  sel.innerHTML = years.map(y => `<option value="${esc(y)}" ${y === state.ltaYear ? "selected" : ""}>${esc(y)}</option>`).join("");
+  if (sel) sel.innerHTML = years.map(y => `<option value="${esc(y)}" ${y === state.ltaYear ? "selected" : ""}>${esc(y)}</option>`).join("");
 }
 
 function populateTrendMakeSelect() {
   const sel = document.getElementById("trendMakeSelect");
   if (!sel || !state.ltaFeed) return;
   const makes = Object.keys(state.ltaFeed.makes).sort((a, b) => {
-    const aL = normMake(a) === "LANDROVER" ? 0 : (LUXURY_COHORT.has(normMake(a)) ? 1 : 2);
-    const bL = normMake(b) === "LANDROVER" ? 0 : (LUXURY_COHORT.has(normMake(b)) ? 1 : 2);
-    return aL - bL || a.localeCompare(b);
+    const rank = (k) => normMake(k) === "LANDROVER" ? 0 : (LUXURY_COHORT.has(normMake(k)) ? 1 : 2);
+    return rank(a) - rank(b) || a.localeCompare(b);
   });
-  if (!makes.includes(state.ltaTrendMake)) {
-    state.ltaTrendMake = getLtaMakeKey("LAND ROVER") || makes[0] || "";
-  }
+  if (!makes.includes(state.ltaTrendMake)) state.ltaTrendMake = getLtaMakeKey("LAND ROVER") || makes[0] || "";
   sel.innerHTML = makes.map(m => `<option value="${esc(m)}" ${m === state.ltaTrendMake ? "selected" : ""}>${esc(m)}</option>`).join("");
 }
 
-/* ===================== LIVE COE SYNC (data.gov.sg) ===================== */
+/* ===================== LIVE COE SYNC ===================== */
 async function syncCOE() {
   const btn = document.getElementById("btnSyncCoe");
-  btn.disabled = true;
-  btn.textContent = "Syncing COE...";
+  btn.disabled = true; btn.textContent = "Syncing COE...";
   try {
     const resp = await fetch(COE_API_URL, { cache: "no-store" });
     const json = await resp.json();
-    const records = (json && json.result && json.result.records) ? json.result.records : [];
-    if (!records.length) throw new Error("Empty COE response");
-
+    const recs = (json && json.result && json.result.records) ? json.result.records : [];
     const grouped = {};
-    for (const r of records) {
-      const key = `${r.month}-B${r.bidding_no}`;
-      if (!grouped[key]) grouped[key] = { month: r.month, bid: r.bidding_no, cats: {} };
-      const p = parseInt(String(r.premium || "0").replace(/[^\d]/g, ""), 10);
-      grouped[key].cats[r.vehicle_class] = p;
+    for (const r of recs) {
+      const k = `${r.month}-B${r.bidding_no}`;
+      if (!grouped[k]) grouped[k] = { month: r.month, bid: r.bidding_no, cats: {} };
+      grouped[k].cats[r.vehicle_class] = parseInt(String(r.premium || "0").replace(/[^\d]/g, ""), 10);
     }
     const keys = Object.keys(grouped).sort().reverse();
-    const cur = grouped[keys[0]];
-    const prev = grouped[keys[1]] || cur;
+    const cur = grouped[keys[0]], prev = grouped[keys[1]] || cur;
     if (cur && cur.cats["Category B"]) {
       state.coe = {
         label: `${cur.month} (${cur.bid == 1 ? "1st" : "2nd"} Bid)`,
-        catA: cur.cats["Category A"] || state.coe.catA,
-        deltaA: (cur.cats["Category A"] || 0) - (prev.cats["Category A"] || 0),
-        catB: cur.cats["Category B"] || state.coe.catB,
-        deltaB: (cur.cats["Category B"] || 0) - (prev.cats["Category B"] || 0),
-        catE: cur.cats["Category E"] || state.coe.catE,
-        deltaE: (cur.cats["Category E"] || 0) - (prev.cats["Category E"] || 0)
+        catA: cur.cats["Category A"] || state.coe.catA, deltaA: (cur.cats["Category A"] || 0) - (prev.cats["Category A"] || 0),
+        catB: cur.cats["Category B"] || state.coe.catB, deltaB: (cur.cats["Category B"] || 0) - (prev.cats["Category B"] || 0),
+        catE: cur.cats["Category E"] || state.coe.catE, deltaE: (cur.cats["Category E"] || 0) - (prev.cats["Category E"] || 0)
       };
-      saveSettings();
-      renderCoeBar();
-      renderPricingView();
+      saveSettings(); renderCoeBar(); renderPricingView();
+      if (state.tab === "lta") renderLtaBubbleChart();
     }
-  } catch (err) {
-    alert("Could not sync COE from data.gov.sg: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Sync Live COE (data.gov.sg)";
-  }
+  } catch (err) { alert("Could not sync COE: " + err.message); }
+  finally { btn.disabled = false; btn.textContent = "Sync Live COE (data.gov.sg)"; }
 }
 
-function renderDeltaSpan(id, delta) {
+function renderDeltaSpan(id, d) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (!delta) { el.className = "delta-flat"; el.textContent = "—"; return; }
-  el.className = delta < 0 ? "delta-down" : "delta-up";
-  el.innerHTML = `${delta < 0 ? "&#x25bc;" : "&#x25b2;"}${Math.abs(delta).toLocaleString("en-SG")}`;
+  if (!d) { el.className = "delta-flat"; el.textContent = "—"; return; }
+  el.className = d < 0 ? "delta-down" : "delta-up";
+  el.innerHTML = `${d < 0 ? "&#x25bc;" : "&#x25b2;"}${Math.abs(d).toLocaleString("en-SG")}`;
 }
 
 function renderCoeBar() {
@@ -1600,124 +923,98 @@ function renderCoeBar() {
 }
 
 /* ===================== UI NAVIGATION ===================== */
-function switchTab(tab) {
-  state.tab = tab;
-  document.getElementById("tabBtnPricing").classList.toggle("active", tab === "pricing");
-  document.getElementById("tabBtnLta").classList.toggle("active", tab === "lta");
-  document.getElementById("viewPricing").classList.toggle("hidden", tab !== "pricing");
-  document.getElementById("viewLta").classList.toggle("hidden", tab !== "lta");
-  if (tab === "lta") renderLtaView();
+function switchTab(t) {
+  state.tab = t;
+  document.getElementById("tabBtnPricing").classList.toggle("active", t === "pricing");
+  document.getElementById("tabBtnLta").classList.toggle("active", t === "lta");
+  document.getElementById("viewPricing").classList.toggle("hidden", t !== "pricing");
+  document.getElementById("viewLta").classList.toggle("hidden", t !== "lta");
+  if (t === "lta") renderLtaView();
 }
-
-function setBasis(basis) {
-  state.basis = basis;
-  document.getElementById("basisOtr").classList.toggle("active", basis === "otr");
-  document.getElementById("basisListed").classList.toggle("active", basis === "listed");
+function setBasis(b) {
+  state.basis = b;
+  document.getElementById("basisOtr").classList.toggle("active", b === "otr");
+  document.getElementById("basisListed").classList.toggle("active", b === "listed");
   renderPricingView();
   if (state.tab === "lta") renderLtaBubbleChart();
 }
-
 function setLtaPeriod(p) {
   state.ltaPeriod = p;
   document.querySelectorAll("#ltaPeriodGroup button").forEach(b => b.classList.toggle("active", b.dataset.p === p));
-  renderLtaView();
-  renderPricingView();
+  renderLtaView(); renderPricingView();
 }
-
 function setLtaCohort(c) {
   state.ltaCohort = c;
   document.querySelectorAll("#ltaCohortGroup button").forEach(b => b.classList.toggle("active", b.dataset.c === c));
   renderLtaView();
 }
-
 function setTrendMode(m) {
   state.ltaTrendMode = m;
   document.getElementById("trendModeQ").classList.toggle("active", m === "Q");
   document.getElementById("trendModeM").classList.toggle("active", m === "M");
   renderLtaTrendChart();
 }
-
 function setBubbleScale(s) {
   state.ltaBubbleScale = s;
   document.getElementById("bubbleScaleLin").classList.toggle("active", s === "lin");
   document.getElementById("bubbleScaleLog").classList.toggle("active", s === "log");
   renderLtaBubbleChart();
 }
-
 function setBubbleSize(mode) {
   state.ltaBubbleSize = mode;
   document.getElementById("bubbleSizeVal").classList.toggle("active", mode === "value");
   document.getElementById("bubbleSizeSuv").classList.toggle("active", mode === "suvVol");
   document.getElementById("bubbleSizePct").classList.toggle("active", mode === "suvPct");
   const sub = document.getElementById("bubbleSub");
-  if (sub) {
-    if (mode === "value") sub.innerHTML = "Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol) &bull; Click a brand to highlight";
-    else if (mode === "suvVol") sub.innerHTML = "Bubble area scales with SUV registration volume in selected cohort &bull; Click a brand to highlight";
-    else sub.innerHTML = "Bubble size scales with each brand's internal SUV % mix &bull; Click a brand to highlight";
-  }
+  if (mode === "value") sub.innerHTML = "Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol) &bull; Live/manual prices only";
+  else if (mode === "suvVol") sub.innerHTML = "Bubble area scales with actual SUV registration volume &bull; Live/manual prices only";
+  else sub.innerHTML = "Bubble size scales with each brand's internal SUV % mix &bull; Live/manual prices only";
   renderLtaBubbleChart();
 }
-
 function sortLta(col) {
-  if (state.ltaSort.col === col) {
-    state.ltaSort.dir = state.ltaSort.dir === "desc" ? "asc" : "desc";
-  } else {
-    state.ltaSort.col = col;
-    state.ltaSort.dir = col === "make" ? "asc" : "desc";
-  }
+  state.ltaSort = state.ltaSort.col === col
+    ? { col, dir: state.ltaSort.dir === "desc" ? "asc" : "desc" }
+    : { col, dir: col === "make" ? "asc" : "desc" };
   renderLtaTable();
 }
+function renderAll() { renderCoeBar(); renderPricingView(); renderLtaView(); }
 
-function renderAll() {
-  renderCoeBar();
-  renderPricingView();
-  renderLtaView();
-}
-
-/* ===================== PRICING VIEW RENDERING ===================== */
+/* ===================== PRICING VIEW ===================== */
 function getMakePeriodVol(makeName) {
   if (!state.ltaFeed) return null;
   const key = getLtaMakeKey(makeName);
   if (!key) return null;
-  const months = getMonthsForPeriod(state.ltaFeed, state.ltaYear, state.ltaPeriod);
-  return sumMakeMonths(state.ltaFeed, key, months).t;
+  return sumMakeMonths(state.ltaFeed, key, getMonthsForPeriod(state.ltaFeed, state.ltaYear, state.ltaPeriod)).t;
+}
+
+function statusBadgeHtml(rp) {
+  if (rp.status === "live") return `<span class="tag tag-live">LIVE</span>`;
+  if (rp.status === "manual") return `<span class="tag tag-manual">MANUAL</span>`;
+  return `<span class="tag tag-poa">${rp.poaHint ? "POA" : "UNLISTED"}</span>`;
 }
 
 function renderPricingView() {
   const rail = document.getElementById("jlrRail");
-  const groups = ["RANGE ROVER", "DEFENDER", "JAGUAR"];
   let railHtml = "";
-
-  for (const g of groups) {
-    const items = DEFAULT_ANCHORS.filter(a => a.group === g);
-    railHtml += `<div class="rail-group-label">${esc(g)}</div>`;
-    for (const a of items) {
-      const rp = resolvedPrices[a.id] || { price: a.snapshotPrice, status: "snapshot", inclCoe: true };
+  for (const g of ["RANGE ROVER", "DEFENDER", "JAGUAR"]) {
+    railHtml += `<div class="rail-group-label">${g}</div>`;
+    for (const a of DEFAULT_ANCHORS.filter(x => x.group === g)) {
+      const rp = resolvedPrices[a.id] || { price: null, status: "poa", inclCoe: true };
       const disp = effectivePrice(rp);
-      const statusTag = rp.status === "live"
-        ? `<span class="tag tag-live">LIVE</span>`
-        : (rp.status === "manual" ? `<span class="tag tag-manual">MANUAL</span>` : `<span class="tag tag-snap">${rp.poa ? "POA" : "SNAPSHOT"}</span>`);
       railHtml += `
         <div class="jlr-item ${a.id === state.activeAnchorId ? "active" : ""}" onclick="selectAnchor('${a.id}')">
-          <div>
-            <div class="jlr-model">${esc(a.model)}</div>
-            <div class="jlr-trim">${esc(a.trim)}</div>
-          </div>
+          <div><div class="jlr-model">${esc(a.model)}</div><div class="jlr-trim">${esc(a.trim)}</div></div>
           <div class="jlr-price">
-            <div class="amt">${fmtSgd(disp)}</div>
-            <div class="jlr-tags">
-              ${statusTag}
-              <span class="tag ${ptTagClass(a.pt)}">${esc(a.pt)}</span>
-            </div>
+            <div class="amt ${disp == null ? "muted" : ""}">${disp == null ? (rp.poaHint ? "POA" : "Unlisted") : fmtSgd(disp)}</div>
+            <div class="jlr-tags">${statusBadgeHtml(rp)}<span class="tag ${ptTagClass(a.pt)}">${esc(a.pt)}</span></div>
           </div>
         </div>`;
     }
   }
   rail.innerHTML = railHtml;
 
-  // Active Anchor Hero
   const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
-  const arp = resolvedPrices[anchor.id] || { price: anchor.snapshotPrice, status: "snapshot", inclCoe: true };
+  const arp = resolvedPrices[anchor.id] || { price: null, status: "poa", inclCoe: true };
   const anchorVal = effectivePrice(arp);
   const anchorVol = getMakePeriodVol(anchor.make);
   document.getElementById("pricingLtaTag").textContent = `${state.ltaPeriod} ${state.ltaYear}`;
@@ -1727,80 +1024,77 @@ function renderPricingView() {
       <div class="mini-note" style="text-transform:uppercase; font-weight:700; letter-spacing:0.6px; color:var(--gold-bright);">${esc(anchor.make)} &bull; Selected Anchor</div>
       <div style="font-size:21px; font-weight:800; margin-top:2px;">${esc(anchor.model)} <span style="font-weight:400; color:var(--muted);">${esc(anchor.trim)}</span></div>
       <div class="hero-meta">
-        ${arp.scrapedModel ? `Matched Sgcarmart row: <strong>${esc(arp.scrapedModel)}</strong> (${arp.matchType === "exact" ? "Exact Trim" : "Model Range"})` : (arp.poa ? "Listed as POA on Sgcarmart &mdash; using snapshot until published" : "No exact live match &mdash; using snapshot baseline")}
+        ${arp.scrapedModel ? `Matched Sgcarmart row: <strong>${esc(arp.scrapedModel)}</strong> (${arp.matchType === "exact" ? "Exact Trim" : "Model Range"})` : "No published live dollar price on Sgcarmart &mdash; enter a manual price on the right if needed"}
         ${arp.url ? ` &middot; <a href="${esc(arp.url)}" target="_blank" rel="noopener">View listing &#x2197;</a>` : ""}
       </div>
     </div>
     <div style="text-align:right;">
-      <div class="hero-price">${fmtSgd(anchorVal)}</div>
-      <div class="hero-meta" style="display:flex; justify-content:flex-end; gap:6px; align-items:center; flex-wrap:wrap;">
-        <span class="tag ${arp.status === "live" ? "tag-live" : (arp.status === "manual" ? "tag-manual" : "tag-snap")}">${arp.status.toUpperCase()}</span>
+      <div class="hero-price ${anchorVal == null ? "muted" : ""}">${fmtSgd(anchorVal)}</div>
+      <div class="hero-meta" style="display:flex; justify-content:flex-end; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+        ${statusBadgeHtml(arp)}
         <span class="tag ${ptTagClass(anchor.pt)}">${esc(anchor.pt)}</span>
-        <span>${state.basis === "otr" ? "Est. OTR incl. Cat B" : "Listed"}</span>
+        <input type="number" class="inline-price-input" value="${arp.price != null ? Math.round(arp.price) : ""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}', this.value, ${arp.inclCoe !== false})" title="Override anchor price manually (clear to revert)" />
+        ${state.manualEdits[anchor.id] ? `<button class="btn-sm" onclick="clearManualEdit('${esc(anchor.id)}')" title="Revert manual edit">Revert</button>` : ""}
         ${anchorVol != null ? `<span class="pill" style="padding:2px 8px; font-size:11px;">LTA ${esc(anchor.make)} ${state.ltaPeriod} ${state.ltaYear}: <strong>${fmtInt(anchorVol)}</strong></span>` : ""}
       </div>
-    </div>
-  `;
+    </div>`;
 
-  // Ladder + Matrix
   const ptFilter = document.getElementById("ptFilter").value;
   const allRivals = getAllRivals();
-  const rivalObjs = getAnchorRivalIds(anchor)
-    .map(id => allRivals[id])
-    .filter(r => r && (ptFilter === "ALL" || r.pt === ptFilter));
+  const rivalObjs = getAnchorRivalIds(anchor).map(id => allRivals[id]).filter(r => r && (ptFilter === "ALL" || r.pt === ptFilter));
 
-  const rows = [
-    { id: anchor.id, isAnchor: true, make: anchor.make, name: `${anchor.model} ${anchor.trim}`, pt: anchor.pt, rp: arp, val: anchorVal },
+  const pricedRows = [
+    ...(anchorVal != null ? [{ id: anchor.id, isAnchor: true, name: `${anchor.model} ${anchor.trim}`, pt: anchor.pt, rp: arp, val: anchorVal }] : []),
     ...rivalObjs.map(r => {
-      const rp = resolvedPrices[r.id] || { price: r.snapshotPrice, status: "snapshot", inclCoe: r.inclCoe };
-      return { id: r.id, isAnchor: false, make: r.make, name: `${r.make} ${r.name}`, pt: r.pt, rp, val: effectivePrice(rp) };
-    })
-  ].sort((a, b) => (a.val || 0) - (b.val || 0));
+      const rp = resolvedPrices[r.id] || { price: null, status: "poa", inclCoe: r.inclCoe };
+      return { id: r.id, isAnchor: false, name: `${r.make} ${r.name}`, pt: r.pt, rp, val: effectivePrice(rp) };
+    }).filter(x => x.val != null)
+  ].sort((a, b) => a.val - b.val);
 
-  const maxP = Math.max(1, ...rows.map(r => r.val || 0));
-  document.getElementById("priceLadder").innerHTML = rows.map(r => {
-    const pct = Math.max(6, Math.round(((r.val || 0) / maxP) * 100));
-    const diff = (r.val || 0) - (anchorVal || 0);
-    const diffTxt = r.isAnchor ? "ANCHOR" : `${diff >= 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}`;
-    const diffCls = r.isAnchor ? "color:var(--gold-bright)" : (diff > 0 ? "color:#34d399" : "color:#fb7185");
-    const barCls = r.isAnchor ? "anchor" : (r.rp.status === "live" ? "rival-live" : "rival-snap");
+  const maxP = Math.max(1, ...pricedRows.map(r => r.val));
+  document.getElementById("priceLadder").innerHTML = pricedRows.length ? pricedRows.map(r => {
+    const pct = Math.max(6, Math.round((r.val / maxP) * 100));
+    const hasDiff = !r.isAnchor && anchorVal != null;
+    const diff = hasDiff ? r.val - anchorVal : 0;
+    const diffTxt = r.isAnchor ? "ANCHOR" : (hasDiff ? `${diff >= 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}` : "—");
+    const diffCls = r.isAnchor ? "color:var(--gold-bright)" : (hasDiff ? (diff > 0 ? "color:#34d399" : "color:#fb7185") : "color:var(--muted)");
+    const barCls = r.isAnchor ? "anchor" : (r.rp.status === "manual" ? "rival-manual" : "rival-live");
     return `
       <div class="ladder-row">
         <div>
           <div class="ladder-name" title="${esc(r.name)}">${esc(r.name)}</div>
           <div class="ladder-sub">${esc(r.pt)} &middot; ${r.rp.inclCoe === false && state.basis === "otr" ? "w/o COE + Cat B" : (r.rp.inclCoe === false ? "w/o COE" : "incl. COE")}</div>
         </div>
-        <div class="bar-track">
-          <div class="bar-fill ${barCls}" style="width:${pct}%;">${pct >= 28 ? esc(r.rp.status.toUpperCase()) : ""}</div>
-        </div>
-        <div class="ladder-val">
-          <div>${fmtSgd(r.val)}</div>
-          <div class="ladder-delta" style="${diffCls}">${diffTxt}</div>
-        </div>
+        <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%;">${pct >= 26 ? esc(r.rp.status.toUpperCase()) : ""}</div></div>
+        <div class="ladder-val"><div>${fmtSgd(r.val)}</div><div class="ladder-delta" style="${diffCls}">${diffTxt}</div></div>
       </div>`;
-  }).join("");
+  }).join("") : `<div class="mini-note" style="padding:12px 0;">No live or manual prices available for this shortlist yet. Enter manual prices in the matrix below or sync <code>prices.json</code>.</div>`;
 
   document.getElementById("matrixCount").textContent = `${rivalObjs.length} rivals shown`;
   document.getElementById("competitorTableBody").innerHTML = rivalObjs.map(r => {
-    const rp = resolvedPrices[r.id] || { price: r.snapshotPrice, status: "snapshot", inclCoe: r.inclCoe };
+    const rp = resolvedPrices[r.id] || { price: null, status: "poa", inclCoe: r.inclCoe };
     const val = effectivePrice(rp);
-    const diff = (val || 0) - (anchorVal || 0);
-    const diffPct = anchorVal ? ((diff / anchorVal) * 100).toFixed(1) : "0.0";
+    const hasDiff = val != null && anchorVal != null;
+    const diff = hasDiff ? val - anchorVal : null;
+    const diffPct = hasDiff && anchorVal ? ((diff / anchorVal) * 100).toFixed(1) : null;
     const vol = getMakePeriodVol(r.make);
     return `
       <tr>
         <td>
           <div style="font-weight:600;">${esc(r.make)} ${esc(r.name)}</div>
-          <div class="mini-note">${rp.scrapedModel ? esc(rp.scrapedModel) : (rp.inclCoe === false ? "w/o COE baseline" : "incl. COE baseline")}</div>
+          <div class="mini-note">${rp.scrapedModel ? esc(rp.scrapedModel) : (rp.status === "manual" ? "Manual entry" : (rp.poaHint ? "POA on Sgcarmart" : "Not currently listed on Sgcarmart"))}</div>
         </td>
         <td><span class="tag ${ptTagClass(r.pt)}">${esc(r.pt)}</span></td>
-        <td><span class="tag ${rp.status === "live" ? "tag-live" : (rp.status === "manual" ? "tag-manual" : "tag-snap")}">${esc(rp.status)}</span></td>
+        <td>${statusBadgeHtml(rp)}</td>
         <td class="num">
-          <input type="number" class="inline-price-input" value="${Math.round(rp.price || 0)}" onchange="editItemPrice('${esc(r.id)}', this.value, ${rp.inclCoe !== false})" title="Raw stored price (auto-adds Cat B in OTR mode if w/o COE)" />
-          ${rp.inclCoe === false && state.basis === "otr" ? `<div class="mini-note">OTR: ${fmtSgd(val)}</div>` : ""}
+          <div style="display:inline-flex; gap:4px; align-items:center;">
+            <input type="number" class="inline-price-input" value="${rp.price != null ? Math.round(rp.price) : ""}" placeholder="POA / Enter S$" onchange="editItemPrice('${esc(r.id)}', this.value, ${rp.inclCoe !== false})" />
+            ${state.manualEdits[r.id] ? `<button class="btn-sm" onclick="clearManualEdit('${esc(r.id)}')" title="Clear manual price">&#x21ba;</button>` : ""}
+          </div>
+          ${val != null && rp.inclCoe === false && state.basis === "otr" ? `<div class="mini-note">OTR: ${fmtSgd(val)}</div>` : ""}
         </td>
-        <td class="num" style="color:${diff > 0 ? "#34d399" : (diff < 0 ? "#fb7185" : "var(--muted)")}; font-weight:600;">
-          ${diff >= 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}<div class="mini-note">${diff >= 0 ? "+" : ""}${diffPct}%</div>
+        <td class="num" style="color:${!hasDiff ? "var(--dim)" : (diff > 0 ? "#34d399" : (diff < 0 ? "#fb7185" : "var(--muted)"))}; font-weight:600;">
+          ${hasDiff ? `${diff >= 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}<div class="mini-note">${diff >= 0 ? "+" : ""}${diffPct}%</div>` : "—"}
         </td>
         <td class="num">${vol != null ? fmtInt(vol) : "—"}</td>
         <td class="num"><button class="btn-sm" onclick="removeRivalFromAnchor('${esc(anchor.id)}','${esc(r.id)}')" title="Remove from shortlist">&#x2715;</button></td>
@@ -1808,34 +1102,32 @@ function renderPricingView() {
   }).join("") || `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">No competitors match this powertrain filter.</td></tr>`;
 }
 
-function selectAnchor(id) {
-  state.activeAnchorId = id;
-  renderPricingView();
-}
-
+function selectAnchor(id) { state.activeAnchorId = id; renderPricingView(); }
 function editItemPrice(id, valStr, inclCoe) {
-  const n = parseInt(valStr, 10);
+  const trimmed = String(valStr || "").trim();
+  if (!trimmed) { clearManualEdit(id); return; }
+  const n = parseInt(trimmed, 10);
   if (!n || n < 50000) return;
   state.manualEdits[id] = { price: n, inclCoe };
-  saveSettings();
-  recomputeMatches();
-  renderPricingView();
+  saveSettings(); recomputeMatches(); renderPricingView();
+  if (state.tab === "lta") renderLtaBubbleChart();
 }
-
+function clearManualEdit(id) {
+  delete state.manualEdits[id];
+  saveSettings(); recomputeMatches(); renderPricingView();
+  if (state.tab === "lta") renderLtaBubbleChart();
+}
 function removeRivalFromAnchor(anchorId, rivalId) {
   const anchor = DEFAULT_ANCHORS.find(a => a.id === anchorId);
   if (!anchor) return;
-  const list = [...getAnchorRivalIds(anchor)].filter(id => id !== rivalId);
-  state.anchorRivalLinks[anchorId] = list;
-  saveSettings();
-  renderPricingView();
+  state.anchorRivalLinks[anchorId] = [...getAnchorRivalIds(anchor)].filter(id => id !== rivalId);
+  saveSettings(); renderPricingView();
 }
 
-/* ===================== LTA M03 VIEW RENDERING ===================== */
+/* ===================== LTA M03 VIEW ===================== */
 function getCohortRows() {
   const feed = state.ltaFeed;
   if (!feed) return { rows: [], months: [], prevMonths: [], sgTotal: 0, sgPrev: 0 };
-
   const months = getMonthsForPeriod(feed, state.ltaYear, state.ltaPeriod);
   const prevMonths = getPrevYearSameMonths(feed, months);
   const q1M = getMonthsForPeriod(feed, state.ltaYear, "Q1");
@@ -1845,57 +1137,433 @@ function getCohortRows() {
 
   let sgTotal = 0, sgPrev = 0;
   const rows = [];
-
   for (const makeKey of Object.keys(feed.makes)) {
     const cur = sumMakeMonths(feed, makeKey, months);
     const prev = sumMakeMonths(feed, makeKey, prevMonths);
-    sgTotal += cur.t;
-    sgPrev += prev.t;
-
+    sgTotal += cur.t; sgPrev += prev.t;
     if (!inCohort(makeKey, state.ltaCohort)) continue;
-    const q1 = sumMakeMonths(feed, makeKey, q1M).t;
-    const q2 = sumMakeMonths(feed, makeKey, q2M).t;
-    const q3 = sumMakeMonths(feed, makeKey, q3M).t;
-    const q4 = sumMakeMonths(feed, makeKey, q4M).t;
-    const yoy = prev.t > 0 ? ((cur.t - prev.t) / prev.t) * 100 : null;
-    const piPct = cur.t > 0 ? (cur.pi / cur.t) * 100 : 0;
-    const suvPct = cur.t > 0 ? (cur.suv / cur.t) * 100 : 0;
-    // Strictly BEV + PHEV counted as Electrified; MHEV/HEV treated as ICE
+
+    // Only BEV + PHEV counted as Electrified; MHEV/HEV grouped under ICE
     const elecUnits = cur.ev + cur.phev;
     const iceTotal = cur.ice + cur.hev;
-    const elecPct = cur.t > 0 ? (elecUnits / cur.t) * 100 : 0;
-
     rows.push({
-      make: makeKey,
-      vol: cur.t,
-      prevVol: prev.t,
-      yoy,
-      q1, q2, q3, q4,
-      amd: cur.amd,
-      pi: cur.pi,
-      piPct,
-      suv: cur.suv,
-      suvPct,
-      ev: cur.ev,
-      phev: cur.phev,
-      hev: cur.hev,
-      ice: cur.ice,
-      iceTotal,
-      other_fuel: cur.other_fuel,
-      elecUnits,
-      elecPct,
-      bucket: cur
+      make: makeKey, vol: cur.t, prevVol: prev.t,
+      yoy: prev.t > 0 ? ((cur.t - prev.t) / prev.t) * 100 : null,
+      q1: sumMakeMonths(feed, makeKey, q1M).t,
+      q2: sumMakeMonths(feed, makeKey, q2M).t,
+      q3: sumMakeMonths(feed, makeKey, q3M).t,
+      q4: sumMakeMonths(feed, makeKey, q4M).t,
+      amd: cur.amd, pi: cur.pi,
+      piPct: cur.t > 0 ? (cur.pi / cur.t) * 100 : 0,
+      suv: cur.suv, suvPct: cur.t > 0 ? (cur.suv / cur.t) * 100 : 0,
+      ev: cur.ev, phev: cur.phev, hev: cur.hev, ice: cur.ice, iceTotal,
+      elecUnits, elecPct: cur.t > 0 ? (elecUnits / cur.t) * 100 : 0
     });
   }
-
   return { rows, months, prevMonths, sgTotal, sgPrev };
 }
 
 function renderLtaView() {
   if (!state.ltaFeed) return;
-  const selYear = document.getElementById("ltaYearSelect");
-  if (selYear && selYear.value) state.ltaYear = selYear.value;
+  const selY = document.getElementById("ltaYearSelect");
+  if (selY && selY.value) state.ltaYear = selY.value;
 
   const { rows, months, prevMonths, sgTotal, sgPrev } = getCohortRows();
-  const spanLabel = formatMonthSpan(months);
-  const prevLabel = prevMonths.length ? formatMonth
+  const spanLabel = formatMonthSpan(months), prevLabel = prevMonths.length ? formatMonthSpan(prevMonths) : "Prior yr N/A";
+  document.getElementById("ltaWindowNote").innerHTML = `Window: <strong>${esc(spanLabel)}</strong> &middot; YoY vs. <strong>${esc(prevLabel)}</strong>`;
+
+  const lrKey = getLtaMakeKey("LAND ROVER");
+  const lrCur = lrKey ? sumMakeMonths(state.ltaFeed, lrKey, months) : emptyBucket();
+  const lrPrev = lrKey ? sumMakeMonths(state.ltaFeed, lrKey, prevMonths) : emptyBucket();
+  const lrYoy = lrPrev.t > 0 ? ((lrCur.t - lrPrev.t) / lrPrev.t) * 100 : null;
+  const lrElecPct = lrCur.t > 0 ? ((lrCur.ev + lrCur.phev) / lrCur.t) * 100 : 0;
+  const lrSuvPct = lrCur.t > 0 ? (lrCur.suv / lrCur.t) * 100 : 0;
+
+  const cohortVol = rows.reduce((s, r) => s + r.vol, 0);
+  const cohortPrev = rows.reduce((s, r) => s + r.prevVol, 0);
+  const cohortYoy = cohortPrev > 0 ? ((cohortVol - cohortPrev) / cohortPrev) * 100 : null;
+  const cohortElec = rows.reduce((s, r) => s + r.elecUnits, 0);
+  const cohortElecPct = cohortVol > 0 ? (cohortElec / cohortVol) * 100 : 0;
+  const sgYoy = sgPrev > 0 ? ((sgTotal - sgPrev) / sgPrev) * 100 : null;
+  const lrShare = cohortVol > 0 ? ((lrCur.t / cohortVol) * 100).toFixed(2) : "0.00";
+  const yoyBadge = (v) => v == null ? `<span class="delta-flat">YoY N/A</span>` : `<span class="${v >= 0 ? "delta-down" : "delta-up"}">${v >= 0 ? "&#x25b2;" : "&#x25bc;"}${Math.abs(v).toFixed(1)}% YoY</span>`;
+
+  document.getElementById("ltaKpis").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Land Rover (${esc(state.ltaPeriod)} ${esc(state.ltaYear)})</div>
+      <div class="kpi-val gold">${fmtInt(lrCur.t)}</div>
+      <div class="kpi-foot">${yoyBadge(lrYoy)} &middot; ${lrSuvPct.toFixed(0)}% SUV &middot; ${lrCur.amd} AMD / ${lrCur.pi} PI</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Selected Cohort Volume</div>
+      <div class="kpi-val">${fmtInt(cohortVol)}</div>
+      <div class="kpi-foot">${yoyBadge(cohortYoy)} &middot; LR share: <strong>${lrShare}%</strong></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total SG Registrations</div>
+      <div class="kpi-val">${fmtInt(sgTotal)}</div>
+      <div class="kpi-foot">${yoyBadge(sgYoy)} &middot; ${esc(spanLabel)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Electrified Share (BEV + PHEV)</div>
+      <div class="kpi-val" style="color:var(--teal);">${lrElecPct.toFixed(1)}%</div>
+      <div class="kpi-foot">Land Rover (${lrCur.ev + lrCur.phev}/${lrCur.t}) vs. <strong>${cohortElecPct.toFixed(1)}%</strong> cohort</div>
+    </div>`;
+
+  renderLtaTrendChart();
+  renderLtaBubbleChart(rows);
+  renderAmdPiChart(rows);
+  renderPowertrainChart(rows);
+  renderLtaTable(rows);
+}
+
+function renderLtaTrendChart() {
+  const feed = state.ltaFeed;
+  if (!feed) return;
+  const sel = document.getElementById("trendMakeSelect");
+  if (sel && sel.value) state.ltaTrendMake = sel.value;
+  const makeKey = state.ltaTrendMake, curYr = state.ltaYear, prevYr = String(parseInt(curYr, 10) - 1);
+  const hasPrev = feed.months.some(m => m.startsWith(prevYr + "-"));
+
+  document.getElementById("trendChartTitle").textContent = `${makeKey} — ${state.ltaTrendMode === "Q" ? "Quarterly" : "Monthly"} Registrations`;
+  document.getElementById("trendChartSub").textContent = hasPrev ? `${curYr} vs. ${prevYr} (exact month comparison)` : `${curYr} registrations`;
+
+  let labels = [], curVals = [], prevVals = [];
+  if (state.ltaTrendMode === "Q") {
+    for (const q of ["Q1","Q2","Q3","Q4"]) {
+      const mC = getMonthsForPeriod(feed, curYr, q), mP = hasPrev ? getPrevYearSameMonths(feed, mC) : [];
+      labels.push(mC.length && mC.length < 3 ? `${q}*` : q);
+      curVals.push(sumMakeMonths(feed, makeKey, mC).t);
+      prevVals.push(sumMakeMonths(feed, makeKey, mP).t);
+    }
+  } else {
+    const mNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    for (let i = 1; i <= 12; i++) {
+      const mm = String(i).padStart(2, "0");
+      labels.push(mNames[i-1]);
+      curVals.push(sumMakeMonths(feed, makeKey, [`${curYr}-${mm}`]).t);
+      prevVals.push(hasPrev ? sumMakeMonths(feed, makeKey, [`${prevYr}-${mm}`]).t : 0);
+    }
+  }
+
+  const maxV = Math.max(1, ...curVals, ...prevVals);
+  const W = 560, H = 250, padL = 38, padR = 12, padT = 20, padB = 34;
+  const innerW = W - padL - padR, innerH = H - padT - padB, slotW = innerW / labels.length;
+  const barW = hasPrev ? Math.min(24, slotW * 0.34) : Math.min(34, slotW * 0.52);
+
+  let grid = "", bars = "";
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (innerH * i) / 4, val = Math.round(maxV * (1 - i / 4));
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1f293a" /><text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#7c8ca3" font-size="10">${val}</text>`;
+  }
+  labels.forEach((lbl, idx) => {
+    const cx = padL + slotW * idx + slotW / 2;
+    const hC = (curVals[idx] / maxV) * innerH, yC = padT + innerH - hC;
+    if (hasPrev) {
+      const hP = (prevVals[idx] / maxV) * innerH, yP = padT + innerH - hP;
+      bars += `<rect x="${cx - barW - 2}" y="${yP}" width="${barW}" height="${Math.max(0, hP)}" rx="3" fill="#475569"><title>${lbl} ${prevYr}: ${prevVals[idx]}</title></rect>`;
+      if (prevVals[idx] > 0 && state.ltaTrendMode === "Q") bars += `<text x="${cx - barW/2 - 2}" y="${yP - 4}" text-anchor="middle" fill="#94a3b8" font-size="9.5">${prevVals[idx]}</text>`;
+      bars += `<rect x="${cx + 2}" y="${yC}" width="${barW}" height="${Math.max(0, hC)}" rx="3" fill="#e5c158"><title>${lbl} ${curYr}: ${curVals[idx]}</title></rect>`;
+      if (curVals[idx] > 0) bars += `<text x="${cx + barW/2 + 2}" y="${yC - 4}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">${curVals[idx]}</text>`;
+    } else {
+      bars += `<rect x="${cx - barW/2}" y="${yC}" width="${barW}" height="${Math.max(0, hC)}" rx="3" fill="#e5c158"><title>${lbl} ${curYr}: ${curVals[idx]}</title></rect>`;
+      if (curVals[idx] > 0) bars += `<text x="${cx}" y="${yC - 4}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${curVals[idx]}</text>`;
+    }
+    bars += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#93a1b5" font-size="10.5">${lbl}</text>`;
+  });
+
+  document.getElementById("trendSvgWrap").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${bars}</svg>`;
+  document.getElementById("trendLegend").innerHTML = hasPrev
+    ? `<span class="legend-item"><span class="swatch" style="background:#e5c158;"></span> ${esc(curYr)}</span><span class="legend-item"><span class="swatch" style="background:#475569;"></span> ${esc(prevYr)} (same months)</span>${state.ltaTrendMode === "Q" ? `<span class="mini-note">*Partial quarter matched to same months in ${esc(prevYr)}</span>` : ""}`
+    : `<span class="legend-item"><span class="swatch" style="background:#e5c158;"></span> ${esc(curYr)}</span>`;
+}
+
+function getAvgLivePriceByMake() {
+  const buckets = {};
+  const add = (make, rp) => {
+    if (!rp || (rp.status !== "live" && rp.status !== "manual")) return;
+    const val = effectivePrice(rp);
+    if (!val || val < 100000) return;
+    const nm = normMake(make);
+    if (!buckets[nm]) buckets[nm] = [];
+    buckets[nm].push(val);
+  };
+  DEFAULT_ANCHORS.forEach(a => add(a.make, resolvedPrices[a.id]));
+  Object.values(getAllRivals()).forEach(r => add(r.make, resolvedPrices[r.id]));
+  const avgs = {};
+  Object.keys(buckets).forEach(nm => { avgs[nm] = buckets[nm].reduce((s, v) => s + v, 0) / buckets[nm].length; });
+  return avgs;
+}
+
+function renderLtaBubbleChart(cachedRows) {
+  const rows = cachedRows || getCohortRows().rows;
+  const priceMap = getAvgLivePriceByMake();
+  const points = rows
+    .filter(r => r.vol > 0 && priceMap[normMake(r.make)])
+    .map(r => {
+      const avgP = priceMap[normMake(r.make)];
+      return { make: r.make, nm: normMake(r.make), x: avgP, y: r.vol, suv: r.suv, suvPct: r.suvPct, estVal: avgP * r.vol };
+    });
+
+  const wrap = document.getElementById("bubbleSvgWrap");
+  if (!points.length) {
+    wrap.innerHTML = `<div class="mini-note" style="padding:30px; text-align:center;">Sync <code>prices.json</code> or enter manual prices to plot Live OTR Price vs. LTA Volume.</div>`;
+    return;
+  }
+
+  const maxEstVal = Math.max(1, ...points.map(p => p.estVal));
+  const maxSuvVol = Math.max(1, ...points.map(p => p.suv));
+  points.forEach(p => {
+    if (state.ltaBubbleSize === "value") p.r = 5 + Math.sqrt(p.estVal / maxEstVal) * 20;
+    else if (state.ltaBubbleSize === "suvVol") p.r = p.suv > 0 ? 5 + Math.sqrt(p.suv / maxSuvVol) * 20 : 4;
+    else p.r = 5 + (p.suvPct / 100) * 14;
+  });
+  // Draw largest bubbles first so smaller bubbles (e.g. Land Rover) sit cleanly on top
+  points.sort((a, b) => b.r - a.r);
+
+  const W = 560, H = 260, padL = 48, padR = 26, padT = 22, padB = 34;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const minXRaw = Math.min(...points.map(p => p.x)), maxXRaw = Math.max(...points.map(p => p.x));
+  const spanX = Math.max(150000, maxXRaw - minXRaw);
+  const minX = Math.max(0, minXRaw - spanX * 0.12), maxX = maxXRaw + spanX * 0.12;
+  const useLog = state.ltaBubbleScale === "log";
+  const txY = (v) => useLog ? Math.log10(Math.max(1, v)) : v;
+  const maxY = Math.max(useLog ? 1 : 10, ...points.map(p => txY(p.y))) * (useLog ? 1.08 : 1.16);
+  const sx = (x) => padL + ((x - minX) / Math.max(1, maxX - minX)) * innerW;
+  const sy = (y) => padT + innerH - (txY(y) / Math.max(0.1, maxY)) * innerH;
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const gy = padT + (innerH * i) / 4, rawV = maxY * (1 - i / 4);
+    const lbl = useLog ? Math.round(Math.pow(10, rawV)).toLocaleString() : Math.round(rawV).toLocaleString();
+    grid += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#1f293a" /><text x="${padL - 6}" y="${gy + 4}" text-anchor="end" fill="#7c8ca3" font-size="9.5">${lbl}</text>`;
+  }
+  for (let i = 0; i <= 4; i++) {
+    const gx = padL + (innerW * i) / 4, px = minX + ((maxX - minX) * i) / 4;
+    grid += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#1a2231" /><text x="${gx}" y="${H - 12}" text-anchor="middle" fill="#7c8ca3" font-size="9.5">$${Math.round(px / 1000)}k</text>`;
+  }
+
+  const circles = points.map(p => {
+    const cx = sx(p.x), cy = sy(p.y);
+    const isJlr = p.nm === "LANDROVER" || p.nm === "JAGUAR";
+    const fill = isJlr ? "#eccb5c" : (ULTRA_COHORT.has(p.nm) ? "#a78bfa" : "#38bdf8");
+    const isSel = p.make === state.ltaTrendMake;
+    const shortLbl = p.make.replace("MERCEDES BENZ","MB").replace("ASTON MARTIN","ASTON").replace("LAMBORGHINI","LAMBO").replace("ROLLS ROYCE","R-R");
+    const valM = (p.estVal / 1e6).toFixed(1);
+    return `
+      <g style="cursor:pointer;" onclick="focusLtaMake('${esc(p.make)}')">
+        <circle cx="${cx}" cy="${cy}" r="${p.r.toFixed(1)}" fill="${fill}" fill-opacity="${isJlr ? 0.85 : 0.62}" stroke="${isSel ? "#ffffff" : fill}" stroke-width="${isSel ? 2.2 : 1}">
+          <title>${p.make}: ${p.y} units | Avg ${fmtSgd(p.x)} | Est. Value S$${valM}M | SUV: ${p.suv} (${p.suvPct.toFixed(0)}%)</title>
+        </circle>
+        <text x="${cx}" y="${cy - p.r - 3}" text-anchor="middle" fill="${isJlr ? "#fef08a" : "#cbd5e1"}" font-size="9" font-weight="${isJlr ? 700 : 500}">${esc(shortLbl)}</text>
+      </g>`;
+  }).join("");
+
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${circles}</svg>`;
+}
+
+function renderAmdPiChart(rows) {
+  const sorted = [...rows].filter(r => r.vol > 0).sort((a, b) => b.vol - a.vol).slice(0, 18);
+  document.getElementById("amdPiChart").innerHTML = sorted.map(r => {
+    const amdPct = (r.amd / r.vol) * 100, piPct = (r.pi / r.vol) * 100;
+    return `
+      <div class="stack-row">
+        <div class="stack-label ${normMake(r.make) === "LANDROVER" ? "is-lr" : ""}" title="${esc(r.make)}">${esc(r.make)}</div>
+        <div class="stack-track" title="AMD: ${r.amd} (${amdPct.toFixed(1)}%) | PI: ${r.pi} (${piPct.toFixed(1)}%)">
+          <div class="stack-seg" style="width:${amdPct}%; background:#22c55e;"></div>
+          <div class="stack-seg" style="width:${piPct}%; background:#f43f5e;"></div>
+        </div>
+        <div class="stack-num">${piPct > 0 ? `${piPct.toFixed(0)}% PI` : "0% PI"} &middot; ${r.vol}</div>
+      </div>`;
+  }).join("") || `<div class="mini-note">No records in this window.</div>`;
+}
+
+function renderPowertrainChart(rows) {
+  const sorted = [...rows].filter(r => r.vol > 0).sort((a, b) => b.vol - a.vol).slice(0, 18);
+  document.getElementById("powertrainChart").innerHTML = sorted.map(r => {
+    const d = Math.max(1, r.ev + r.phev + r.iceTotal);
+    const pEv = (r.ev / d) * 100, pPhev = (r.phev / d) * 100, pIce = (r.iceTotal / d) * 100;
+    return `
+      <div class="stack-row">
+        <div class="stack-label ${normMake(r.make) === "LANDROVER" ? "is-lr" : ""}" title="${esc(r.make)}">${esc(r.make)}</div>
+        <div class="stack-track" title="BEV: ${r.ev} | PHEV: ${r.phev} | ICE total: ${r.iceTotal} (MHEV/HEV: ${r.hev}, Petrol/Diesel: ${r.ice})">
+          <div class="stack-seg" style="width:${pEv}%; background:#22c55e;"></div>
+          <div class="stack-seg" style="width:${pPhev}%; background:#14b8a6;"></div>
+          <div class="stack-seg" style="width:${pIce}%; background:#f59e0b;"></div>
+        </div>
+        <div class="stack-num">${r.elecPct.toFixed(0)}% Elec</div>
+      </div>`;
+  }).join("") || `<div class="mini-note">No records in this window.</div>`;
+}
+
+function renderLtaTable(cachedRows) {
+  const rows = cachedRows || getCohortRows().rows;
+  const q = (document.getElementById("ltaSearchInput").value || "").trim().toLowerCase();
+  const filtered = rows.filter(r => !q || r.make.toLowerCase().includes(q));
+  const { col, dir } = state.ltaSort, mul = dir === "asc" ? 1 : -1;
+  filtered.sort((a, b) => col === "make" ? a.make.localeCompare(b.make) * mul : (((a[col] ?? -99999) - (b[col] ?? -99999)) * mul || b.vol - a.vol));
+
+  document.getElementById("ltaTableBody").innerHTML = filtered.map(r => {
+    const nm = normMake(r.make);
+    const cls = nm === "LANDROVER" ? "highlight-lr clickable" : (nm === "JAGUAR" ? "highlight-jag clickable" : "clickable");
+    const yoyHtml = r.yoy == null ? "—" : `<span class="${r.yoy >= 0 ? "delta-down" : "delta-up"}">${r.yoy >= 0 ? "+" : ""}${r.yoy.toFixed(1)}%</span>`;
+    return `
+      <tr class="${cls}" onclick="focusLtaMake('${esc(r.make)}')">
+        <td><strong>${esc(r.make)}</strong></td>
+        <td class="num"><strong>${fmtInt(r.vol)}</strong></td>
+        <td class="num">${yoyHtml}</td>
+        <td class="num">${fmtInt(r.q1)}</td><td class="num">${fmtInt(r.q2)}</td>
+        <td class="num">${fmtInt(r.q3)}</td><td class="num">${fmtInt(r.q4)}</td>
+        <td class="num">${fmtInt(r.amd)}</td><td class="num">${fmtInt(r.pi)}</td>
+        <td class="num">${r.piPct.toFixed(1)}%</td>
+        <td class="num">${r.suvPct.toFixed(0)}%</td>
+        <td class="num" style="color:var(--teal); font-weight:600;">${r.elecPct.toFixed(0)}%</td>
+        <td class="num" style="white-space:nowrap; font-size:11.5px; color:var(--muted);" title="MHEV/HEV: ${r.hev} | Pure Petrol/Diesel: ${r.ice}">
+          <span style="color:#86efac;">${r.ev}</span> / <span style="color:#5eead4;">${r.phev}</span> / <span style="color:#fcd34d;">${r.iceTotal}</span>
+        </td>
+      </tr>`;
+  }).join("") || `<tr><td colspan="13" style="text-align:center; padding:20px; color:var(--muted);">No matching makes found.</td></tr>`;
+}
+
+function focusLtaMake(makeKey) {
+  state.ltaTrendMake = makeKey;
+  const sel = document.getElementById("trendMakeSelect");
+  if (sel) sel.value = makeKey;
+  renderLtaTrendChart(); renderLtaBubbleChart();
+}
+
+/* ===================== MODALS & FEED EXPLORER ===================== */
+function syncModalInputs() {
+  document.getElementById("pricesUrlInput").value = state.pricesUrl;
+  document.getElementById("ltaUrlInput").value = state.ltaUrl;
+  document.getElementById("chkAutoSync").checked = state.autoSync;
+  document.getElementById("chkOverwriteManual").checked = state.overwriteManual;
+}
+function openModal(tab) {
+  syncModalInputs(); switchModalTab(tab || "live");
+  document.getElementById("syncModal").classList.add("open");
+  if (state.pricesFeed) { renderDiffPreview(state.pricesFeed); renderRawFeedTable(state.pricesFeed); }
+}
+function closeModal() { document.getElementById("syncModal").classList.remove("open"); }
+function switchModalTab(tab) {
+  document.getElementById("modalTabLive").classList.toggle("active", tab === "live");
+  document.getElementById("modalTabPaste").classList.toggle("active", tab === "paste");
+  document.getElementById("modalBodyLive").classList.toggle("hidden", tab !== "live");
+  document.getElementById("modalBodyPaste").classList.toggle("hidden", tab !== "paste");
+}
+
+function renderDiffPreview(feed) {
+  const models = (feed && feed.models) || [];
+  const rows = []; let matched = 0;
+  for (const item of [...DEFAULT_ANCHORS, ...Object.values(getAllRivals())]) {
+    const m = findBestMatch(item, models);
+    if (!m) continue;
+    matched++;
+    const prev = resolvedPrices[item.id] ? resolvedPrices[item.id].price : null;
+    const diff = prev != null ? m.value - prev : null;
+    rows.push(`
+      <tr>
+        <td><span class="tag ${m.isExact ? "tag-live" : "tag-range"}">${m.isExact ? "Exact Trim" : "Model Range"}</span></td>
+        <td><strong>${esc(item.model || item.name)}</strong><div class="mini-note">${esc(item.trim || item.make)}</div></td>
+        <td class="mini-note">${esc(m.row.model)}</td>
+        <td class="num">${prev != null ? fmtSgd(prev) : "POA"} &rarr; <strong>${fmtSgd(m.value)}</strong></td>
+        <td class="num" style="color:${diff == null ? "var(--muted)" : (diff > 0 ? "#fb7185" : (diff < 0 ? "#34d399" : "var(--muted)"))}">${diff == null || diff === 0 ? "—" : `${diff > 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}`}</td>
+      </tr>`);
+  }
+  document.getElementById("diffSummary").textContent = `${matched} matched items`;
+  document.getElementById("diffPreviewBody").innerHTML = rows.join("") || `<tr><td colspan="5" style="text-align:center; padding:16px; color:var(--muted);">No matching trims found in current feed.</td></tr>`;
+}
+
+function renderRawFeedTable(feedOverride) {
+  const feed = feedOverride || state.pricesFeed;
+  const models = (feed && Array.isArray(feed.models)) ? feed.models : [];
+  const q = (document.getElementById("rawSearchInput").value || "").trim().toLowerCase();
+  const filtered = models.filter(m => !q || String(m.model || "").toLowerCase().includes(q));
+  lastFilteredRaw = filtered.slice(0, 200);
+  document.getElementById("rawFeedCount").textContent = `${filtered.length} / ${models.length} items`;
+  document.getElementById("rawFeedBody").innerHTML = lastFilteredRaw.map((m, idx) => `
+    <tr>
+      <td><div style="font-weight:600;">${esc(m.model)}</div></td>
+      <td class="num">${fmtSgd(m.price_min)}</td><td class="num">${fmtSgd(m.price_max)}</td>
+      <td>${m.incl_coe === false ? "w/o COE" : "Incl."}</td>
+      <td class="mini-note">${esc(m.segment || "")}</td>
+      <td class="num"><button class="btn-sm btn-gold" onclick="addFromFeedIdx(${idx})">+ Add</button></td>
+    </tr>`).join("") || `<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--muted);">No items in prices.json.</td></tr>`;
+}
+
+function addFromFeedIdx(idx) {
+  const m = lastFilteredRaw[idx];
+  if (!m) return;
+  const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
+  const parts = String(m.model || "").split(" ");
+  const make = parts.slice(0, ["Land","Aston","Rolls"].includes(parts[0]) ? 2 : 1).join(" ");
+  const id = "custom_" + Date.now();
+  const tokens = normalizeModelText(m.model).split(" ").filter(t => t.length >= 2).slice(0, 4);
+  state.customRivals[id] = {
+    id, make, name: m.model.replace(make, "").trim() || m.model,
+    pt: /phev|plug/i.test(m.model) ? "PHEV" : (/electric|\bev\b/i.test(m.model) ? "EV" : (/hybrid|mhev/i.test(m.model) ? "MHEV" : "ICE")),
+    inclCoe: m.incl_coe !== false,
+    match: { familyTokens: tokens, familyExclude: [], trimRequired: [], trimForbidden: [], pick: "min" }
+  };
+  state.anchorRivalLinks[anchor.id] = [...new Set([...getAnchorRivalIds(anchor), id])];
+  saveSettings(); recomputeMatches(); renderPricingView();
+  alert(`Added "${m.model}" to ${anchor.model} shortlist.`);
+}
+
+function openAddRivalModal() { document.getElementById("addRivalModal").classList.add("open"); }
+function closeAddRivalModal() { document.getElementById("addRivalModal").classList.remove("open"); }
+function submitAddRival() {
+  const make = document.getElementById("addRivalMake").value.trim();
+  const name = document.getElementById("addRivalName").value.trim();
+  const pt = document.getElementById("addRivalPt").value;
+  const rawP = document.getElementById("addRivalPrice").value.trim();
+  const price = rawP ? parseInt(rawP, 10) : null;
+  const inclCoe = document.getElementById("addRivalInclCoe").checked;
+  if (!make || !name) { alert("Please enter make and model name."); return; }
+  const id = "custom_" + Date.now();
+  state.customRivals[id] = {
+    id, make, name, pt, inclCoe, manualPrice: price || null,
+    match: { familyTokens: normalizeModelText(`${make} ${name}`).split(" ").filter(t => t.length >= 2).slice(0, 3), familyExclude: [], trimRequired: [], trimForbidden: [], pick: "min" }
+  };
+  if (price) state.manualEdits[id] = { price, inclCoe };
+  const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
+  state.anchorRivalLinks[anchor.id] = [...getAnchorRivalIds(anchor), id];
+  saveSettings(); recomputeMatches(); renderPricingView(); closeAddRivalModal();
+}
+
+function applySmartPaste() {
+  const lines = (document.getElementById("pasteInput").value || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const allItems = [...DEFAULT_ANCHORS, ...Object.values(getAllRivals())];
+  let updated = 0;
+  for (const line of lines) {
+    const pm = line.match(/\$\s*([\d,]+)/);
+    if (!pm) continue;
+    const price = parseInt(pm[1].replace(/,/g, ""), 10);
+    if (price < 50000) continue;
+    const woCoe = /w\/o\s*coe|bef\.?\s*coe/i.test(line), normLine = normalizeModelText(line);
+    for (const item of allItems) {
+      const tokens = item.match ? [...item.match.familyTokens, ...(item.match.trimRequired || [])] : normalizeModelText(`${item.make} ${item.model || item.name}`).split(" ").slice(0, 2);
+      if (tokens.length && tokens.every(t => hasWord(normLine, t))) {
+        if (!(item.match && (item.match.trimForbidden || []).some(t => hasWord(normLine, t)))) {
+          state.manualEdits[item.id] = { price, inclCoe: !woCoe };
+          updated++;
+        }
+      }
+    }
+  }
+  saveSettings(); recomputeMatches(); renderPricingView();
+  if (state.tab === "lta") renderLtaBubbleChart();
+  document.getElementById("pasteStatus").textContent = `Updated ${updated} matching entries.`;
+}
+
+(function init() {
+  loadPersisted(); syncModalInputs(); renderCoeBar();
+  state.ltaFeed = OFFLINE_LTA_FALLBACK;
+  indexLtaMakes(OFFLINE_LTA_FALLBACK);
+  populateYearSelect(["2026"]); populateTrendMakeSelect();
+  recomputeMatches(); renderAll();
+  if (state.autoSync) syncAllFeeds(false);
+})();
+</script>
+</body>
+</html>
