@@ -735,11 +735,18 @@
         <div class="card-header">
           <div>
             <div class="card-title">Avg Live OTR Price vs. LTA Volume</div>
-            <div class="card-sub">Bubble size scales with SUV share &bull; Click a brand row below to highlight</div>
+            <div class="card-sub" id="bubbleSub">Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol) &bull; Click a brand to highlight</div>
           </div>
-          <div class="segmented">
-            <button id="bubbleScaleLin" class="active" onclick="setBubbleScale('lin')">Linear</button>
-            <button id="bubbleScaleLog" onclick="setBubbleScale('log')">Log Y</button>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <div class="segmented" title="Bubble area metric">
+              <button id="bubbleSizeVal" class="active" onclick="setBubbleSize('value')">Est. Value</button>
+              <button id="bubbleSizeSuv" onclick="setBubbleSize('suvVol')">SUV Vol</button>
+              <button id="bubbleSizePct" onclick="setBubbleSize('suvPct')">SUV %</button>
+            </div>
+            <div class="segmented" title="Y-axis scale">
+              <button id="bubbleScaleLin" class="active" onclick="setBubbleScale('lin')">Linear</button>
+              <button id="bubbleScaleLog" onclick="setBubbleScale('log')">Log Y</button>
+            </div>
           </div>
         </div>
         <div class="svg-box" id="bubbleSvgWrap"></div>
@@ -771,14 +778,13 @@
         <div class="card-header">
           <div>
             <div class="card-title">Powertrain Mix Shift</div>
-            <div class="card-sub">LTA fuel classification (EV / PHEV / HEV–MHEV / ICE) for selected window</div>
+            <div class="card-sub">Only BEV + PHEV counted as Electrified &bull; MHEV / HEV grouped with ICE</div>
           </div>
         </div>
         <div class="legend" style="margin:0 0 8px;">
-          <span class="legend-item"><span class="swatch" style="background:#22c55e;"></span> EV</span>
+          <span class="legend-item"><span class="swatch" style="background:#22c55e;"></span> BEV</span>
           <span class="legend-item"><span class="swatch" style="background:#14b8a6;"></span> PHEV</span>
-          <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span> HEV / MHEV</span>
-          <span class="legend-item"><span class="swatch" style="background:#f59e0b;"></span> Petrol / Diesel</span>
+          <span class="legend-item"><span class="swatch" style="background:#f59e0b;"></span> ICE (incl. MHEV / HEV)</span>
         </div>
         <div class="stack-list" id="powertrainChart"></div>
       </div>
@@ -808,7 +814,7 @@
               <th class="num sortable" onclick="sortLta('pi')">PI</th>
               <th class="num sortable" onclick="sortLta('piPct')">PI %</th>
               <th class="num sortable" onclick="sortLta('suvPct')">SUV %</th>
-              <th class="num">EV / PHEV / HEV / ICE</th>
+              <th class="num" title="ICE includes Petrol, Diesel, and MHEV/HEV">BEV / PHEV / ICE</th>
             </tr>
           </thead>
           <tbody id="ltaTableBody"></tbody>
@@ -1120,6 +1126,7 @@ let state = {
   ltaTrendMake: "LAND ROVER",
   ltaTrendMode: "Q",
   ltaBubbleScale: "lin",
+  ltaBubbleSize: "value", // 'value' | 'suvVol' | 'suvPct'
   ltaSort: { col: "vol", dir: "desc" },
   manualEdits: {},       // id -> { price, inclCoe }
   customRivals: {},      // id -> rivalDef
@@ -1637,6 +1644,20 @@ function setBubbleScale(s) {
   renderLtaBubbleChart();
 }
 
+function setBubbleSize(mode) {
+  state.ltaBubbleSize = mode;
+  document.getElementById("bubbleSizeVal").classList.toggle("active", mode === "value");
+  document.getElementById("bubbleSizeSuv").classList.toggle("active", mode === "suvVol");
+  document.getElementById("bubbleSizePct").classList.toggle("active", mode === "suvPct");
+  const sub = document.getElementById("bubbleSub");
+  if (sub) {
+    if (mode === "value") sub.innerHTML = "Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol) &bull; Click a brand to highlight";
+    else if (mode === "suvVol") sub.innerHTML = "Bubble area scales with SUV registration volume in selected cohort &bull; Click a brand to highlight";
+    else sub.innerHTML = "Bubble size scales with each brand's internal SUV % mix &bull; Click a brand to highlight";
+  }
+  renderLtaBubbleChart();
+}
+
 function sortLta(col) {
   if (state.ltaSort.col === col) {
     state.ltaSort.dir = state.ltaSort.dir === "desc" ? "asc" : "desc";
@@ -1839,7 +1860,10 @@ function getCohortRows() {
     const yoy = prev.t > 0 ? ((cur.t - prev.t) / prev.t) * 100 : null;
     const piPct = cur.t > 0 ? (cur.pi / cur.t) * 100 : 0;
     const suvPct = cur.t > 0 ? (cur.suv / cur.t) * 100 : 0;
-    const elecPct = cur.t > 0 ? ((cur.ev + cur.phev + cur.hev) / cur.t) * 100 : 0;
+    // Strictly BEV + PHEV counted as Electrified; MHEV/HEV treated as ICE
+    const elecUnits = cur.ev + cur.phev;
+    const iceTotal = cur.ice + cur.hev;
+    const elecPct = cur.t > 0 ? (elecUnits / cur.t) * 100 : 0;
 
     rows.push({
       make: makeKey,
@@ -1850,8 +1874,15 @@ function getCohortRows() {
       amd: cur.amd,
       pi: cur.pi,
       piPct,
+      suv: cur.suv,
       suvPct,
-      ev: cur.ev, phev: cur.phev, hev: cur.hev, ice: cur.ice, other_fuel: cur.other_fuel,
+      ev: cur.ev,
+      phev: cur.phev,
+      hev: cur.hev,
+      ice: cur.ice,
+      iceTotal,
+      other_fuel: cur.other_fuel,
+      elecUnits,
       elecPct,
       bucket: cur
     });
@@ -1867,491 +1898,4 @@ function renderLtaView() {
 
   const { rows, months, prevMonths, sgTotal, sgPrev } = getCohortRows();
   const spanLabel = formatMonthSpan(months);
-  const prevLabel = prevMonths.length ? formatMonthSpan(prevMonths) : "Prior yr N/A";
-  document.getElementById("ltaWindowNote").innerHTML = `Window: <strong>${esc(spanLabel)}</strong> &middot; YoY vs. <strong>${esc(prevLabel)}</strong>`;
-
-  // Land Rover KPI
-  const lrKey = getLtaMakeKey("LAND ROVER");
-  const lrCur = lrKey ? sumMakeMonths(state.ltaFeed, lrKey, months) : emptyBucket();
-  const lrPrev = lrKey ? sumMakeMonths(state.ltaFeed, lrKey, prevMonths) : emptyBucket();
-  const lrYoy = lrPrev.t > 0 ? ((lrCur.t - lrPrev.t) / lrPrev.t) * 100 : null;
-  const lrElecPct = lrCur.t > 0 ? ((lrCur.ev + lrCur.phev + lrCur.hev) / lrCur.t) * 100 : 0;
-  const lrSuvPct = lrCur.t > 0 ? (lrCur.suv / lrCur.t) * 100 : 0;
-
-  // Cohort Totals
-  const cohortVol = rows.reduce((s, r) => s + r.vol, 0);
-  const cohortPrev = rows.reduce((s, r) => s + r.prevVol, 0);
-  const cohortYoy = cohortPrev > 0 ? ((cohortVol - cohortPrev) / cohortPrev) * 100 : null;
-  const cohortElec = rows.reduce((s, r) => s + r.ev + r.phev + r.hev, 0);
-  const cohortElecPct = cohortVol > 0 ? (cohortElec / cohortVol) * 100 : 0;
-  const sgYoy = sgPrev > 0 ? ((sgTotal - sgPrev) / sgPrev) * 100 : null;
-  const lrShare = cohortVol > 0 ? ((lrCur.t / cohortVol) * 100).toFixed(2) : "0.00";
-
-  const yoyBadge = (val) => val == null
-    ? `<span class="delta-flat">YoY N/A</span>`
-    : `<span class="${val >= 0 ? "delta-down" : "delta-up"}">${val >= 0 ? "&#x25b2;" : "&#x25bc;"}${Math.abs(val).toFixed(1)}% YoY</span>`;
-
-  document.getElementById("ltaKpis").innerHTML = `
-    <div class="kpi-card">
-      <div class="kpi-label">Land Rover (${esc(state.ltaPeriod)} ${esc(state.ltaYear)})</div>
-      <div class="kpi-val gold">${fmtInt(lrCur.t)}</div>
-      <div class="kpi-foot">${yoyBadge(lrYoy)} &middot; ${lrSuvPct.toFixed(0)}% SUV &middot; ${lrCur.amd} AMD / ${lrCur.pi} PI</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Selected Cohort Volume</div>
-      <div class="kpi-val">${fmtInt(cohortVol)}</div>
-      <div class="kpi-foot">${yoyBadge(cohortYoy)} &middot; LR share: <strong>${lrShare}%</strong></div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Total SG Registrations</div>
-      <div class="kpi-val">${fmtInt(sgTotal)}</div>
-      <div class="kpi-foot">${yoyBadge(sgYoy)} &middot; ${esc(spanLabel)}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Electrified Share (EV+PHEV+HEV)</div>
-      <div class="kpi-val" style="color:var(--teal);">${lrElecPct.toFixed(1)}%</div>
-      <div class="kpi-foot">Land Rover vs. <strong>${cohortElecPct.toFixed(1)}%</strong> cohort avg</div>
-    </div>
-  `;
-
-  renderLtaTrendChart();
-  renderLtaBubbleChart(rows);
-  renderAmdPiChart(rows);
-  renderPowertrainChart(rows);
-  renderLtaTable(rows);
-}
-
-function renderLtaTrendChart() {
-  const feed = state.ltaFeed;
-  if (!feed) return;
-  const sel = document.getElementById("trendMakeSelect");
-  if (sel && sel.value) state.ltaTrendMake = sel.value;
-  const makeKey = state.ltaTrendMake;
-  const curYr = state.ltaYear;
-  const prevYr = String(parseInt(curYr, 10) - 1);
-  const hasPrev = feed.months.some(m => m.startsWith(prevYr + "-"));
-
-  document.getElementById("trendChartTitle").textContent = `${makeKey} — ${state.ltaTrendMode === "Q" ? "Quarterly" : "Monthly"} Registrations`;
-  document.getElementById("trendChartSub").textContent = hasPrev ? `${curYr} vs. ${prevYr} (exact month comparison)` : `${curYr} registrations`;
-
-  let labels = [], curVals = [], prevVals = [];
-  if (state.ltaTrendMode === "Q") {
-    for (const q of ["Q1","Q2","Q3","Q4"]) {
-      const mCur = getMonthsForPeriod(feed, curYr, q);
-      const mPrev = hasPrev ? getPrevYearSameMonths(feed, mCur) : [];
-      labels.push(mCur.length && mCur.length < 3 ? `${q}*` : q);
-      curVals.push(sumMakeMonths(feed, makeKey, mCur).t);
-      prevVals.push(sumMakeMonths(feed, makeKey, mPrev).t);
-    }
-  } else {
-    const mNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    for (let i = 1; i <= 12; i++) {
-      const mm = String(i).padStart(2, "0");
-      labels.push(mNames[i - 1]);
-      curVals.push(sumMakeMonths(feed, makeKey, [`${curYr}-${mm}`]).t);
-      prevVals.push(hasPrev ? sumMakeMonths(feed, makeKey, [`${prevYr}-${mm}`]).t : 0);
-    }
-  }
-
-  const maxV = Math.max(1, ...curVals, ...prevVals);
-  const W = 560, H = 250, padL = 38, padR = 12, padT = 20, padB = 34;
-  const innerW = W - padL - padR, innerH = H - padT - padB;
-  const slotW = innerW / labels.length;
-  const barW = hasPrev ? Math.min(24, slotW * 0.34) : Math.min(34, slotW * 0.52);
-
-  let grid = "";
-  for (let i = 0; i <= 4; i++) {
-    const y = padT + (innerH * i) / 4;
-    const val = Math.round(maxV * (1 - i / 4));
-    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1f293a" stroke-width="1" />`;
-    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#7c8ca3" font-size="10">${val}</text>`;
-  }
-
-  let bars = "";
-  labels.forEach((lbl, idx) => {
-    const cx = padL + slotW * idx + slotW / 2;
-    const hCur = (curVals[idx] / maxV) * innerH;
-    const yCur = padT + innerH - hCur;
-    if (hasPrev) {
-      const hPrev = (prevVals[idx] / maxV) * innerH;
-      const yPrev = padT + innerH - hPrev;
-      bars += `<rect x="${cx - barW - 2}" y="${yPrev}" width="${barW}" height="${Math.max(0, hPrev)}" rx="3" fill="#475569"><title>${lbl} ${prevYr}: ${prevVals[idx]}</title></rect>`;
-      if (prevVals[idx] > 0 && state.ltaTrendMode === "Q") {
-        bars += `<text x="${cx - barW/2 - 2}" y="${yPrev - 4}" text-anchor="middle" fill="#94a3b8" font-size="9.5">${prevVals[idx]}</text>`;
-      }
-      bars += `<rect x="${cx + 2}" y="${yCur}" width="${barW}" height="${Math.max(0, hCur)}" rx="3" fill="#e5c158"><title>${lbl} ${curYr}: ${curVals[idx]}</title></rect>`;
-      if (curVals[idx] > 0) {
-        bars += `<text x="${cx + barW/2 + 2}" y="${yCur - 4}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">${curVals[idx]}</text>`;
-      }
-    } else {
-      bars += `<rect x="${cx - barW/2}" y="${yCur}" width="${barW}" height="${Math.max(0, hCur)}" rx="3" fill="#e5c158"><title>${lbl} ${curYr}: ${curVals[idx]}</title></rect>`;
-      if (curVals[idx] > 0) {
-        bars += `<text x="${cx}" y="${yCur - 4}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${curVals[idx]}</text>`;
-      }
-    }
-    bars += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#93a1b5" font-size="10.5">${lbl}</text>`;
-  });
-
-  document.getElementById("trendSvgWrap").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${bars}</svg>`;
-  document.getElementById("trendLegend").innerHTML = hasPrev
-    ? `<span class="legend-item"><span class="swatch" style="background:#e5c158;"></span> ${esc(curYr)}</span>
-       <span class="legend-item"><span class="swatch" style="background:#475569;"></span> ${esc(prevYr)} (same months)</span>
-       ${state.ltaTrendMode === "Q" ? `<span class="mini-note">*Partial quarter matched to same months in ${esc(prevYr)}</span>` : ""}`
-    : `<span class="legend-item"><span class="swatch" style="background:#e5c158;"></span> ${esc(curYr)}</span>`;
-}
-
-function getAvgPriceByMake() {
-  const buckets = {};
-  const add = (make, val) => {
-    if (!val || val < 100000) return;
-    const nm = normMake(make);
-    if (!buckets[nm]) buckets[nm] = [];
-    buckets[nm].push(val);
-  };
-  DEFAULT_ANCHORS.forEach(a => add(a.make, effectivePrice(resolvedPrices[a.id])));
-  Object.values(getAllRivals()).forEach(r => add(r.make, effectivePrice(resolvedPrices[r.id])));
-
-  const avgs = {};
-  Object.keys(buckets).forEach(nm => {
-    const arr = buckets[nm];
-    avgs[nm] = arr.reduce((s, v) => s + v, 0) / arr.length;
-  });
-  return avgs;
-}
-
-function renderLtaBubbleChart(cachedRows) {
-  const rows = cachedRows || getCohortRows().rows;
-  const priceMap = getAvgPriceByMake();
-  const points = rows
-    .filter(r => r.vol > 0 && priceMap[normMake(r.make)])
-    .map(r => ({
-      make: r.make,
-      nm: normMake(r.make),
-      x: priceMap[normMake(r.make)],
-      y: r.vol,
-      suvPct: r.suvPct
-    }));
-
-  const wrap = document.getElementById("bubbleSvgWrap");
-  if (!points.length) {
-    wrap.innerHTML = `<div class="mini-note" style="padding:30px; text-align:center;">Add live/catalog brands matching LTA makes to plot Price vs. Volume.</div>`;
-    return;
-  }
-
-  const W = 560, H = 250, padL = 48, padR = 24, padT = 18, padB = 34;
-  const innerW = W - padL - padR, innerH = H - padT - padB;
-  const minX = Math.min(...points.map(p => p.x)) * 0.85;
-  const maxX = Math.max(...points.map(p => p.x)) * 1.1;
-  const useLog = state.ltaBubbleScale === "log";
-  const txY = (v) => useLog ? Math.log10(Math.max(1, v)) : v;
-  const minY = useLog ? 0 : 0;
-  const maxY = Math.max(useLog ? 1 : 10, ...points.map(p => txY(p.y))) * (useLog ? 1.08 : 1.15);
-
-  const sx = (x) => padL + ((x - minX) / Math.max(1, maxX - minX)) * innerW;
-  const sy = (y) => padT + innerH - ((txY(y) - minY) / Math.max(0.1, maxY - minY)) * innerH;
-
-  let grid = "";
-  for (let i = 0; i <= 4; i++) {
-    const gy = padT + (innerH * i) / 4;
-    const rawVal = maxY * (1 - i / 4);
-    const lbl = useLog ? Math.round(Math.pow(10, rawVal)).toLocaleString() : Math.round(rawVal).toLocaleString();
-    grid += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#1f293a" stroke-width="1" />`;
-    grid += `<text x="${padL - 6}" y="${gy + 4}" text-anchor="end" fill="#7c8ca3" font-size="9.5">${lbl}</text>`;
-  }
-  for (let i = 0; i <= 4; i++) {
-    const gx = padL + (innerW * i) / 4;
-    const px = minX + ((maxX - minX) * i) / 4;
-    grid += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#1a2231" stroke-width="1" />`;
-    grid += `<text x="${gx}" y="${H - 12}" text-anchor="middle" fill="#7c8ca3" font-size="9.5">$${Math.round(px / 1000)}k</text>`;
-  }
-
-  const circles = points.map(p => {
-    const cx = sx(p.x), cy = sy(p.y);
-    const r = 6 + (p.suvPct / 100) * 11;
-    const isJlr = p.nm === "LANDROVER" || p.nm === "JAGUAR";
-    const fill = isJlr ? "#eccb5c" : (ULTRA_COHORT.has(p.nm) ? "#a78bfa" : "#38bdf8");
-    const isSel = p.make === state.ltaTrendMake;
-    const shortLbl = p.make.replace("MERCEDES BENZ", "MB").replace("ASTON MARTIN", "ASTON").replace("LAMBORGHINI", "LAMBO").replace("ROLLS ROYCE", "R-R");
-    return `
-      <g style="cursor:pointer;" onclick="focusLtaMake('${esc(p.make)}')">
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="${isJlr ? 0.85 : 0.62}" stroke="${isSel ? "#ffffff" : fill}" stroke-width="${isSel ? 2.2 : 1}">
-          <title>${p.make}: ${p.y} units | Avg ${fmtSgd(p.x)} | ${p.suvPct.toFixed(0)}% SUV</title>
-        </circle>
-        <text x="${cx}" y="${cy - r - 3}" text-anchor="middle" fill="${isJlr ? "#fef08a" : "#cbd5e1"}" font-size="9" font-weight="${isJlr ? 700 : 500}">${esc(shortLbl)}</text>
-      </g>`;
-  }).join("");
-
-  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${circles}</svg>`;
-}
-
-function renderAmdPiChart(rows) {
-  const sorted = [...rows].filter(r => r.vol > 0).sort((a, b) => b.vol - a.vol).slice(0, 18);
-  document.getElementById("amdPiChart").innerHTML = sorted.map(r => {
-    const amdPct = r.vol > 0 ? (r.amd / r.vol) * 100 : 0;
-    const piPct = r.vol > 0 ? (r.pi / r.vol) * 100 : 0;
-    const isLr = normMake(r.make) === "LANDROVER";
-    return `
-      <div class="stack-row">
-        <div class="stack-label ${isLr ? "is-lr" : ""}" title="${esc(r.make)}">${esc(r.make)}</div>
-        <div class="stack-track" title="AMD: ${r.amd} (${amdPct.toFixed(1)}%) | PI: ${r.pi} (${piPct.toFixed(1)}%)">
-          <div class="stack-seg" style="width:${amdPct}%; background:#22c55e;"></div>
-          <div class="stack-seg" style="width:${piPct}%; background:#f43f5e;"></div>
-        </div>
-        <div class="stack-num">${piPct > 0 ? `${piPct.toFixed(0)}% PI` : "0% PI"} &middot; ${r.vol}</div>
-      </div>`;
-  }).join("") || `<div class="mini-note">No records in this window.</div>`;
-}
-
-function renderPowertrainChart(rows) {
-  const sorted = [...rows].filter(r => r.vol > 0).sort((a, b) => b.vol - a.vol).slice(0, 18);
-  document.getElementById("powertrainChart").innerHTML = sorted.map(r => {
-    const d = Math.max(1, r.ev + r.phev + r.hev + r.ice);
-    const pEv = (r.ev / d) * 100;
-    const pPhev = (r.phev / d) * 100;
-    const pHev = (r.hev / d) * 100;
-    const pIce = (r.ice / d) * 100;
-    const isLr = normMake(r.make) === "LANDROVER";
-    return `
-      <div class="stack-row">
-        <div class="stack-label ${isLr ? "is-lr" : ""}" title="${esc(r.make)}">${esc(r.make)}</div>
-        <div class="stack-track" title="EV:${r.ev} | PHEV:${r.phev} | HEV/MHEV:${r.hev} | ICE:${r.ice}">
-          <div class="stack-seg" style="width:${pEv}%; background:#22c55e;"></div>
-          <div class="stack-seg" style="width:${pPhev}%; background:#14b8a6;"></div>
-          <div class="stack-seg" style="width:${pHev}%; background:#38bdf8;"></div>
-          <div class="stack-seg" style="width:${pIce}%; background:#f59e0b;"></div>
-        </div>
-        <div class="stack-num">${r.elecPct.toFixed(0)}% Elec</div>
-      </div>`;
-  }).join("") || `<div class="mini-note">No records in this window.</div>`;
-}
-
-function renderLtaTable(cachedRows) {
-  const rows = cachedRows || getCohortRows().rows;
-  const q = (document.getElementById("ltaSearchInput").value || "").trim().toLowerCase();
-  const filtered = rows.filter(r => !q || r.make.toLowerCase().includes(q));
-  const { col, dir } = state.ltaSort;
-  const mul = dir === "asc" ? 1 : -1;
-
-  filtered.sort((a, b) => {
-    if (col === "make") return a.make.localeCompare(b.make) * mul;
-    const av = a[col] == null ? -99999 : a[col];
-    const bv = b[col] == null ? -99999 : b[col];
-    return (av - bv) * mul || b.vol - a.vol;
-  });
-
-  document.getElementById("ltaTableBody").innerHTML = filtered.map(r => {
-    const nm = normMake(r.make);
-    const cls = nm === "LANDROVER" ? "highlight-lr clickable" : (nm === "JAGUAR" ? "highlight-jag clickable" : "clickable");
-    const yoyHtml = r.yoy == null ? "—" : `<span class="${r.yoy >= 0 ? "delta-down" : "delta-up"}">${r.yoy >= 0 ? "+" : ""}${r.yoy.toFixed(1)}%</span>`;
-    return `
-      <tr class="${cls}" onclick="focusLtaMake('${esc(r.make)}')">
-        <td><strong>${esc(r.make)}</strong></td>
-        <td class="num"><strong>${fmtInt(r.vol)}</strong></td>
-        <td class="num">${yoyHtml}</td>
-        <td class="num">${fmtInt(r.q1)}</td>
-        <td class="num">${fmtInt(r.q2)}</td>
-        <td class="num">${fmtInt(r.q3)}</td>
-        <td class="num">${fmtInt(r.q4)}</td>
-        <td class="num">${fmtInt(r.amd)}</td>
-        <td class="num">${fmtInt(r.pi)}</td>
-        <td class="num">${r.piPct.toFixed(1)}%</td>
-        <td class="num">${r.suvPct.toFixed(0)}%</td>
-        <td class="num" style="white-space:nowrap; font-size:11.5px; color:var(--muted);">
-          <span style="color:#86efac;">${r.ev}</span> /
-          <span style="color:#5eead4;">${r.phev}</span> /
-          <span style="color:#7dd3fc;">${r.hev}</span> /
-          <span style="color:#fcd34d;">${r.ice}</span>
-        </td>
-      </tr>`;
-  }).join("") || `<tr><td colspan="12" style="text-align:center; padding:20px; color:var(--muted);">No matching makes found.</td></tr>`;
-}
-
-function focusLtaMake(makeKey) {
-  state.ltaTrendMake = makeKey;
-  const sel = document.getElementById("trendMakeSelect");
-  if (sel) sel.value = makeKey;
-  renderLtaTrendChart();
-  renderLtaBubbleChart();
-}
-
-/* ===================== MODALS & FEED EXPLORER ===================== */
-function syncModalInputs() {
-  document.getElementById("pricesUrlInput").value = state.pricesUrl;
-  document.getElementById("ltaUrlInput").value = state.ltaUrl;
-  document.getElementById("chkAutoSync").checked = state.autoSync;
-  document.getElementById("chkOverwriteManual").checked = state.overwriteManual;
-}
-
-function openModal(tab) {
-  syncModalInputs();
-  switchModalTab(tab || "live");
-  document.getElementById("syncModal").classList.add("open");
-  if (state.pricesFeed) {
-    renderDiffPreview(state.pricesFeed);
-    renderRawFeedTable(state.pricesFeed);
-  }
-}
-
-function closeModal() {
-  document.getElementById("syncModal").classList.remove("open");
-}
-
-function switchModalTab(tab) {
-  document.getElementById("modalTabLive").classList.toggle("active", tab === "live");
-  document.getElementById("modalTabPaste").classList.toggle("active", tab === "paste");
-  document.getElementById("modalBodyLive").classList.toggle("hidden", tab !== "live");
-  document.getElementById("modalBodyPaste").classList.toggle("hidden", tab !== "paste");
-}
-
-function renderDiffPreview(feed) {
-  const models = (feed && feed.models) ? feed.models : [];
-  const allItems = [...DEFAULT_ANCHORS, ...Object.values(getAllRivals())];
-  const rows = [];
-  let matched = 0;
-
-  for (const item of allItems) {
-    const m = findBestMatch(item, models);
-    if (!m) continue;
-    matched++;
-    const prev = resolvedPrices[item.id] ? resolvedPrices[item.id].price : item.snapshotPrice;
-    const diff = m.value - (prev || 0);
-    rows.push(`
-      <tr>
-        <td><span class="tag ${m.isExact ? "tag-live" : "tag-range"}">${m.isExact ? "Exact Trim" : "Model Range"}</span></td>
-        <td><strong>${esc(item.model || item.name)}</strong><div class="mini-note">${esc(item.trim || item.make)}</div></td>
-        <td class="mini-note">${esc(m.row.model)}</td>
-        <td class="num">${fmtSgd(prev)} &rarr; <strong>${fmtSgd(m.value)}</strong></td>
-        <td class="num" style="color:${diff > 0 ? "#fb7185" : (diff < 0 ? "#34d399" : "var(--muted)")};">${diff === 0 ? "—" : `${diff > 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}`}</td>
-      </tr>`);
-  }
-
-  document.getElementById("diffSummary").textContent = `${matched} matched items`;
-  document.getElementById("diffPreviewBody").innerHTML = rows.join("") || `<tr><td colspan="5" style="text-align:center; padding:16px; color:var(--muted);">No matching trims found in current feed.</td></tr>`;
-}
-
-function renderRawFeedTable(feedOverride) {
-  const feed = feedOverride || state.pricesFeed;
-  const models = (feed && Array.isArray(feed.models)) ? feed.models : [];
-  const q = (document.getElementById("rawSearchInput").value || "").trim().toLowerCase();
-  const filtered = models.filter(m => !q || String(m.model || "").toLowerCase().includes(q));
-  lastFilteredRaw = filtered.slice(0, 200);
-  document.getElementById("rawFeedCount").textContent = `${filtered.length} / ${models.length} items`;
-
-  document.getElementById("rawFeedBody").innerHTML = lastFilteredRaw.map((m, idx) => `
-    <tr>
-      <td><div style="font-weight:600;">${esc(m.model)}</div></td>
-      <td class="num">${fmtSgd(m.price_min)}</td>
-      <td class="num">${fmtSgd(m.price_max)}</td>
-      <td>${m.incl_coe === false ? "w/o COE" : "Incl."}</td>
-      <td class="mini-note">${esc(m.segment || "")}</td>
-      <td class="num"><button class="btn-sm btn-gold" onclick="addFromFeedIdx(${idx})">+ Add</button></td>
-    </tr>`).join("") || `<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--muted);">No items in prices.json.</td></tr>`;
-}
-
-function addFromFeedIdx(idx) {
-  const m = lastFilteredRaw[idx];
-  if (!m) return;
-  addFromFeed(m.model, Number(m.price_min || 0), m.incl_coe !== false);
-}
-
-function addFromFeed(modelName, price, inclCoe) {
-  const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
-  const parts = String(modelName || "").split(" ");
-  const make = parts.slice(0, (parts[0] === "Land" || parts[0] === "Aston" || parts[0] === "Rolls") ? 2 : 1).join(" ");
-  const id = "custom_" + Date.now();
-  const tokens = normalizeModelText(modelName).split(" ").filter(t => t.length >= 2).slice(0, 4);
-  state.customRivals[id] = {
-    id, make, name: modelName.replace(make, "").trim() || modelName,
-    pt: /phev|plug/i.test(modelName) ? "PHEV" : (/electric|ev/i.test(modelName) ? "EV" : (/hybrid|mhev/i.test(modelName) ? "MHEV" : "ICE")),
-    snapshotPrice: price, inclCoe,
-    match: { familyTokens: tokens, familyExclude: [], trimRequired: [], trimForbidden: [], pick: "min" }
-  };
-  const list = [...getAnchorRivalIds(anchor)];
-  if (!list.includes(id)) list.push(id);
-  state.anchorRivalLinks[anchor.id] = list;
-  saveSettings();
-  recomputeMatches();
-  renderPricingView();
-  alert(`Added "${modelName}" to ${anchor.model} shortlist.`);
-}
-
-function openAddRivalModal() {
-  document.getElementById("addRivalModal").classList.add("open");
-}
-function closeAddRivalModal() {
-  document.getElementById("addRivalModal").classList.remove("open");
-}
-function submitAddRival() {
-  const make = document.getElementById("addRivalMake").value.trim();
-  const name = document.getElementById("addRivalName").value.trim();
-  const pt = document.getElementById("addRivalPt").value;
-  const price = parseInt(document.getElementById("addRivalPrice").value, 10);
-  const inclCoe = document.getElementById("addRivalInclCoe").checked;
-  if (!make || !name || !price) { alert("Please enter make, model name, and price."); return; }
-
-  const id = "custom_" + Date.now();
-  state.customRivals[id] = {
-    id, make, name, pt, snapshotPrice: price, inclCoe,
-    match: { familyTokens: normalizeModelText(`${make} ${name}`).split(" ").filter(t => t.length >= 2).slice(0, 3), familyExclude: [], trimRequired: [], trimForbidden: [], pick: "min" }
-  };
-  const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
-  state.anchorRivalLinks[anchor.id] = [...getAnchorRivalIds(anchor), id];
-  saveSettings();
-  recomputeMatches();
-  renderPricingView();
-  closeAddRivalModal();
-}
-
-function applySmartPaste() {
-  const raw = document.getElementById("pasteInput").value || "";
-  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const allItems = [...DEFAULT_ANCHORS, ...Object.values(getAllRivals())];
-  let updated = 0;
-
-  for (const line of lines) {
-    const pm = line.match(/\$\s*([\d,]+)/);
-    if (!pm) continue;
-    const price = parseInt(pm[1].replace(/,/g, ""), 10);
-    if (price < 50000) continue;
-    const woCoe = /w\/o\s*coe|bef\.?\s*coe/i.test(line);
-    const normLine = normalizeModelText(line);
-
-    for (const item of allItems) {
-      const targetName = normalizeModelText(`${item.make} ${item.model || item.name} ${item.trim || ""}`);
-      const tokens = item.match ? [...item.match.familyTokens, ...(item.match.trimRequired || [])] : targetName.split(" ").slice(0, 2);
-      if (tokens.length && tokens.every(t => hasWord(normLine, t))) {
-        if (!(item.match && (item.match.trimForbidden || []).some(t => hasWord(normLine, t)))) {
-          state.manualEdits[item.id] = { price, inclCoe: !woCoe };
-          updated++;
-        }
-      }
-    }
-  }
-  saveSettings();
-  recomputeMatches();
-  renderPricingView();
-  document.getElementById("pasteStatus").textContent = `Updated ${updated} matching entries.`;
-}
-
-/* ===================== BOOT ===================== */
-(function init() {
-  loadPersisted();
-  syncModalInputs();
-  renderCoeBar();
-
-  // Populate offline LTA fallback immediately so tab is never blank
-  state.ltaFeed = OFFLINE_LTA_FALLBACK;
-  indexLtaMakes(OFFLINE_LTA_FALLBACK);
-  populateYearSelect(["2026"]);
-  populateTrendMakeSelect();
-
-  recomputeMatches();
-  renderAll();
-
-  if (state.autoSync) {
-    syncAllFeeds(false);
-  }
-})();
-</script>
-</body>
-</html>
+  const prevLabel = prevMonths.length ? formatMonth
