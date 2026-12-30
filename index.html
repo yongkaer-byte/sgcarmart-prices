@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JLR Competitive Pricing &amp; LTA Volume Studio</title>
+<title>JLR Competitive Pricing, LTA Volume &amp; Market Intel Studio</title>
 <style>
   :root {
     --bg: #0a0d12; --panel: #121720; --panel-2: #181f2b; --panel-3: #1f2837;
     --border: #263143; --border-soft: #1d2533; --text: #eef2f7; --muted: #93a1b5; --dim: #66758c;
     --gold: #d4af37; --gold-bright: #eccb5c; --gold-bg: rgba(212, 175, 55, 0.14);
-    --green: #22c55e; --green-bg: rgba(34, 197, 94, 0.14); --red: #f43f5e; --red-bg: rgba(244, 63, 94, 0.14);
+    --green: #22c55e; --green-bg: rgba(34, 197, 94, 0.14); --red: #f43f5e; --red-bg: rgba(244, 63, 94, 0.15);
     --blue: #38bdf8; --blue-bg: rgba(56, 189, 248, 0.14); --teal: #14b8a6; --teal-bg: rgba(20, 184, 166, 0.14);
     --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.14); --purple: #a78bfa; --purple-bg: rgba(167, 139, 250, 0.16);
     --radius: 12px; --radius-sm: 8px;
@@ -39,7 +39,7 @@
   .brand-sub { font-size: 12px; color: var(--muted); }
 
   .tabs { display: inline-flex; background: #0c1017; border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap; }
-  .tab-btn { border: none; background: transparent; color: var(--muted); font-weight: 600; padding: 7px 14px; min-height: 34px; border-radius: 7px; }
+  .tab-btn { border: none; background: transparent; color: var(--muted); font-weight: 600; padding: 7px 13px; min-height: 34px; border-radius: 7px; }
   .tab-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
   .tab-btn.active { background: var(--gold-bg); color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.35); }
 
@@ -74,6 +74,9 @@
   .tag-mhev { background: var(--blue-bg); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
   .tag-ev { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
   .tag-ice { background: rgba(244, 63, 94, 0.12); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.25); }
+  .tag-high { background: var(--red-bg); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+  .tag-med { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .tag-jlr { background: var(--gold-bg); color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.45); }
 
   .pricing-grid { display: grid; grid-template-columns: 350px 1fr; gap: 14px; align-items: start; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
@@ -129,7 +132,7 @@
   .inline-price-input { width: 108px; text-align: right; padding: 4px 6px !important; font-size: 12.5px !important; font-weight: 600; font-variant-numeric: tabular-nums; }
   .inline-price-input::placeholder { color: var(--dim); font-weight: 400; font-size: 11.5px; }
 
-  .lta-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; }
+  .controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; }
   .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
   .kpi-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 4px; }
   .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
@@ -152,6 +155,31 @@
   .stack-seg { height: 100%; transition: width 0.25s; }
   .stack-num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 11.5px; white-space: nowrap; }
 
+  /* Market Intel Cards & Macro Themes */
+  .themes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .theme-card { background: linear-gradient(180deg, #161d29, #111620); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .theme-title { font-size: 12.5px; font-weight: 700; color: var(--gold-bright); margin-bottom: 4px; }
+  .theme-body { font-size: 12px; color: var(--muted); }
+
+  .year-section { margin-bottom: 18px; }
+  .year-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .year-pill { background: var(--gold-bg); border: 1px solid rgba(212,175,55,0.45); color: var(--gold-bright); font-weight: 800; font-size: 13px; padding: 3px 12px; border-radius: 999px; }
+  .year-line { flex: 1; height: 1px; background: var(--border-soft); }
+
+  .intel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .intel-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .intel-card.is-jlr { border-color: rgba(212,175,55,0.5); background: linear-gradient(180deg, rgba(212,175,55,0.08), var(--panel)); }
+  .intel-card.is-high { border-left: 3px solid var(--red); }
+  .intel-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .intel-brand { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+  .intel-model { font-size: 15px; font-weight: 700; margin-top: 1px; }
+  .intel-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .intel-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 0; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); font-size: 11.5px; }
+  .intel-meta-k { color: var(--dim); font-size: 10.5px; text-transform: uppercase; font-weight: 700; }
+  .intel-meta-v { color: var(--text); font-weight: 600; margin-top: 1px; }
+  .intel-notes { font-size: 12px; color: var(--muted); line-height: 1.45; flex: 1; }
+  .intel-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--dim); }
+
   .banner { border-radius: 10px; padding: 10px 12px; font-size: 12.5px; border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); color: #fde68a; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
   .banner.ok { border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.08); color: #bbf7d0; }
 
@@ -167,13 +195,15 @@
   .mini-note { font-size: 11.5px; color: var(--muted); }
   .hidden { display: none !important; }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1120px) {
     .pricing-grid, .charts-grid { grid-template-columns: 1fr; }
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .intel-grid, .themes-grid { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     .app-shell { padding: 10px 10px 32px; }
     .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .intel-grid, .themes-grid { grid-template-columns: 1fr; }
     .ladder-row { grid-template-columns: 138px 1fr 90px; }
     .stack-row { grid-template-columns: 95px 1fr 72px; }
     .hero-price { font-size: 22px; }
@@ -188,13 +218,14 @@
       <div class="brand-block">
         <div class="brand-badge">JLR</div>
         <div>
-          <div class="brand-title">JLR Competitive Pricing &amp; LTA Volume Studio</div>
-          <div class="brand-sub">Singapore Executive Intelligence &bull; Wearnes Automotive &bull; Live Sgcarmart &amp; LTA M03 Feeds</div>
+          <div class="brand-title">JLR Competitive Pricing, LTA Volume &amp; Market Intel</div>
+          <div class="brand-sub">Singapore &amp; APAC Executive Intelligence &bull; Live Sgcarmart, LTA M03 &amp; 2027–2029 Launch Pipeline</div>
         </div>
       </div>
       <div class="tabs">
-        <button id="tabBtnPricing" class="tab-btn active" onclick="switchTab('pricing')">Pricing Studio (Sgcarmart)</button>
-        <button id="tabBtnLta" class="tab-btn" onclick="switchTab('lta')">LTA Market Volume (M03)</button>
+        <button id="tabBtnPricing" class="tab-btn active" onclick="switchTab('pricing')">Pricing Studio</button>
+        <button id="tabBtnLta" class="tab-btn" onclick="switchTab('lta')">LTA Volume (M03)</button>
+        <button id="tabBtnIntel" class="tab-btn" onclick="switchTab('intel')">Market Intel (2027–2029)</button>
       </div>
     </div>
 
@@ -204,7 +235,7 @@
       <span class="spacer"></span>
       <button class="btn-green" onclick="syncAllFeeds(true)">&#x21bb; Sync All Live Feeds</button>
       <button onclick="openModal('live')">Sync &amp; Import</button>
-      <button onclick="resetLocalData()" title="Clear manual edits &amp; added rivals">Reset</button>
+      <button onclick="resetLocalData()" title="Clear manual edits, custom rivals &amp; custom intel">Reset</button>
     </div>
 
     <div class="coe-strip">
@@ -222,7 +253,7 @@
     </div>
   </header>
 
-  <!-- TAB 1: PRICING STUDIO -->
+  <!-- ==================== TAB 1: PRICING STUDIO ==================== -->
   <section id="viewPricing">
     <div class="pricing-grid">
       <aside class="card" id="jlrRail"></aside>
@@ -231,10 +262,10 @@
         <div class="card-header" style="margin-bottom:6px;">
           <div>
             <div class="card-title">Competitive Price Ladder</div>
-            <div class="card-sub">Live Sgcarmart AD prices (blue), POA market estimates (purple), and manual overrides (amber).</div>
+            <div class="card-sub">Live Sgcarmart AD prices (blue), POA/indicative estimates (purple), and manual overrides (amber).</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <label class="check-label" style="font-size:12px;"><input type="checkbox" id="chkShowEstPricing" checked onchange="toggleEstimates('pricing')" /> Show POA Estimates</label>
+            <label class="check-label" style="font-size:12px;"><input type="checkbox" id="chkShowEstPricing" checked onchange="toggleEstimates('pricing')" /> Show Estimates</label>
             <select id="ptFilter" onchange="renderPricingView()">
               <option value="ALL">All Powertrains</option>
               <option value="MHEV">MHEV / HEV</option>
@@ -273,10 +304,10 @@
     </div>
   </section>
 
-  <!-- TAB 2: LTA MARKET VOLUME (M03) -->
+  <!-- ==================== TAB 2: LTA MARKET VOLUME (M03) ==================== -->
   <section id="viewLta" class="hidden">
     <div id="ltaBanner" class="banner hidden"></div>
-    <div class="lta-controls">
+    <div class="controls-bar">
       <div style="display:flex; align-items:center; gap:6px;">
         <span class="mini-note" style="font-weight:700; text-transform:uppercase;">Year</span>
         <select id="ltaYearSelect" onchange="renderLtaView()"></select>
@@ -411,6 +442,59 @@
       </div>
     </div>
   </section>
+
+  <!-- ==================== TAB 3: MARKET INTEL (2027-2029) ==================== -->
+  <section id="viewIntel" class="hidden">
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="theme-title">1. Luxury OEMs Pivot Back to Multi-Energy &amp; PHEV</div>
+        <div class="theme-body">Porsche K1 (2028) shifted from EV-only to V6/V8 ICE + PHEV; Lamborghini Urus Gen-2 (2029) &amp; Lanzador both pivoted to PHEV; Mercedes added a 1.5L hybrid to Baby G-Class. Validates JLR’s MLA-Flex PHEV + BEV flexibility.</div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-title">2. 2027–2028 800V Flagship EV Wave</div>
+        <div class="theme-body">BMW iX5 (141–144 kWh), iX7, AMG.EA GT SUV (&gt;900 bhp axial-flux), Bentley Urban SUV EV, Volvo EX60, and Genesis GV90 land directly into the launch window of Range Rover Electric, Velar/GT EV &amp; Defender Sport.</div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-title">3. Compact Rugged &amp; Chinese Luxury 4x4 Pressure</div>
+        <div class="theme-body">Denza B5 PHEV (launched SG Mar 2026 at S$369k) &amp; incoming Denza B8 7-seater undercut Defender 110/130 on price-to-spec, while Mercedes Baby G-Class (2028) targets Defender Sport’s exact white space.</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="intelKpis"></div>
+
+    <div class="controls-bar">
+      <div class="segmented" id="intelYearGroup">
+        <button data-y="ALL" class="active" onclick="setIntelFilter('year','ALL')">All (2027–2029)</button>
+        <button data-y="2027" onclick="setIntelFilter('year','2027')">2027</button>
+        <button data-y="2028" onclick="setIntelFilter('year','2028')">2028</button>
+        <button data-y="2029" onclick="setIntelFilter('year','2029')">2029</button>
+      </div>
+      <select id="intelTargetSel" onchange="setIntelFilter('target', this.value)">
+        <option value="ALL">All JLR Targets</option>
+        <option value="Range Rover">vs. Range Rover / Sport</option>
+        <option value="Defender">vs. Defender / OCTA / Sport</option>
+        <option value="Velar / Evoque">vs. Velar / Evoque</option>
+        <option value="JLR Own">JLR Own Pipeline Only</option>
+      </select>
+      <select id="intelPtSel" onchange="setIntelFilter('pt', this.value)">
+        <option value="ALL">All Powertrains</option>
+        <option value="BEV">BEV</option>
+        <option value="PHEV">PHEV</option>
+        <option value="Multi">Multi-Energy (ICE/PHEV/BEV)</option>
+        <option value="MHEV">MHEV / ICE</option>
+      </select>
+      <select id="intelThreatSel" onchange="setIntelFilter('threat', this.value)">
+        <option value="ALL">All Threat Levels</option>
+        <option value="HIGH">High Threat</option>
+        <option value="MED">Medium Threat</option>
+        <option value="JLR">JLR Own Pipeline</option>
+      </select>
+      <input type="text" id="intelSearchInput" placeholder="Search brand, model, platform..." oninput="renderIntelView()" style="min-width:190px; flex:1;" />
+      <button class="btn-gold btn-sm" onclick="openAddIntelModal()">+ Log Private Intel</button>
+    </div>
+
+    <div id="intelTimeline"></div>
+  </section>
 </div>
 
 <!-- SYNC & IMPORT MODAL -->
@@ -481,8 +565,8 @@
       </div>
     </div>
     <div class="modal-body hidden" id="modalBodyPaste">
-      <div class="mini-note">Paste one line per model/price (e.g. <code>Defender 110 OCTA $968,888</code> or <code>Bentley Bentayga $1,098,000</code>). Matching items update locally as <strong>MANUAL</strong>.</div>
-      <textarea id="pasteInput" rows="9" placeholder="Range Rover 3.0 LWB SV PHEV $1,257,888&#10;Defender 110 OCTA $817,888 w/o COE&#10;Bentley Bentayga $1,098,000"></textarea>
+      <div class="mini-note">Paste one line per model/price (e.g. <code>BMW X5 40 xDrive $480,000 w/o COE</code>). Matching items update locally as <strong>MANUAL</strong>.</div>
+      <textarea id="pasteInput" rows="9" placeholder="Range Rover 3.0 LWB SV PHEV $1,257,888&#10;Defender 110 OCTA $817,888 w/o COE&#10;BMW X5 40 xDrive $480,000 w/o COE"></textarea>
       <div class="field-row">
         <button class="btn-gold" onclick="applySmartPaste()">Parse &amp; Apply Pasted Prices</button>
         <span class="mini-note" id="pasteStatus"></span>
@@ -499,7 +583,7 @@
       <button class="btn-sm" onclick="closeAddRivalModal()">&#x2715;</button>
     </div>
     <div class="modal-body">
-      <div><label class="field-label">Make (matches LTA name)</label><input type="text" id="addRivalMake" placeholder="e.g. Porsche, BMW, Mercedes-Benz" style="width:100%;" /></div>
+      <div><label class="field-label">Make (matches LTA name)</label><input type="text" id="addRivalMake" placeholder="e.g. Porsche, BMW, Denza" style="width:100%;" /></div>
       <div><label class="field-label">Model &amp; Trim Name</label><input type="text" id="addRivalName" placeholder="e.g. Cayenne S E-Hybrid" style="width:100%;" /></div>
       <div class="field-row">
         <div style="flex:1;"><label class="field-label">Powertrain</label>
@@ -513,11 +597,48 @@
   </div>
 </div>
 
+<!-- ADD PRIVATE INTEL MODAL -->
+<div class="modal-backdrop" id="addIntelModal" onclick="if(event.target===this) closeAddIntelModal()">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head">
+      <div style="font-size:15px; font-weight:700;">Log Private Market Intel (Local Only)</div>
+      <button class="btn-sm" onclick="closeAddIntelModal()">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="mini-note">Saved privately in this browser’s <code>localStorage</code> &mdash; never uploaded to GitHub.</div>
+      <div class="field-row">
+        <div style="flex:1;"><label class="field-label">Brand</label><input type="text" id="inBrand" placeholder="e.g. Denza, Porsche, BMW" style="width:100%;" /></div>
+        <div style="flex:1;"><label class="field-label">Model</label><input type="text" id="inModel" placeholder="e.g. Denza B8 7-Seater" style="width:100%;" /></div>
+      </div>
+      <div class="field-row">
+        <div style="flex:1;"><label class="field-label">Year</label>
+          <select id="inYear" style="width:100%;"><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option></select>
+        </div>
+        <div style="flex:1;"><label class="field-label">Window</label><input type="text" id="inWindow" placeholder="e.g. Q3 2027 SG" style="width:100%;" /></div>
+        <div style="flex:1;"><label class="field-label">Powertrain</label>
+          <select id="inPt" style="width:100%;"><option value="BEV">BEV</option><option value="PHEV">PHEV</option><option value="Multi">Multi-Energy</option><option value="MHEV">MHEV / ICE</option></select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div style="flex:1;"><label class="field-label">Target JLR Family</label>
+          <select id="inTarget" style="width:100%;"><option value="Range Rover">Range Rover / Sport</option><option value="Defender">Defender / OCTA / Sport</option><option value="Velar / Evoque">Velar / Evoque</option><option value="JLR Own">JLR Own Pipeline</option></select>
+        </div>
+        <div style="flex:1;"><label class="field-label">Threat</label>
+          <select id="inThreat" style="width:100%;"><option value="HIGH">High Threat</option><option value="MED">Medium Threat</option><option value="JLR">JLR Own</option></select>
+        </div>
+      </div>
+      <div><label class="field-label">Est. SG Price Band</label><input type="text" id="inPrice" placeholder="e.g. S$420k–S$480k OTR" style="width:100%;" /></div>
+      <div><label class="field-label">Intel Summary / Strategic Watchpoint</label><textarea id="inNotes" rows="3" style="width:100%;" placeholder="Dealer sighting, spec positioning, regional pricing cue..."></textarea></div>
+      <button class="btn-gold" onclick="submitAddIntel()">Save Intel Card</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const DEFAULT_PRICES_URL = "https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/prices.json";
 const DEFAULT_LTA_URL = "https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/lta_m03.json";
 const COE_API_URL = "https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&sort=_id%20desc&limit=40";
-const STORAGE_KEY = "jlr_pricing_lta_studio_v3";
+const STORAGE_KEY = "jlr_pricing_lta_studio_v4";
 
 const DEFAULT_COE = { label: "23 Dec 2026 (2nd Bid)", catA: 115001, deltaA: -13789, catB: 90001, deltaB: -38988, catE: 117042, deltaE: -11847 };
 
@@ -543,69 +664,166 @@ const OFFLINE_LTA_FALLBACK = {
   }
 };
 
-const LUXURY_COHORT = new Set(["LANDROVER","JAGUAR","PORSCHE","MERCEDESBENZ","BMW","AUDI","VOLVO","LEXUS","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","MINI","POLESTAR","ROLLSROYCE"]);
+const LUXURY_COHORT = new Set(["LANDROVER","JAGUAR","PORSCHE","MERCEDESBENZ","BMW","AUDI","VOLVO","LEXUS","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","MINI","POLESTAR","ROLLSROYCE","DENZA","GENESIS"]);
 const ULTRA_COHORT = new Set(["LANDROVER","PORSCHE","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","ROLLSROYCE"]);
 
+/* ===================== OPTIMIZED JLR ANCHORS & COMPETITOR MATRIX ===================== */
 const DEFAULT_ANCHORS = [
+  { id:"rr_evoque", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover Evoque", trim:"2.0 / 1.5 MHEV", pt:"MHEV", inclCoe:true,
+    match:{ familyTokens:["land","rover","evoque"], familyExclude:[], trimRequired:[], trimForbidden:["phev"], pick:"min" },
+    rivals:["mb_glc","mb_glc_ev","bmw_x3","audi_q5","por_macan","por_macan_ev","volvo_xc60","lexus_nx"] },
   { id:"rr_velar_s", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover Velar", trim:"3.0 S MHEV", pt:"MHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","velar"], familyExclude:[], trimRequired:["3.0"], trimForbidden:["phev","hse"], pick:"min" },
-    rivals:["por_macan","bmw_x5","mb_gle","audi_q7","volvo_xc90"] },
+    rivals:["por_macan_ev","maserati_grecale","audi_q6_ev","bmw_ix","mb_gle","bmw_x5"] },
   { id:"rr_sport_s", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover Sport", trim:"3.0 S MHEV", pt:"MHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","range","rover","sport"], familyExclude:["velar","evoque"], trimRequired:["3.0","s"], trimForbidden:["hse","autobiography","sv","phev"], pick:"min" },
-    rivals:["por_cayenne","bmw_x5","mb_gle","bmw_x6","audi_q8"] },
+    rivals:["por_cayenne","por_cayenne_ev","bmw_x5","bmw_x6","mb_gle","audi_q8","lotus_eletre_600","maserati_grecale_tr"] },
   { id:"rr_sport_hse", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover Sport", trim:"3.0 Dynamic HSE MHEV", pt:"MHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","range","rover","sport"], familyExclude:["velar","evoque"], trimRequired:["hse"], trimForbidden:["phev","sv"], pick:"max" },
-    rivals:["por_cayenne_e","bmw_x5","mb_gle_coupe","audi_q8","bmw_x7"] },
+    rivals:["por_cayenne_e","por_cayenne_ev_top","bmw_x5","bmw_x6","bmw_x7","mb_gle_coupe","mb_eqs_suv","audi_q8"] },
   { id:"rr_swb_hse", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover", trim:"3.0 SWB HSE PHEV", pt:"PHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","range","rover"], familyExclude:["sport","velar","evoque"], trimRequired:["hse"], trimForbidden:["autobiography","sv"], pick:"min" },
-    rivals:["mb_gls","bmw_x7","por_cayenne_e","mb_gclass"] },
+    rivals:["mb_g500","mb_gls","bmw_x7","mb_eqs_suv","por_cayenne_ev_top","lotus_eletre_900"] },
   { id:"rr_swb_ab", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover", trim:"3.0 SWB Autobiography PHEV", pt:"PHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","range","rover"], familyExclude:["sport","velar","evoque"], trimRequired:["autobiography"], trimForbidden:["sv"], pick:"min" },
-    rivals:["mb_gls","mb_maybach_gls","mb_gclass","bentley_bentayga"] },
+    rivals:["mb_g500","mb_g63","aston_dbx","bentley_bentayga","mb_maybach_gls"] },
   { id:"rr_lwb_sv", group:"RANGE ROVER", make:"Land Rover", model:"Range Rover", trim:"3.0 LWB SV PHEV", pt:"PHEV", inclCoe:true, poaHint:true,
     match:{ familyTokens:["land","rover","range","rover"], familyExclude:["sport","velar","evoque"], trimRequired:["sv"], trimForbidden:["mhev"], pick:"max" },
-    rivals:["mb_maybach_gls","bentley_bentayga","aston_dbx","rr_cullinan"] },
+    rivals:["mb_g63","aston_dbx","bentley_bentayga","mb_maybach_gls","rr_cullinan"] },
   { id:"def_110_trophy", group:"DEFENDER", make:"Land Rover", model:"Defender 110", trim:"2.0 Trophy Edition 1 PHEV", pt:"PHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","defender","110"], familyExclude:["130","90"], trimRequired:["phev","trophy"], trimForbidden:["octa"], pick:"max" },
-    rivals:["mb_gle","bmw_x5","volvo_xc90","por_cayenne","lexus_rx"] },
+    rivals:["denza_b5","bmw_x5","bmw_ix","mb_gle","volvo_ex90","volvo_xc90","por_cayenne","lexus_rx"] },
   { id:"def_110_hse", group:"DEFENDER", make:"Land Rover", model:"Defender 110", trim:"2.0 X-Dynamic HSE PHEV", pt:"PHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","defender","110"], familyExclude:["130","90"], trimRequired:["phev","hse"], trimForbidden:["octa"], pick:"max" },
-    rivals:["por_cayenne","bmw_x5","mb_gle","audi_q7","volvo_xc90"] },
+    rivals:["denza_b5","bmw_x5","bmw_ix","mb_gle","audi_q7","volvo_ex90","lotus_eletre_600","por_cayenne"] },
   { id:"def_130_se", group:"DEFENDER", make:"Land Rover", model:"Defender 130", trim:"3.0 X-Dynamic SE MHEV", pt:"MHEV", inclCoe:true,
     match:{ familyTokens:["land","rover","defender","130"], familyExclude:["110","90"], trimRequired:[], trimForbidden:["octa"], pick:"min" },
-    rivals:["bmw_x7","mb_gls","audi_q7","volvo_xc90"] },
+    rivals:["audi_q7","volvo_xc90","volvo_ex90","mb_eqs_suv","bmw_x7","mb_gls"] },
   { id:"def_110_octa", group:"DEFENDER", make:"Land Rover", model:"Defender 110", trim:"OCTA / V8 MHEV", pt:"MHEV", inclCoe:false, poaHint:true,
     match:{ familyTokens:["land","rover","defender"], familyExclude:[], trimRequired:["octa"], trimForbidden:[], pick:"max" },
-    rivals:["mb_gclass","por_cayenne_e","aston_dbx","lambo_urus"] },
-  { id:"jag_epace", group:"JAGUAR", make:"Jaguar", model:"Jaguar E-PACE", trim:"1.5 / 2.0 MHEV", pt:"MHEV", inclCoe:true,
+    rivals:["mb_g63","mb_g500","por_cayenne_ev_top","aston_dbx","lambo_urus"] },
+  { id:"jag_epace", group:"JAGUAR", make:"Jaguar", model:"Jaguar E-PACE", trim:"1.5 / 2.0 MHEV", pt:"MHEV", inclCoe:true, poaHint:true,
     match:{ familyTokens:["jaguar","e-pace"], familyExclude:["f-pace","i-pace"], trimRequired:[], trimForbidden:[], pick:"min" },
-    rivals:["por_macan","volvo_xc60","mb_glc","bmw_x3"] }
+    rivals:["por_macan","por_macan_ev","volvo_xc60","mb_glc","bmw_x3","audi_q5"] }
 ];
 
 const DEFAULT_RIVALS = {
-  por_macan:        { id:"por_macan", make:"Porsche", name:"Macan", pt:"ICE", inclCoe:false, match:{ familyTokens:["porsche","macan"], familyExclude:["electric"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  por_cayenne:      { id:"por_cayenne", make:"Porsche", name:"Cayenne", pt:"ICE", inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["e-hybrid","electric","phev","plug-in","hybrid","coupe","gt"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  por_cayenne_e:    { id:"por_cayenne_e", make:"Porsche", name:"Cayenne E-Hybrid", pt:"PHEV", inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["electric","coupe","gt"], trimRequired:["phev"], trimForbidden:[], pick:"min" } },
-  bmw_x3:           { id:"bmw_x3", make:"BMW", name:"X3 xDrive", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x3"], familyExclude:["ix3"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bmw_x5:           { id:"bmw_x5", make:"BMW", name:"X5 xDrive40i", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x5"], familyExclude:["ix5"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bmw_x6:           { id:"bmw_x6", make:"BMW", name:"X6 xDrive40i", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x6"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bmw_x7:           { id:"bmw_x7", make:"BMW", name:"X7 xDrive40i", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x7"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_glc:           { id:"mb_glc", make:"Mercedes-Benz", name:"GLC-Class", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","glc"], familyExclude:["coupe","amg"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gle:           { id:"mb_gle", make:"Mercedes-Benz", name:"GLE-Class", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gle"], familyExclude:["coupe","gle53","gle63","gle43","53","63","43","maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gle_coupe:     { id:"mb_gle_coupe", make:"Mercedes-Benz", name:"GLE Coupe", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gle","coupe"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gls:           { id:"mb_gls", make:"Mercedes-Benz", name:"GLS-Class", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gls"], familyExclude:["maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_maybach_gls:   { id:"mb_maybach_gls", make:"Mercedes-Benz", name:"Maybach GLS", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","maybach","gls"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  mb_gclass:        { id:"mb_gclass", make:"Mercedes-Benz", name:"G-Class / G580", pt:"ICE", inclCoe:false, match:{ familyTokens:["mercedes","g-class"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  audi_q7:          { id:"audi_q7", make:"Audi", name:"Q7 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["audi","q7"], familyExclude:["sq7"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  audi_q8:          { id:"audi_q8", make:"Audi", name:"Q8 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["audi","q8"], familyExclude:["rs","e-tron","sq8"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  volvo_xc60:       { id:"volvo_xc60", make:"Volvo", name:"XC60", pt:"MHEV", inclCoe:true, match:{ familyTokens:["volvo","xc60"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  volvo_xc90:       { id:"volvo_xc90", make:"Volvo", name:"XC90", pt:"MHEV", inclCoe:true, match:{ familyTokens:["volvo","xc90"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  lexus_rx:         { id:"lexus_rx", make:"Lexus", name:"RX Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["lexus","rx"], familyExclude:["phev","plug-in","450h+","450h"], trimRequired:[], trimForbidden:[], pick:"min" } },
-  bentley_bentayga: { id:"bentley_bentayga", make:"Bentley", name:"Bentayga", pt:"ICE", inclCoe:true, poaHint:true, match:{ familyTokens:["bentley","bentayga"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  aston_dbx:        { id:"aston_dbx", make:"Aston Martin", name:"DBX707 / DBX S", pt:"ICE", inclCoe:false, match:{ familyTokens:["aston","martin","dbx"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  lambo_urus:       { id:"lambo_urus", make:"Lamborghini", name:"Urus SE", pt:"PHEV", inclCoe:false, poaHint:true, match:{ familyTokens:["lamborghini","urus"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
-  rr_cullinan:      { id:"rr_cullinan", make:"Rolls-Royce", name:"Cullinan", pt:"ICE", inclCoe:true, poaHint:true, match:{ familyTokens:["rolls","royce","cullinan"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } }
+  // Compact / Mid Luxury
+  por_macan:          { id:"por_macan", make:"Porsche", name:"Macan (ICE)", pt:"ICE", inclCoe:false, match:{ familyTokens:["porsche","macan"], familyExclude:["electric"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  por_macan_ev:       { id:"por_macan_ev", make:"Porsche", name:"Macan Electric", pt:"EV", inclCoe:false, match:{ familyTokens:["porsche","macan","electric"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bmw_x3:             { id:"bmw_x3", make:"BMW", name:"X3 xDrive", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x3"], familyExclude:["ix3"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_glc:             { id:"mb_glc", make:"Mercedes-Benz", name:"GLC-Class", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","glc"], familyExclude:["coupe","amg","electric"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_glc_ev:          { id:"mb_glc_ev", make:"Mercedes-Benz", name:"GLC Electric", pt:"EV", inclCoe:true, match:{ familyTokens:["mercedes","glc","electric"], familyExclude:["coupe"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  audi_q5:            { id:"audi_q5", make:"Audi", name:"Q5 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["audi","q5"], familyExclude:["sq5","sportback"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  audi_q6_ev:         { id:"audi_q6_ev", make:"Audi", name:"Q6 e-tron", pt:"EV", inclCoe:true, match:{ familyTokens:["audi","q6"], familyExclude:["sq6"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  volvo_xc60:         { id:"volvo_xc60", make:"Volvo", name:"XC60", pt:"MHEV", inclCoe:true, match:{ familyTokens:["volvo","xc60"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  lexus_nx:           { id:"lexus_nx", make:"Lexus", name:"NX 350h Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["lexus","nx"], familyExclude:["450h+","phev"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  maserati_grecale:   { id:"maserati_grecale", make:"Maserati", name:"Grecale MHEV", pt:"MHEV", inclCoe:false, match:{ familyTokens:["maserati","grecale"], familyExclude:["folgore","electric"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  maserati_grecale_tr:{ id:"maserati_grecale_tr", make:"Maserati", name:"Grecale Trofeo", pt:"ICE", inclCoe:false, match:{ familyTokens:["maserati","grecale"], familyExclude:["folgore","electric","mhev"], trimRequired:[], trimForbidden:[], pick:"max" } },
+
+  // Large / Executive SUVs
+  bmw_x5:             { id:"bmw_x5", make:"BMW", name:"X5 40 xDrive (G65)", pt:"MHEV", inclCoe:false, match:{ familyTokens:["bmw","x5"], familyExclude:["ix5"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bmw_ix:             { id:"bmw_ix", make:"BMW", name:"iX Electric", pt:"EV", inclCoe:true, match:{ familyTokens:["bmw","ix"], familyExclude:["ix1","ix2","ix3","ix5"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bmw_x6:             { id:"bmw_x6", make:"BMW", name:"X6 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x6"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  bmw_x7:             { id:"bmw_x7", make:"BMW", name:"X7 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["bmw","x7"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_gle:             { id:"mb_gle", make:"Mercedes-Benz", name:"GLE-Class", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gle"], familyExclude:["coupe","gle53","gle63","gle43","53","63","43","maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_gle_coupe:       { id:"mb_gle_coupe", make:"Mercedes-Benz", name:"GLE Coupe", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gle","coupe"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_eqs_suv:         { id:"mb_eqs_suv", make:"Mercedes-Benz", name:"EQS SUV", pt:"EV", inclCoe:true, match:{ familyTokens:["mercedes","eqs","suv"], familyExclude:["maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_gls:             { id:"mb_gls", make:"Mercedes-Benz", name:"GLS 450", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","gls"], familyExclude:["maybach"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_maybach_gls:     { id:"mb_maybach_gls", make:"Mercedes-Benz", name:"Maybach GLS 600", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","maybach","gls"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  mb_g500:            { id:"mb_g500", make:"Mercedes-Benz", name:"G-Class G500 MHEV", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","g-class"], familyExclude:["electric","g580"], trimRequired:[], trimForbidden:["g63"], pick:"min" } },
+  mb_g63:             { id:"mb_g63", make:"Mercedes-Benz", name:"AMG G63 MHEV", pt:"MHEV", inclCoe:true, match:{ familyTokens:["mercedes","g-class"], familyExclude:["electric","g580"], trimRequired:[], trimForbidden:[], pick:"max" } },
+  por_cayenne:        { id:"por_cayenne", make:"Porsche", name:"Cayenne (ICE)", pt:"ICE", inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["e-hybrid","electric","phev","plug-in","hybrid","coupe","gt"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  por_cayenne_e:      { id:"por_cayenne_e", make:"Porsche", name:"Cayenne E-Hybrid", pt:"PHEV", inclCoe:false, match:{ familyTokens:["porsche","cayenne"], familyExclude:["electric","coupe","gt"], trimRequired:["phev"], trimForbidden:[], pick:"min" } },
+  por_cayenne_ev:     { id:"por_cayenne_ev", make:"Porsche", name:"Cayenne Electric (Base)", pt:"EV", inclCoe:false, match:{ familyTokens:["porsche","cayenne","electric"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  por_cayenne_ev_top: { id:"por_cayenne_ev_top", make:"Porsche", name:"Cayenne Turbo Electric", pt:"EV", inclCoe:false, match:{ familyTokens:["porsche","cayenne","electric"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"max" } },
+  audi_q7:            { id:"audi_q7", make:"Audi", name:"Q7 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["audi","q7"], familyExclude:["sq7"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  audi_q8:            { id:"audi_q8", make:"Audi", name:"Q8 Mild Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["audi","q8"], familyExclude:["rs","e-tron","sq8"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  volvo_xc90:         { id:"volvo_xc90", make:"Volvo", name:"XC90", pt:"MHEV", inclCoe:true, match:{ familyTokens:["volvo","xc90"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  volvo_ex90:         { id:"volvo_ex90", make:"Volvo", name:"EX90 Electric (7-Seater)", pt:"EV", inclCoe:true, match:{ familyTokens:["volvo","ex90"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  lexus_rx:           { id:"lexus_rx", make:"Lexus", name:"RX 350h Hybrid", pt:"MHEV", inclCoe:true, match:{ familyTokens:["lexus","rx"], familyExclude:["phev","plug-in","450h+","450h"], trimRequired:[], trimForbidden:[], pick:"min" } },
+  lotus_eletre_600:   { id:"lotus_eletre_600", make:"Lotus", name:"Eletre 600", pt:"EV", inclCoe:false, match:{ familyTokens:["lotus","eletre"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  lotus_eletre_900:   { id:"lotus_eletre_900", make:"Lotus", name:"Eletre 900 Sport", pt:"EV", inclCoe:false, match:{ familyTokens:["lotus","eletre"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"max" } },
+  denza_b5:           { id:"denza_b5", make:"Denza", name:"B5 Orion PHEV 4x4", pt:"PHEV", inclCoe:true, match:{ familyTokens:["denza","b5"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+
+  // Ultra-Luxury Halo
+  bentley_bentayga:   { id:"bentley_bentayga", make:"Bentley", name:"Bentayga 4.0 V8", pt:"ICE", inclCoe:true, poaHint:true, match:{ familyTokens:["bentley","bentayga"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  aston_dbx:          { id:"aston_dbx", make:"Aston Martin", name:"DBX707 / DBX S", pt:"ICE", inclCoe:false, match:{ familyTokens:["aston","martin","dbx"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  lambo_urus:         { id:"lambo_urus", make:"Lamborghini", name:"Urus SE", pt:"PHEV", inclCoe:false, poaHint:true, match:{ familyTokens:["lamborghini","urus"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } },
+  rr_cullinan:        { id:"rr_cullinan", make:"Rolls-Royce", name:"Cullinan", pt:"ICE", inclCoe:true, poaHint:true, match:{ familyTokens:["rolls","royce","cullinan"], familyExclude:[], trimRequired:[], trimForbidden:[], pick:"min" } }
 };
+
+/* ===================== 2027-2029 MARKET INTEL PIPELINE ===================== */
+const DEFAULT_INTEL = [
+  // 2027
+  { id:"in_bmw_g65", year:"2027", window:"H1–H2 2027 SG", brand:"BMW", model:"X5 (G65) & iX5 60 xDrive", pt:"Multi", target:"Range Rover", threat:"HIGH", estPrice:"S$560k–S$630k OTR",
+    specs:"5 powertrains (MHEV/PHEV/BEV/H2); 40 xDrive 400hp; iX5 800V 141–144 kWh",
+    notes:"Unveiled Jun 2026 with Neue Klasse Panoramic iDrive & Heart of Joy. PML SG ROI already open for 40 xDrive. Core threat to Range Rover Sport S/HSE and Defender 110." },
+  { id:"in_mb_gle_gls", year:"2027", window:"H1 2027 SG", brand:"Mercedes-Benz", model:"GLE & GLS Facelift (2nd LCI)", pt:"MHEV", target:"Range Rover", threat:"HIGH", estPrice:"S$550k–S$720k OTR",
+    specs:"MBUX Superscreen (3×12.3\"), MB.OS AI, upgraded 3.0L I6 MHEV",
+    notes:"Revealing Jan 2027. Closes the cabin-tech gap against RR Sport, Defender 110/130, and Range Rover SWB while keeping established C&C showroom reach." },
+  { id:"in_amg_gtsuv", year:"2027", window:"H2 2027 Global / 2028 SG", brand:"Mercedes-AMG", model:"AMG GT SUV (AMG.EA)", pt:"BEV", target:"Range Rover", threat:"HIGH", estPrice:"S$850k–S$1.05M OTR",
+    specs:"Dedicated AMG.EA 800V platform; 3 axial-flux motors (>900 bhp)",
+    notes:"Direct super-SUV rival to Cayenne Turbo Electric, Range Rover Sport SV/Electric, and Defender OCTA buyers seeking extreme on-road pace." },
+  { id:"in_audi_q7_q9", year:"2027", window:"2027 Global / H2 2027 SG", brand:"Audi", model:"All-New Q7 & First-Ever Q9 / Horch", pt:"Multi", target:"Range Rover", threat:"HIGH", estPrice:"S$520k–S$880k OTR",
+    specs:"PPC platform; 5/6/7-seat; V6/V8 + PHEV; Q9 Horch 6-seat ultra-luxury",
+    notes:"Q9 enters the full-size 3-row flagship class for the first time (5,309 mm) targeting Range Rover LWB, Defender 130, BMW X7 & Maybach GLS." },
+  { id:"in_bentley_ev", year:"2027", window:"2027 Deliveries", brand:"Bentley", model:"Urban SUV (First Pure EV)", pt:"BEV", target:"Range Rover", threat:"HIGH", estPrice:"S$1.05M–S$1.35M OTR",
+    specs:"Distinct compact-flagship luxury EV below Bentayga; 800V fast charge",
+    notes:"Revealed late 2026 with customer deliveries in 2027. Competes directly for Range Rover Electric & Range Rover Autobiography/SV buyers in Singapore." },
+  { id:"in_volvo_ex60", year:"2027", window:"2027 SG", brand:"Volvo", model:"EX60 Electric", pt:"BEV", target:"Velar / Evoque", threat:"MED", estPrice:"S$340k–S$410k OTR",
+    specs:"SPA3 800V architecture; 503 hp AWD; ~95 kWh; up to 810 km WLTP",
+    notes:"Wearnes stablemate replacing XC60 volume in EV form. Strong range-per-dollar rival against Evoque and incoming Velar/GT EV." },
+  { id:"in_genesis_gv90", year:"2027", window:"2027 Global / APAC", brand:"Genesis", model:"GV90 Flagship EV", pt:"BEV", target:"Range Rover", threat:"MED", estPrice:"S$580k–S$720k OTR",
+    specs:"eM flagship platform; executive 6-seat rotating captain chairs; coach doors",
+    notes:"Targets chauffeur-driven luxury SUV buyers across APAC (Korea, Australia, SEA) at a steep discount to Range Rover Electric." },
+  { id:"in_ferrari_luce", year:"2027", window:"Q1–H2 2027", brand:"Ferrari", model:"Luce (First Pure EV)", pt:"BEV", target:"Range Rover", threat:"MED", estPrice:"S$1.8M+ OTR",
+    specs:"Bespoke Maranello electric quad-motor architecture; luxury GT-crossover",
+    notes:"Halo ultra-luxury electric flagship competing for top-end SV / Cullinan / Purosangue garage slots." },
+  { id:"in_toyota_lcev", year:"2027", window:"Early 2027 Global / APAC", brand:"Toyota", model:"Land Cruiser EV", pt:"BEV", target:"Defender", threat:"MED", estPrice:"S$350k–S$430k OTR",
+    specs:"Monocoque electric 4x4 joining ICE Land Cruiser 250/300 lineup",
+    notes:"Extends Land Cruiser rugged heritage into zero-emission urban markets ahead of Defender Sport." },
+  { id:"in_denza_b8", year:"2027", window:"2027 SG / APAC", brand:"Denza (BYD)", model:"B8 (Fang Cheng Bao 8) 6/7-Seat", pt:"PHEV", target:"Defender", threat:"HIGH", estPrice:"S$430k–S$490k OTR",
+    specs:"Body-on-frame 2.0T DMO PHEV (~740 bhp), DiSus-P hydraulic air suspension",
+    notes:"Follows Denza B5's aggressive S$369k SG launch (Mar 2026) with a full-size 3-row luxury off-roader directly shadowing Defender 110 & 130." },
+  { id:"in_jlr_rrev", year:"2027", window:"Early 2027 Deliveries", brand:"JLR (Own)", model:"Range Rover Electric & RR Sport Electric", pt:"BEV", target:"JLR Own", threat:"JLR", estPrice:"S$850k–S$1.35M OTR",
+    specs:"MLA-Flex 800V; 118.5 kWh; up to 600 km WLTP; 850 Nm; 0–100 in 4.5s",
+    notes:"First deliveries early 2027 (£154k UK start; SV Ultra LWB ~£259k). Anchors JLR's Modern Luxury EV transition alongside Range Rover Sport Electric." },
+  { id:"in_jlr_rrgt", year:"2027", window:"2027 Launch", brand:"JLR (Own)", model:"Range Rover GT / Velar Electric", pt:"BEV", target:"JLR Own", threat:"JLR", estPrice:"S$450k–S$560k OTR",
+    specs:"EMA 800V electric-native platform; sleek coupe-crossover silhouette",
+    notes:"Built at Halewood; positioned as the most car-like Range Rover (~£100k UK est.) to counter Porsche Macan/Cayenne Electric and Bentley Urban SUV." },
+  { id:"in_jlr_defsport", year:"2027", window:"Late 2027 Prod / 2028 SG", brand:"JLR (Own)", model:"Defender Sport (Compact Electric)", pt:"BEV", target:"JLR Own", threat:"JLR", estPrice:"S$350k–S$430k OTR",
+    specs:"EMA 800V platform; Halewood production confirmed by CEO PB Balaji (Nov 2026)",
+    notes:"First all-new standalone Defender sub-model; beats Mercedes Baby G-Class to market by ~6–9 months." },
+
+  // 2028
+  { id:"in_mb_babyg", year:"2028", window:"Spring–Fall 2028", brand:"Mercedes-Benz", model:"Compact 'Baby' G-Class (g-Class)", pt:"Multi", target:"Defender", threat:"HIGH", estPrice:"S$360k–S$460k OTR",
+    specs:"4.3–4.5m dedicated off-road chassis; BEV (85 kWh AWD) + 1.5L 48V MHEV",
+    notes:"Confirmed by CEO Ola Källenius for 2028; shifted from BEV-only to include hybrid. Direct #1 global competitor to Defender Sport and entry Defender 90/110." },
+  { id:"in_bmw_g67", year:"2028", window:"H1 2028 SG (H2 2027 Prod)", brand:"BMW", model:"Next-Gen X7 (G67) & First-Ever iX7", pt:"Multi", target:"Range Rover", threat:"HIGH", estPrice:"S$690k–S$850k OTR",
+    specs:"Boxier 3-row stance; V8 M60 flagship + electric iX7; Panoramic Vision cabin",
+    notes:"Spartanburg assembly begins late 2027. Major step up in interior luxury directly contesting Range Rover SWB/LWB and Defender 130." },
+  { id:"in_por_k1", year:"2028", window:"2028 Global / 2028–29 SG", brand:"Porsche", model:"Flagship 3-Row SUV (Project K1)", pt:"PHEV", target:"Range Rover", threat:"HIGH", estPrice:"S$780k–S$1.1M OTR",
+    specs:"Shifted from EV-only to PPC V6/V8 ICE + PHEV; 4-, 5- & 7-seat layouts",
+    notes:"Audi Q9 twin built in Bratislava; fills Porsche's gap above Cayenne to directly challenge Range Rover SWB/LWB, GLS & X7." },
+  { id:"in_por_macan28", year:"2028", window:"2028 Global", brand:"Porsche", model:"New Compact ICE / Hybrid SUV", pt:"PHEV", target:"Velar / Evoque", threat:"HIGH", estPrice:"S$390k–S$480k OTR",
+    specs:"PPC petrol & hybrid successor to ICE Macan sold alongside Macan Electric",
+    notes:"Reverses Porsche's EV-only compact SUV plan to recapture buyers unwilling to go full BEV—direct hit to Velar & Evoque." },
+  { id:"in_polestar7", year:"2028", window:"2028 Global / SG", brand:"Polestar", model:"Polestar 7 Compact Luxury SUV", pt:"BEV", target:"Velar / Evoque", threat:"MED", estPrice:"S$300k–S$370k OTR",
+    specs:"Shares Volvo EX60 800V underpinnings with sharper chassis tuning",
+    notes:"European-built compact EV SUV competing on minimalist design with Evoque and Velar." },
+  { id:"in_bmw_ix5h2", year:"2028", window:"2028 Global", brand:"BMW", model:"iX5 Hydrogen (Series Production)", pt:"BEV", target:"Range Rover", threat:"MED", estPrice:"Fleet / Niche",
+    specs:"Toyota-partnered 3rd-gen fuel-cell powertrain on G65 X5",
+    notes:"First series-production luxury hydrogen SUV; limited Singapore infra near-term but strong PR halo in Japan/Korea/Europe." },
+
+  // 2029
+  { id:"in_lambo_urus29", year:"2029", window:"2029 Global", brand:"Lamborghini", model:"Next-Gen Urus (Gen-2 PHEV)", pt:"PHEV", target:"Defender", threat:"HIGH", estPrice:"S$1.3M–S$1.6M OTR",
+    specs:"Next-gen PPC platform; retains twin-turbo V8 plug-in hybrid (>800 hp)",
+    notes:"Confirmed Dec 2026 to remain V8 PHEV (EV Urus pushed to 2030s). Benchmarks the ultra-performance ceiling above Defender OCTA & Range Rover SV." },
+  { id:"in_lambo_lanz", year:"2029", window:"2028–2029 Global", brand:"Lamborghini", model:"Lanzador 2+2 Ultra-GT (PHEV Pivot)", pt:"PHEV", target:"Range Rover", threat:"MED", estPrice:"S$1.4M+ OTR",
+    specs:"High-riding 2+2 Ultra-GT pivoted from pure EV to plug-in hybrid",
+    notes:"Fills the fourth-model slot between Revuelto/Temerario and Urus, chasing bespoke Range Rover SV / Ferrari buyers." }
+];
 
 let state = {
   tab: "pricing", basis: "otr", activeAnchorId: "rr_sport_s",
@@ -617,12 +835,11 @@ let state = {
   ltaTrendMake: "LAND ROVER", ltaTrendMode: "Q",
   ltaBubbleScale: "lin", ltaBubbleSize: "value",
   ltaSort: { col: "vol", dir: "desc" },
-  manualEdits: {}, customRivals: {}, anchorRivalLinks: {}
+  intelFilter: { year: "ALL", target: "ALL", pt: "ALL", threat: "ALL" },
+  manualEdits: {}, customRivals: {}, anchorRivalLinks: {}, customIntel: []
 };
 
-let resolvedPrices = {};
-let ltaMakeIndex = {};
-let lastFilteredRaw = [];
+let resolvedPrices = {}, ltaMakeIndex = {}, lastFilteredRaw = [];
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const fmtSgd = (n) => (n == null || isNaN(n)) ? "POA / Unlisted" : "S$" + Math.round(n).toLocaleString("en-SG");
@@ -632,7 +849,7 @@ const normalizeModelText = (s) => String(s || "").toLowerCase().replace(/plug[\s
 const hasWord = (text, token) => new RegExp(`(?:^|\\s|-)${token.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}(?:$|\\s|-)`, "i").test(text);
 const getAllRivals = () => ({ ...DEFAULT_RIVALS, ...state.customRivals });
 const getAnchorRivalIds = (anchor) => state.anchorRivalLinks[anchor.id] || anchor.rivals || [];
-const ptTagClass = (pt) => pt === "PHEV" ? "tag-phev" : (pt === "EV" ? "tag-ev" : (pt === "ICE" ? "tag-ice" : "tag-mhev"));
+const ptTagClass = (pt) => pt === "PHEV" ? "tag-phev" : ((pt === "EV" || pt === "BEV") ? "tag-ev" : (pt === "ICE" ? "tag-ice" : (pt === "Multi" ? "tag-est" : "tag-mhev")));
 
 function effectivePrice(p, allowEst = true) {
   if (!p || p.price == null) return null;
@@ -642,7 +859,7 @@ function effectivePrice(p, allowEst = true) {
 
 function loadPersisted() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jlr_pricing_lta_studio_v3");
     if (!raw) return;
     const s = JSON.parse(raw);
     if (s.pricesUrl) state.pricesUrl = s.pricesUrl;
@@ -651,7 +868,9 @@ function loadPersisted() {
     if (typeof s.overwriteManual === "boolean") state.overwriteManual = s.overwriteManual;
     if (s.manualEdits) state.manualEdits = s.manualEdits;
     if (s.customRivals) state.customRivals = s.customRivals;
-    if (s.anchorRivalLinks) state.anchorRivalLinks = s.anchorRivalLinks;
+    if (s.customIntel && Array.isArray(s.customIntel)) state.customIntel = s.customIntel;
+    // Keep new optimized anchor links fresh on v4 migration
+    if (localStorage.getItem(STORAGE_KEY) && s.anchorRivalLinks) state.anchorRivalLinks = s.anchorRivalLinks;
     if (s.coe && s.coe.catB) state.coe = s.coe;
   } catch (e) {}
 }
@@ -667,15 +886,17 @@ function saveSettings() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       pricesUrl: state.pricesUrl, ltaUrl: state.ltaUrl, autoSync: state.autoSync,
       overwriteManual: state.overwriteManual, manualEdits: state.manualEdits,
-      customRivals: state.customRivals, anchorRivalLinks: state.anchorRivalLinks, coe: state.coe
+      customRivals: state.customRivals, anchorRivalLinks: state.anchorRivalLinks,
+      customIntel: state.customIntel, coe: state.coe
     }));
   } catch (e) {}
 }
 
 function resetLocalData() {
-  if (!confirm("Clear manual price edits, custom rivals, and reset feed URLs to defaults?")) return;
+  if (!confirm("Clear manual price edits, custom rivals, custom intel notes, and reset feed URLs?")) return;
   localStorage.removeItem(STORAGE_KEY);
-  state.manualEdits = {}; state.customRivals = {}; state.anchorRivalLinks = {};
+  localStorage.removeItem("jlr_pricing_lta_studio_v3");
+  state.manualEdits = {}; state.customRivals = {}; state.anchorRivalLinks = {}; state.customIntel = [];
   state.pricesUrl = DEFAULT_PRICES_URL; state.ltaUrl = DEFAULT_LTA_URL; state.coe = { ...DEFAULT_COE };
   syncModalInputs(); renderCoeBar(); recomputeMatches(); renderAll();
 }
@@ -713,11 +934,8 @@ function findBestMatch(item, models) {
     const isExact = Boolean(m.is_trim) || (m.price_min && m.price_max && m.price_min === m.price_max);
     const val = rule.pick === "max" ? (m.price_max || m.price_min) : (m.price_min || m.price_max);
     if (!val || val < 50000) continue;
-    // Live AD always outranks Tier 2 PI, which outranks Tier 3 Benchmarks
     let score = (!isEst ? 1000 : (m.segment === "PI-SUV" ? 200 : 100))
-      + (isExact ? 60 : 20)
-      + (rule.trimRequired || []).length * 15
-      + (m.segment === "JLR-Trim" ? 25 : 0);
+      + (isExact ? 60 : 20) + (rule.trimRequired || []).length * 15 + (m.segment === "JLR-Trim" ? 25 : 0);
     cands.push({ row: m, value: val, isExact, isEst, score });
   }
   if (!cands.length) return null;
@@ -741,13 +959,9 @@ function recomputeMatches() {
       const st = match.isEst ? "estimate" : "live";
       if (st === "live") liveMatched++; else estMatched++;
       next[item.id] = {
-        price: match.value,
-        inclCoe: match.row.incl_coe !== false,
-        status: st,
+        price: match.value, inclCoe: match.row.incl_coe !== false, status: st,
         matchType: match.isEst ? "estimate" : (match.isExact ? "exact" : "range"),
-        scrapedModel: match.row.model,
-        sourceLabel: match.row.source_label || (match.isEst ? "Market Estimate" : "Sgcarmart AD"),
-        url: match.row.url
+        scrapedModel: match.row.model, sourceLabel: match.row.source_label || (match.isEst ? "Market Estimate" : "Sgcarmart AD"), url: match.row.url
       };
     } else if (item.manualPrice) {
       next[item.id] = { price: item.manualPrice, inclCoe: item.inclCoe !== false, status: "manual", matchType: "manual", scrapedModel: null, sourceLabel: "Manual Entry", url: null };
@@ -780,12 +994,10 @@ async function fetchPricesFeed(applyNow) {
     if (!data || !Array.isArray(data.models)) throw new Error("Invalid prices.json structure.");
     if (applyNow) {
       state.pricesFeed = data;
-      recomputeMatches();
-      renderPricingView();
+      recomputeMatches(); renderPricingView();
       if (state.tab === "lta") renderLtaBubbleChart();
     }
-    renderDiffPreview(data);
-    renderRawFeedTable(data);
+    renderDiffPreview(data); renderRawFeedTable(data);
     diag.className = data.models.length ? "banner ok" : "banner";
     diag.innerHTML = data.models.length
       ? `<span>Connected to <strong>prices.json</strong> (${esc(data.last_updated || "")}) &mdash; <strong>${data.models.length}</strong> entries loaded.</span>`
@@ -793,55 +1005,39 @@ async function fetchPricesFeed(applyNow) {
   } catch (err) {
     diag.className = "banner";
     diag.innerHTML = `<span>Could not fetch <code>prices.json</code>: ${esc(err.message)}.</span>`;
-    recomputeMatches();
-    renderPricingView();
+    recomputeMatches(); renderPricingView();
   }
 }
 
-/* ===================== LTA M03 LIVE SYNC & AGGREGATION ===================== */
-function indexLtaMakes(feed) {
-  ltaMakeIndex = {};
-  if (!feed || !feed.makes) return;
-  Object.keys(feed.makes).forEach(k => { ltaMakeIndex[normMake(k)] = k; });
-}
+/* ===================== LTA M03 LIVE SYNC ===================== */
+function indexLtaMakes(feed) { ltaMakeIndex = {}; if (!feed || !feed.makes) return; Object.keys(feed.makes).forEach(k => { ltaMakeIndex[normMake(k)] = k; }); }
 const getLtaMakeKey = (name) => ltaMakeIndex[normMake(name)] || null;
 const emptyBucket = () => ({ t:0, amd:0, pi:0, suv:0, cpe:0, sdn:0, mpv:0, hb:0, other_body:0, ev:0, phev:0, hev:0, ice:0, other_fuel:0 });
 function addBucket(t, s) { if (!s) return; for (const k of Object.keys(t)) t[k] += (s[k] || 0); }
-
-function getAvailableYears(feed) {
-  if (!feed || !Array.isArray(feed.months)) return ["2026"];
-  const yrs = Array.from(new Set(feed.months.map(m => m.slice(0, 4)))).sort().reverse();
-  return yrs.length ? yrs : ["2026"];
-}
-
+function getAvailableYears(feed) { if (!feed || !Array.isArray(feed.months)) return ["2026"]; const yrs = Array.from(new Set(feed.months.map(m => m.slice(0,4)))).sort().reverse(); return yrs.length ? yrs : ["2026"]; }
 function getMonthsForPeriod(feed, year, period) {
   const yrM = ((feed && feed.months) || []).filter(m => m.startsWith(year + "-"));
   if (period === "YTD") return yrM;
-  const qMap = { Q1:["01","02","03"], Q2:["04","05","06"], Q3:["07","08","09"], Q4:["10","11","12"] };
-  const set = new Set(qMap[period] || []);
-  return yrM.filter(m => set.has(m.slice(5, 7)));
+  const set = new Set({ Q1:["01","02","03"], Q2:["04","05","06"], Q3:["07","08","09"], Q4:["10","11","12"] }[period] || []);
+  return yrM.filter(m => set.has(m.slice(5,7)));
 }
-
 function getPrevYearSameMonths(feed, monthsArr) {
   if (!feed || !feed.months || !monthsArr.length) return [];
   const avail = new Set(feed.months);
-  return monthsArr.map(m => `${parseInt(m.slice(0,4),10) - 1}-${m.slice(5,7)}`).filter(m => avail.has(m));
+  return monthsArr.map(m => `${parseInt(m.slice(0,4),10)-1}-${m.slice(5,7)}`).filter(m => avail.has(m));
 }
-
 function sumMakeMonths(feed, makeKey, monthsArr) {
   const b = emptyBucket(), mm = feed && feed.makes ? feed.makes[makeKey] : null;
   if (!mm || !monthsArr.length) return b;
   for (const m of monthsArr) addBucket(b, mm[m]);
   return b;
 }
-
 function formatMonthSpan(arr) {
   if (!arr.length) return "No data";
   const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const m1 = names[parseInt(arr[0].slice(5,7),10)-1], m2 = names[parseInt(arr[arr.length-1].slice(5,7),10)-1], yr = arr[0].slice(0,4);
   return arr.length === 1 ? `${m1} ${yr}` : `${m1}–${m2} ${yr}`;
 }
-
 function inCohort(makeKey, cohort) {
   const n = normMake(makeKey);
   return cohort === "ALL" ? true : (cohort === "ULTRA" ? ULTRA_COHORT.has(n) : LUXURY_COHORT.has(n));
@@ -853,8 +1049,7 @@ async function syncLtaFeed(manual) {
   try {
     const data = await fetchJsonWithFallback(state.ltaUrl, "./lta_m03.json");
     if (!data || !data.makes || !Array.isArray(data.months)) throw new Error("Invalid lta_m03.json schema.");
-    state.ltaFeed = data; state.ltaIsLive = true;
-    indexLtaMakes(data);
+    state.ltaFeed = data; state.ltaIsLive = true; indexLtaMakes(data);
     const years = getAvailableYears(data);
     if (!years.includes(state.ltaYear)) state.ltaYear = years[0];
     populateYearSelect(years); populateTrendMakeSelect();
@@ -872,15 +1067,13 @@ async function syncLtaFeed(manual) {
     banner.className = "banner";
     banner.innerHTML = `<span>Could not load live <code>lta_m03.json</code> (${esc(err.message)}). Showing Land Rover Jan–Nov 2026 fallback (106 units) only.</span>`;
   }
-  renderPricingView();
-  renderLtaView();
+  renderPricingView(); renderLtaView();
 }
 
 function populateYearSelect(years) {
   const sel = document.getElementById("ltaYearSelect");
   if (sel) sel.innerHTML = years.map(y => `<option value="${esc(y)}" ${y === state.ltaYear ? "selected" : ""}>${esc(y)}</option>`).join("");
 }
-
 function populateTrendMakeSelect() {
   const sel = document.getElementById("trendMakeSelect");
   if (!sel || !state.ltaFeed) return;
@@ -923,47 +1116,40 @@ async function syncCOE() {
 }
 
 function renderDeltaSpan(id, d) {
-  const el = document.getElementById(id);
-  if (!el) return;
+  const el = document.getElementById(id); if (!el) return;
   if (!d) { el.className = "delta-flat"; el.textContent = "—"; return; }
   el.className = d < 0 ? "delta-down" : "delta-up";
   el.innerHTML = `${d < 0 ? "&#x25bc;" : "&#x25b2;"}${Math.abs(d).toLocaleString("en-SG")}`;
 }
-
 function renderCoeBar() {
   document.getElementById("coeRoundLabel").textContent = state.coe.label;
   document.getElementById("coeCatA").textContent = fmtSgd(state.coe.catA);
   document.getElementById("coeCatB").textContent = fmtSgd(state.coe.catB);
   document.getElementById("coeCatE").textContent = fmtSgd(state.coe.catE);
-  renderDeltaSpan("coeDeltaA", state.coe.deltaA);
-  renderDeltaSpan("coeDeltaB", state.coe.deltaB);
-  renderDeltaSpan("coeDeltaE", state.coe.deltaE);
+  renderDeltaSpan("coeDeltaA", state.coe.deltaA); renderDeltaSpan("coeDeltaB", state.coe.deltaB); renderDeltaSpan("coeDeltaE", state.coe.deltaE);
 }
 
-/* ===================== UI NAVIGATION ===================== */
+/* ===================== NAVIGATION ===================== */
 function switchTab(t) {
   state.tab = t;
   document.getElementById("tabBtnPricing").classList.toggle("active", t === "pricing");
   document.getElementById("tabBtnLta").classList.toggle("active", t === "lta");
+  document.getElementById("tabBtnIntel").classList.toggle("active", t === "intel");
   document.getElementById("viewPricing").classList.toggle("hidden", t !== "pricing");
   document.getElementById("viewLta").classList.toggle("hidden", t !== "lta");
+  document.getElementById("viewIntel").classList.toggle("hidden", t !== "intel");
   if (t === "lta") renderLtaView();
+  if (t === "intel") renderIntelView();
 }
 function setBasis(b) {
   state.basis = b;
   document.getElementById("basisOtr").classList.toggle("active", b === "otr");
   document.getElementById("basisListed").classList.toggle("active", b === "listed");
-  renderPricingView();
-  if (state.tab === "lta") renderLtaBubbleChart();
+  renderPricingView(); if (state.tab === "lta") renderLtaBubbleChart();
 }
 function toggleEstimates(scope) {
-  if (scope === "pricing") {
-    state.showEstimatesPricing = document.getElementById("chkShowEstPricing").checked;
-    renderPricingView();
-  } else {
-    state.showEstimatesBubble = document.getElementById("chkBubbleEst").checked;
-    renderLtaBubbleChart();
-  }
+  if (scope === "pricing") { state.showEstimatesPricing = document.getElementById("chkShowEstPricing").checked; renderPricingView(); }
+  else { state.showEstimatesBubble = document.getElementById("chkBubbleEst").checked; renderLtaBubbleChart(); }
 }
 function setLtaPeriod(p) {
   state.ltaPeriod = p;
@@ -993,27 +1179,27 @@ function setBubbleSize(mode) {
   document.getElementById("bubbleSizeSuv").classList.toggle("active", mode === "suvVol");
   document.getElementById("bubbleSizePct").classList.toggle("active", mode === "suvPct");
   const sub = document.getElementById("bubbleSub");
-  if (mode === "value") sub.innerHTML = "Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol)";
-  else if (mode === "suvVol") sub.innerHTML = "Bubble area scales with actual SUV registration volume";
-  else sub.innerHTML = "Bubble size scales with each brand's internal SUV % mix";
+  sub.innerHTML = mode === "value" ? "Bubble area scales with Est. Market Value (Avg OTR &times; LTA Vol)" : (mode === "suvVol" ? "Bubble area scales with actual SUV registration volume" : "Bubble size scales with each brand's internal SUV % mix");
   renderLtaBubbleChart();
 }
 function sortLta(col) {
-  state.ltaSort = state.ltaSort.col === col
-    ? { col, dir: state.ltaSort.dir === "desc" ? "asc" : "desc" }
-    : { col, dir: col === "make" ? "asc" : "desc" };
+  state.ltaSort = state.ltaSort.col === col ? { col, dir: state.ltaSort.dir === "desc" ? "asc" : "desc" } : { col, dir: col === "make" ? "asc" : "desc" };
   renderLtaTable();
 }
-function renderAll() { renderCoeBar(); renderPricingView(); renderLtaView(); }
+function setIntelFilter(key, val) {
+  state.intelFilter[key] = val;
+  if (key === "year") document.querySelectorAll("#intelYearGroup button").forEach(b => b.classList.toggle("active", b.dataset.y === val));
+  renderIntelView();
+}
+function renderAll() { renderCoeBar(); renderPricingView(); renderLtaView(); renderIntelView(); }
 
-/* ===================== PRICING VIEW ===================== */
+/* ===================== TAB 1: PRICING STUDIO ===================== */
 function getMakePeriodVol(makeName) {
   if (!state.ltaFeed) return null;
   const key = getLtaMakeKey(makeName);
   if (!key) return null;
   return sumMakeMonths(state.ltaFeed, key, getMonthsForPeriod(state.ltaFeed, state.ltaYear, state.ltaPeriod)).t;
 }
-
 function statusBadgeHtml(rp, allowEst = true) {
   if (rp.status === "live") return `<span class="tag tag-live">LIVE</span>`;
   if (rp.status === "manual") return `<span class="tag tag-manual">MANUAL</span>`;
@@ -1065,7 +1251,7 @@ function renderPricingView() {
       <div class="hero-meta" style="display:flex; justify-content:flex-end; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;">
         ${statusBadgeHtml(arp, allowEst)}
         <span class="tag ${ptTagClass(anchor.pt)}">${esc(anchor.pt)}</span>
-        <input type="number" class="inline-price-input" value="${(arp.price != null && (allowEst || arp.status !== "estimate")) ? Math.round(arp.price) : ""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}', this.value, ${arp.inclCoe !== false})" title="Override anchor price manually (clear to revert)" />
+        <input type="number" class="inline-price-input" value="${(arp.price != null && (allowEst || arp.status !== "estimate")) ? Math.round(arp.price) : ""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}', this.value, ${arp.inclCoe !== false})" />
         ${state.manualEdits[anchor.id] ? `<button class="btn-sm" onclick="clearManualEdit('${esc(anchor.id)}')">Revert</button>` : ""}
         ${anchorVol != null ? `<span class="pill" style="padding:2px 8px; font-size:11px;">LTA ${esc(anchor.make)} ${state.ltaPeriod} ${state.ltaYear}: <strong>${fmtInt(anchorVol)}</strong></span>` : ""}
       </div>
@@ -1086,29 +1272,26 @@ function renderPricingView() {
   const maxP = Math.max(1, ...pricedRows.map(r => r.val));
   document.getElementById("priceLadder").innerHTML = pricedRows.length ? pricedRows.map(r => {
     const pct = Math.max(6, Math.round((r.val / maxP) * 100));
-    const hasDiff = !r.isAnchor && anchorVal != null;
-    const diff = hasDiff ? r.val - anchorVal : 0;
+    const hasDiff = !r.isAnchor && anchorVal != null, diff = hasDiff ? r.val - anchorVal : 0;
     const diffTxt = r.isAnchor ? "ANCHOR" : (hasDiff ? `${diff >= 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}` : "—");
     const diffCls = r.isAnchor ? "color:var(--gold-bright)" : (hasDiff ? (diff > 0 ? "color:#34d399" : "color:#fb7185") : "color:var(--muted)");
     const barCls = r.isAnchor ? "anchor" : (r.rp.status === "manual" ? "rival-manual" : (r.rp.status === "estimate" ? "rival-est" : "rival-live"));
-    const barTxt = r.rp.status === "estimate" ? "EST" : r.rp.status.toUpperCase();
     return `
       <div class="ladder-row">
         <div>
           <div class="ladder-name" title="${esc(r.name)}">${esc(r.name)}</div>
           <div class="ladder-sub">${esc(r.pt)} &middot; ${r.rp.status === "estimate" ? esc(r.rp.sourceLabel || "Estimate") : (r.rp.inclCoe === false && state.basis === "otr" ? "w/o COE + Cat B" : (r.rp.inclCoe === false ? "w/o COE" : "incl. COE"))}</div>
         </div>
-        <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%;">${pct >= 24 ? esc(barTxt) : ""}</div></div>
+        <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%;">${pct >= 24 ? esc(r.rp.status === "estimate" ? "EST" : r.rp.status.toUpperCase()) : ""}</div></div>
         <div class="ladder-val"><div>${fmtSgd(r.val)}</div><div class="ladder-delta" style="${diffCls}">${diffTxt}</div></div>
       </div>`;
-  }).join("") : `<div class="mini-note" style="padding:12px 0;">No priced models in this shortlist. Enable POA Estimates, sync <code>prices.json</code>, or enter manual prices below.</div>`;
+  }).join("") : `<div class="mini-note" style="padding:12px 0;">No priced models in this shortlist. Enable Estimates, sync <code>prices.json</code>, or enter manual prices below.</div>`;
 
   document.getElementById("matrixCount").textContent = `${rivalObjs.length} rivals shown`;
   document.getElementById("competitorTableBody").innerHTML = rivalObjs.map(r => {
     const rp = resolvedPrices[r.id] || { price: null, status: "poa", inclCoe: r.inclCoe };
     const val = effectivePrice(rp, allowEst);
-    const hasDiff = val != null && anchorVal != null;
-    const diff = hasDiff ? val - anchorVal : null;
+    const hasDiff = val != null && anchorVal != null, diff = hasDiff ? val - anchorVal : null;
     const diffPct = hasDiff && anchorVal ? ((diff / anchorVal) * 100).toFixed(1) : null;
     const vol = getMakePeriodVol(r.make);
     const subText = (rp.status === "estimate" && allowEst)
@@ -1140,8 +1323,7 @@ function selectAnchor(id) { state.activeAnchorId = id; renderPricingView(); }
 function editItemPrice(id, valStr, inclCoe) {
   const trimmed = String(valStr || "").trim();
   if (!trimmed) { clearManualEdit(id); return; }
-  const n = parseInt(trimmed, 10);
-  if (!n || n < 50000) return;
+  const n = parseInt(trimmed, 10); if (!n || n < 50000) return;
   state.manualEdits[id] = { price: n, inclCoe };
   saveSettings(); recomputeMatches(); renderPricingView();
   if (state.tab === "lta") renderLtaBubbleChart();
@@ -1152,34 +1334,26 @@ function clearManualEdit(id) {
   if (state.tab === "lta") renderLtaBubbleChart();
 }
 function removeRivalFromAnchor(anchorId, rivalId) {
-  const anchor = DEFAULT_ANCHORS.find(a => a.id === anchorId);
-  if (!anchor) return;
+  const anchor = DEFAULT_ANCHORS.find(a => a.id === anchorId); if (!anchor) return;
   state.anchorRivalLinks[anchorId] = [...getAnchorRivalIds(anchor)].filter(id => id !== rivalId);
   saveSettings(); renderPricingView();
 }
 
-/* ===================== LTA M03 VIEW ===================== */
+/* ===================== TAB 2: LTA VOLUME (M03) ===================== */
 function getCohortRows() {
   const feed = state.ltaFeed;
   if (!feed) return { rows: [], months: [], prevMonths: [], sgTotal: 0, sgPrev: 0 };
   const months = getMonthsForPeriod(feed, state.ltaYear, state.ltaPeriod);
   const prevMonths = getPrevYearSameMonths(feed, months);
-  const q1M = getMonthsForPeriod(feed, state.ltaYear, "Q1");
-  const q2M = getMonthsForPeriod(feed, state.ltaYear, "Q2");
-  const q3M = getMonthsForPeriod(feed, state.ltaYear, "Q3");
-  const q4M = getMonthsForPeriod(feed, state.ltaYear, "Q4");
+  const q1M = getMonthsForPeriod(feed, state.ltaYear, "Q1"), q2M = getMonthsForPeriod(feed, state.ltaYear, "Q2");
+  const q3M = getMonthsForPeriod(feed, state.ltaYear, "Q3"), q4M = getMonthsForPeriod(feed, state.ltaYear, "Q4");
 
-  let sgTotal = 0, sgPrev = 0;
-  const rows = [];
+  let sgTotal = 0, sgPrev = 0; const rows = [];
   for (const makeKey of Object.keys(feed.makes)) {
-    const cur = sumMakeMonths(feed, makeKey, months);
-    const prev = sumMakeMonths(feed, makeKey, prevMonths);
+    const cur = sumMakeMonths(feed, makeKey, months), prev = sumMakeMonths(feed, makeKey, prevMonths);
     sgTotal += cur.t; sgPrev += prev.t;
     if (!inCohort(makeKey, state.ltaCohort)) continue;
-
-    // Strictly BEV + PHEV counted as Electrified; MHEV/HEV grouped under ICE
-    const elecUnits = cur.ev + cur.phev;
-    const iceTotal = cur.ice + cur.hev;
+    const elecUnits = cur.ev + cur.phev, iceTotal = cur.ice + cur.hev;
     rows.push({
       make: makeKey, vol: cur.t, prevVol: prev.t,
       yoy: prev.t > 0 ? ((cur.t - prev.t) / prev.t) * 100 : null,
@@ -1210,47 +1384,24 @@ function renderLtaView() {
   const lrElecPct = lrCur.t > 0 ? ((lrCur.ev + lrCur.phev) / lrCur.t) * 100 : 0;
   const lrSuvPct = lrCur.t > 0 ? (lrCur.suv / lrCur.t) * 100 : 0;
 
-  const cohortVol = rows.reduce((s, r) => s + r.vol, 0);
-  const cohortPrev = rows.reduce((s, r) => s + r.prevVol, 0);
+  const cohortVol = rows.reduce((s, r) => s + r.vol, 0), cohortPrev = rows.reduce((s, r) => s + r.prevVol, 0);
   const cohortYoy = cohortPrev > 0 ? ((cohortVol - cohortPrev) / cohortPrev) * 100 : null;
-  const cohortElec = rows.reduce((s, r) => s + r.elecUnits, 0);
-  const cohortElecPct = cohortVol > 0 ? (cohortElec / cohortVol) * 100 : 0;
+  const cohortElecPct = cohortVol > 0 ? (rows.reduce((s, r) => s + r.elecUnits, 0) / cohortVol) * 100 : 0;
   const sgYoy = sgPrev > 0 ? ((sgTotal - sgPrev) / sgPrev) * 100 : null;
   const lrShare = cohortVol > 0 ? ((lrCur.t / cohortVol) * 100).toFixed(2) : "0.00";
   const yoyBadge = (v) => v == null ? `<span class="delta-flat">YoY N/A</span>` : `<span class="${v >= 0 ? "delta-down" : "delta-up"}">${v >= 0 ? "&#x25b2;" : "&#x25bc;"}${Math.abs(v).toFixed(1)}% YoY</span>`;
 
   document.getElementById("ltaKpis").innerHTML = `
-    <div class="kpi-card">
-      <div class="kpi-label">Land Rover (${esc(state.ltaPeriod)} ${esc(state.ltaYear)})</div>
-      <div class="kpi-val gold">${fmtInt(lrCur.t)}</div>
-      <div class="kpi-foot">${yoyBadge(lrYoy)} &middot; ${lrSuvPct.toFixed(0)}% SUV &middot; ${lrCur.amd} AMD / ${lrCur.pi} PI</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Selected Cohort Volume</div>
-      <div class="kpi-val">${fmtInt(cohortVol)}</div>
-      <div class="kpi-foot">${yoyBadge(cohortYoy)} &middot; LR share: <strong>${lrShare}%</strong></div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Total SG Registrations</div>
-      <div class="kpi-val">${fmtInt(sgTotal)}</div>
-      <div class="kpi-foot">${yoyBadge(sgYoy)} &middot; ${esc(spanLabel)}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Electrified Share (BEV + PHEV)</div>
-      <div class="kpi-val" style="color:var(--teal);">${lrElecPct.toFixed(1)}%</div>
-      <div class="kpi-foot">Land Rover (${lrCur.ev + lrCur.phev}/${lrCur.t}) vs. <strong>${cohortElecPct.toFixed(1)}%</strong> cohort</div>
-    </div>`;
+    <div class="kpi-card"><div class="kpi-label">Land Rover (${esc(state.ltaPeriod)} ${esc(state.ltaYear)})</div><div class="kpi-val gold">${fmtInt(lrCur.t)}</div><div class="kpi-foot">${yoyBadge(lrYoy)} &middot; ${lrSuvPct.toFixed(0)}% SUV &middot; ${lrCur.amd} AMD / ${lrCur.pi} PI</div></div>
+    <div class="kpi-card"><div class="kpi-label">Selected Cohort Volume</div><div class="kpi-val">${fmtInt(cohortVol)}</div><div class="kpi-foot">${yoyBadge(cohortYoy)} &middot; LR share: <strong>${lrShare}%</strong></div></div>
+    <div class="kpi-card"><div class="kpi-label">Total SG Registrations</div><div class="kpi-val">${fmtInt(sgTotal)}</div><div class="kpi-foot">${yoyBadge(sgYoy)} &middot; ${esc(spanLabel)}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Electrified Share (BEV + PHEV)</div><div class="kpi-val" style="color:var(--teal);">${lrElecPct.toFixed(1)}%</div><div class="kpi-foot">Land Rover (${lrCur.ev + lrCur.phev}/${lrCur.t}) vs. <strong>${cohortElecPct.toFixed(1)}%</strong> cohort</div></div>`;
 
-  renderLtaTrendChart();
-  renderLtaBubbleChart(rows);
-  renderAmdPiChart(rows);
-  renderPowertrainChart(rows);
-  renderLtaTable(rows);
+  renderLtaTrendChart(); renderLtaBubbleChart(rows); renderAmdPiChart(rows); renderPowertrainChart(rows); renderLtaTable(rows);
 }
 
 function renderLtaTrendChart() {
-  const feed = state.ltaFeed;
-  if (!feed) return;
+  const feed = state.ltaFeed; if (!feed) return;
   const sel = document.getElementById("trendMakeSelect");
   if (sel && sel.value) state.ltaTrendMake = sel.value;
   const makeKey = state.ltaTrendMake, curYr = state.ltaYear, prevYr = String(parseInt(curYr, 10) - 1);
@@ -1264,8 +1415,7 @@ function renderLtaTrendChart() {
     for (const q of ["Q1","Q2","Q3","Q4"]) {
       const mC = getMonthsForPeriod(feed, curYr, q), mP = hasPrev ? getPrevYearSameMonths(feed, mC) : [];
       labels.push(mC.length && mC.length < 3 ? `${q}*` : q);
-      curVals.push(sumMakeMonths(feed, makeKey, mC).t);
-      prevVals.push(sumMakeMonths(feed, makeKey, mP).t);
+      curVals.push(sumMakeMonths(feed, makeKey, mC).t); prevVals.push(sumMakeMonths(feed, makeKey, mP).t);
     }
   } else {
     const mNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -1277,19 +1427,17 @@ function renderLtaTrendChart() {
     }
   }
 
-  const maxV = Math.max(1, ...curVals, ...prevVals);
-  const W = 560, H = 250, padL = 38, padR = 12, padT = 20, padB = 34;
+  const maxV = Math.max(1, ...curVals, ...prevVals), W = 560, H = 250, padL = 38, padR = 12, padT = 20, padB = 34;
   const innerW = W - padL - padR, innerH = H - padT - padB, slotW = innerW / labels.length;
   const barW = hasPrev ? Math.min(24, slotW * 0.34) : Math.min(34, slotW * 0.52);
 
   let grid = "", bars = "";
   for (let i = 0; i <= 4; i++) {
-    const y = padT + (innerH * i) / 4, val = Math.round(maxV * (1 - i / 4));
-    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1f293a" /><text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#7c8ca3" font-size="10">${val}</text>`;
+    const y = padT + (innerH * i) / 4;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1f293a" /><text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#7c8ca3" font-size="10">${Math.round(maxV * (1 - i / 4))}</text>`;
   }
   labels.forEach((lbl, idx) => {
-    const cx = padL + slotW * idx + slotW / 2;
-    const hC = (curVals[idx] / maxV) * innerH, yC = padT + innerH - hC;
+    const cx = padL + slotW * idx + slotW / 2, hC = (curVals[idx] / maxV) * innerH, yC = padT + innerH - hC;
     if (hasPrev) {
       const hP = (prevVals[idx] / maxV) * innerH, yP = padT + innerH - hP;
       bars += `<rect x="${cx - barW - 2}" y="${yP}" width="${barW}" height="${Math.max(0, hP)}" rx="3" fill="#475569"><title>${lbl} ${prevYr}: ${prevVals[idx]}</title></rect>`;
@@ -1313,10 +1461,8 @@ function getAvgPriceByMake(allowEst) {
   const buckets = {};
   const add = (make, rp) => {
     if (!rp) return;
-    const valid = rp.status === "live" || rp.status === "manual" || (allowEst && rp.status === "estimate");
-    if (!valid) return;
-    const val = effectivePrice(rp, allowEst);
-    if (!val || val < 100000) return;
+    if (!(rp.status === "live" || rp.status === "manual" || (allowEst && rp.status === "estimate"))) return;
+    const val = effectivePrice(rp, allowEst); if (!val || val < 100000) return;
     const nm = normMake(make);
     if (!buckets[nm]) buckets[nm] = { vals: [], hasEst: false };
     buckets[nm].vals.push(val);
@@ -1325,286 +1471,22 @@ function getAvgPriceByMake(allowEst) {
   DEFAULT_ANCHORS.forEach(a => add(a.make, resolvedPrices[a.id]));
   Object.values(getAllRivals()).forEach(r => add(r.make, resolvedPrices[r.id]));
   const avgs = {};
-  Object.keys(buckets).forEach(nm => {
-    const b = buckets[nm];
-    avgs[nm] = { avg: b.vals.reduce((s, v) => s + v, 0) / b.vals.length, hasEst: b.hasEst };
-  });
+  Object.keys(buckets).forEach(nm => { const b = buckets[nm]; avgs[nm] = { avg: b.vals.reduce((s,v)=>s+v,0)/b.vals.length, hasEst: b.hasEst }; });
   return avgs;
 }
 
 function renderLtaBubbleChart(cachedRows) {
   const rows = cachedRows || getCohortRows().rows;
   const priceMap = getAvgPriceByMake(state.showEstimatesBubble);
-  const points = rows
-    .filter(r => r.vol > 0 && priceMap[normMake(r.make)])
-    .map(r => {
-      const pm = priceMap[normMake(r.make)];
-      return { make: r.make, nm: normMake(r.make), x: pm.avg, hasEst: pm.hasEst, y: r.vol, suv: r.suv, suvPct: r.suvPct, estVal: pm.avg * r.vol };
-    });
+  const points = rows.filter(r => r.vol > 0 && priceMap[normMake(r.make)]).map(r => {
+    const pm = priceMap[normMake(r.make)];
+    return { make: r.make, nm: normMake(r.make), x: pm.avg, hasEst: pm.hasEst, y: r.vol, suv: r.suv, suvPct: r.suvPct, estVal: pm.avg * r.vol };
+  });
 
   const wrap = document.getElementById("bubbleSvgWrap");
-  if (!points.length) {
-    wrap.innerHTML = `<div class="mini-note" style="padding:30px; text-align:center;">Sync <code>prices.json</code> or enable Estimates to plot OTR Price vs. LTA Volume.</div>`;
-    return;
-  }
+  if (!points.length) { wrap.innerHTML = `<div class="mini-note" style="padding:30px; text-align:center;">Sync <code>prices.json</code> or enable Estimates to plot OTR Price vs. LTA Volume.</div>`; return; }
 
-  const maxEstVal = Math.max(1, ...points.map(p => p.estVal));
-  const maxSuvVol = Math.max(1, ...points.map(p => p.suv));
+  const maxEstVal = Math.max(1, ...points.map(p => p.estVal)), maxSuvVol = Math.max(1, ...points.map(p => p.suv));
   points.forEach(p => {
     if (state.ltaBubbleSize === "value") p.r = 5 + Math.sqrt(p.estVal / maxEstVal) * 20;
-    else if (state.ltaBubbleSize === "suvVol") p.r = p.suv > 0 ? 5 + Math.sqrt(p.suv / maxSuvVol) * 20 : 4;
-    else p.r = 5 + (p.suvPct / 100) * 14;
-  });
-  points.sort((a, b) => b.r - a.r);
-
-  const W = 560, H = 260, padL = 48, padR = 26, padT = 22, padB = 34;
-  const innerW = W - padL - padR, innerH = H - padT - padB;
-  const minXRaw = Math.min(...points.map(p => p.x)), maxXRaw = Math.max(...points.map(p => p.x));
-  const spanX = Math.max(150000, maxXRaw - minXRaw);
-  const minX = Math.max(0, minXRaw - spanX * 0.12), maxX = maxXRaw + spanX * 0.12;
-  const useLog = state.ltaBubbleScale === "log";
-  const txY = (v) => useLog ? Math.log10(Math.max(1, v)) : v;
-  const maxY = Math.max(useLog ? 1 : 10, ...points.map(p => txY(p.y))) * (useLog ? 1.08 : 1.16);
-  const sx = (x) => padL + ((x - minX) / Math.max(1, maxX - minX)) * innerW;
-  const sy = (y) => padT + innerH - (txY(y) / Math.max(0.1, maxY)) * innerH;
-
-  let grid = "";
-  for (let i = 0; i <= 4; i++) {
-    const gy = padT + (innerH * i) / 4, rawV = maxY * (1 - i / 4);
-    const lbl = useLog ? Math.round(Math.pow(10, rawV)).toLocaleString() : Math.round(rawV).toLocaleString();
-    grid += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#1f293a" /><text x="${padL - 6}" y="${gy + 4}" text-anchor="end" fill="#7c8ca3" font-size="9.5">${lbl}</text>`;
-  }
-  for (let i = 0; i <= 4; i++) {
-    const gx = padL + (innerW * i) / 4, px = minX + ((maxX - minX) * i) / 4;
-    grid += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#1a2231" /><text x="${gx}" y="${H - 12}" text-anchor="middle" fill="#7c8ca3" font-size="9.5">$${Math.round(px / 1000)}k</text>`;
-  }
-
-  const circles = points.map(p => {
-    const cx = sx(p.x), cy = sy(p.y);
-    const isJlr = p.nm === "LANDROVER" || p.nm === "JAGUAR";
-    const fill = isJlr ? "#eccb5c" : (ULTRA_COHORT.has(p.nm) ? "#a78bfa" : "#38bdf8");
-    const isSel = p.make === state.ltaTrendMake;
-    const shortLbl = p.make.replace("MERCEDES BENZ","MB").replace("ASTON MARTIN","ASTON").replace("LAMBORGHINI","LAMBO").replace("ROLLS ROYCE","R-R");
-    const valM = (p.estVal / 1e6).toFixed(1);
-    const dash = p.hasEst ? 'stroke-dasharray="3,2"' : "";
-    return `
-      <g style="cursor:pointer;" onclick="focusLtaMake('${esc(p.make)}')">
-        <circle cx="${cx}" cy="${cy}" r="${p.r.toFixed(1)}" fill="${fill}" fill-opacity="${isJlr ? 0.85 : 0.62}" stroke="${isSel ? "#ffffff" : fill}" stroke-width="${isSel ? 2.2 : 1.3}" ${dash}>
-          <title>${p.make}: ${p.y} units | Avg ${fmtSgd(p.x)}${p.hasEst ? " (incl. POA est.)" : ""} | Est. Value S$${valM}M | SUV: ${p.suv} (${p.suvPct.toFixed(0)}%)</title>
-        </circle>
-        <text x="${cx}" y="${cy - p.r - 3}" text-anchor="middle" fill="${isJlr ? "#fef08a" : "#cbd5e1"}" font-size="9" font-weight="${isJlr ? 700 : 500}">${esc(shortLbl)}</text>
-      </g>`;
-  }).join("");
-
-  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${circles}</svg>`;
-}
-
-function renderAmdPiChart(rows) {
-  const sorted = [...rows].filter(r => r.vol > 0).sort((a, b) => b.vol - a.vol).slice(0, 18);
-  document.getElementById("amdPiChart").innerHTML = sorted.map(r => {
-    const amdPct = (r.amd / r.vol) * 100, piPct = (r.pi / r.vol) * 100;
-    return `
-      <div class="stack-row">
-        <div class="stack-label ${normMake(r.make) === "LANDROVER" ? "is-lr" : ""}" title="${esc(r.make)}">${esc(r.make)}</div>
-        <div class="stack-track" title="AMD: ${r.amd} (${amdPct.toFixed(1)}%) | PI: ${r.pi} (${piPct.toFixed(1)}%)">
-          <div class="stack-seg" style="width:${amdPct}%; background:#22c55e;"></div>
-          <div class="stack-seg" style="width:${piPct}%; background:#f43f5e;"></div>
-        </div>
-        <div class="stack-num">${piPct > 0 ? `${piPct.toFixed(0)}% PI` : "0% PI"} &middot; ${r.vol}</div>
-      </div>`;
-  }).join("") || `<div class="mini-note">No records in this window.</div>`;
-}
-
-function renderPowertrainChart(rows) {
-  const sorted = [...rows].filter(r => r.vol > 0).sort((a, b) => b.vol - a.vol).slice(0, 18);
-  document.getElementById("powertrainChart").innerHTML = sorted.map(r => {
-    const d = Math.max(1, r.ev + r.phev + r.iceTotal);
-    const pEv = (r.ev / d) * 100, pPhev = (r.phev / d) * 100, pIce = (r.iceTotal / d) * 100;
-    return `
-      <div class="stack-row">
-        <div class="stack-label ${normMake(r.make) === "LANDROVER" ? "is-lr" : ""}" title="${esc(r.make)}">${esc(r.make)}</div>
-        <div class="stack-track" title="BEV: ${r.ev} | PHEV: ${r.phev} | ICE total: ${r.iceTotal} (MHEV/HEV: ${r.hev}, Petrol/Diesel: ${r.ice})">
-          <div class="stack-seg" style="width:${pEv}%; background:#22c55e;"></div>
-          <div class="stack-seg" style="width:${pPhev}%; background:#14b8a6;"></div>
-          <div class="stack-seg" style="width:${pIce}%; background:#f59e0b;"></div>
-        </div>
-        <div class="stack-num">${r.elecPct.toFixed(0)}% Elec</div>
-      </div>`;
-  }).join("") || `<div class="mini-note">No records in this window.</div>`;
-}
-
-function renderLtaTable(cachedRows) {
-  const rows = cachedRows || getCohortRows().rows;
-  const q = (document.getElementById("ltaSearchInput").value || "").trim().toLowerCase();
-  const filtered = rows.filter(r => !q || r.make.toLowerCase().includes(q));
-  const { col, dir } = state.ltaSort, mul = dir === "asc" ? 1 : -1;
-  filtered.sort((a, b) => col === "make" ? a.make.localeCompare(b.make) * mul : (((a[col] ?? -99999) - (b[col] ?? -99999)) * mul || b.vol - a.vol));
-
-  document.getElementById("ltaTableBody").innerHTML = filtered.map(r => {
-    const nm = normMake(r.make);
-    const cls = nm === "LANDROVER" ? "highlight-lr clickable" : (nm === "JAGUAR" ? "highlight-jag clickable" : "clickable");
-    const yoyHtml = r.yoy == null ? "—" : `<span class="${r.yoy >= 0 ? "delta-down" : "delta-up"}">${r.yoy >= 0 ? "+" : ""}${r.yoy.toFixed(1)}%</span>`;
-    return `
-      <tr class="${cls}" onclick="focusLtaMake('${esc(r.make)}')">
-        <td><strong>${esc(r.make)}</strong></td>
-        <td class="num"><strong>${fmtInt(r.vol)}</strong></td>
-        <td class="num">${yoyHtml}</td>
-        <td class="num">${fmtInt(r.q1)}</td><td class="num">${fmtInt(r.q2)}</td>
-        <td class="num">${fmtInt(r.q3)}</td><td class="num">${fmtInt(r.q4)}</td>
-        <td class="num">${fmtInt(r.amd)}</td><td class="num">${fmtInt(r.pi)}</td>
-        <td class="num">${r.piPct.toFixed(1)}%</td>
-        <td class="num">${r.suvPct.toFixed(0)}%</td>
-        <td class="num" style="color:var(--teal); font-weight:600;">${r.elecPct.toFixed(0)}%</td>
-        <td class="num" style="white-space:nowrap; font-size:11.5px; color:var(--muted);" title="MHEV/HEV: ${r.hev} | Pure Petrol/Diesel: ${r.ice}">
-          <span style="color:#86efac;">${r.ev}</span> / <span style="color:#5eead4;">${r.phev}</span> / <span style="color:#fcd34d;">${r.iceTotal}</span>
-        </td>
-      </tr>`;
-  }).join("") || `<tr><td colspan="13" style="text-align:center; padding:20px; color:var(--muted);">No matching makes found.</td></tr>`;
-}
-
-function focusLtaMake(makeKey) {
-  state.ltaTrendMake = makeKey;
-  const sel = document.getElementById("trendMakeSelect");
-  if (sel) sel.value = makeKey;
-  renderLtaTrendChart(); renderLtaBubbleChart();
-}
-
-/* ===================== MODALS & FEED EXPLORER ===================== */
-function syncModalInputs() {
-  document.getElementById("pricesUrlInput").value = state.pricesUrl;
-  document.getElementById("ltaUrlInput").value = state.ltaUrl;
-  document.getElementById("chkAutoSync").checked = state.autoSync;
-  document.getElementById("chkOverwriteManual").checked = state.overwriteManual;
-}
-function openModal(tab) {
-  syncModalInputs(); switchModalTab(tab || "live");
-  document.getElementById("syncModal").classList.add("open");
-  if (state.pricesFeed) { renderDiffPreview(state.pricesFeed); renderRawFeedTable(state.pricesFeed); }
-}
-function closeModal() { document.getElementById("syncModal").classList.remove("open"); }
-function switchModalTab(tab) {
-  document.getElementById("modalTabLive").classList.toggle("active", tab === "live");
-  document.getElementById("modalTabPaste").classList.toggle("active", tab === "paste");
-  document.getElementById("modalBodyLive").classList.toggle("hidden", tab !== "live");
-  document.getElementById("modalBodyPaste").classList.toggle("hidden", tab !== "paste");
-}
-
-function renderDiffPreview(feed) {
-  const models = (feed && feed.models) || [];
-  const rows = []; let matched = 0;
-  for (const item of [...DEFAULT_ANCHORS, ...Object.values(getAllRivals())]) {
-    const m = findBestMatch(item, models);
-    if (!m) continue;
-    matched++;
-    const prev = resolvedPrices[item.id] ? resolvedPrices[item.id].price : null;
-    const diff = prev != null ? m.value - prev : null;
-    const badge = m.isEst ? `<span class="tag tag-est">Estimate</span>` : `<span class="tag ${m.isExact ? "tag-live" : "tag-range"}">${m.isExact ? "Exact Trim" : "Model Range"}</span>`;
-    rows.push(`
-      <tr>
-        <td>${badge}</td>
-        <td><strong>${esc(item.model || item.name)}</strong><div class="mini-note">${esc(item.trim || item.make)}</div></td>
-        <td class="mini-note">${esc(m.row.model)}${m.row.source_label ? ` &middot; ${esc(m.row.source_label)}` : ""}</td>
-        <td class="num">${prev != null ? fmtSgd(prev) : "POA"} &rarr; <strong>${fmtSgd(m.value)}</strong></td>
-        <td class="num" style="color:${diff == null ? "var(--muted)" : (diff > 0 ? "#fb7185" : (diff < 0 ? "#34d399" : "var(--muted)"))}">${diff == null || diff === 0 ? "—" : `${diff > 0 ? "+" : "-"}${fmtSgd(Math.abs(diff))}`}</td>
-      </tr>`);
-  }
-  document.getElementById("diffSummary").textContent = `${matched} matched items`;
-  document.getElementById("diffPreviewBody").innerHTML = rows.join("") || `<tr><td colspan="5" style="text-align:center; padding:16px; color:var(--muted);">No matching trims found in current feed.</td></tr>`;
-}
-
-function renderRawFeedTable(feedOverride) {
-  const feed = feedOverride || state.pricesFeed;
-  const models = (feed && Array.isArray(feed.models)) ? feed.models : [];
-  const q = (document.getElementById("rawSearchInput").value || "").trim().toLowerCase();
-  const filtered = models.filter(m => !q || String(m.model || "").toLowerCase().includes(q));
-  lastFilteredRaw = filtered.slice(0, 200);
-  document.getElementById("rawFeedCount").textContent = `${filtered.length} / ${models.length} items`;
-  document.getElementById("rawFeedBody").innerHTML = lastFilteredRaw.map((m, idx) => {
-    const isEst = Boolean(m.is_estimate) || m.price_tier === "estimate";
-    return `
-    <tr>
-      <td><div style="font-weight:600;">${esc(m.model)}</div></td>
-      <td><span class="tag ${isEst ? "tag-est" : "tag-live"}">${isEst ? "EST" : "LIVE"}</span> <span class="mini-note">${esc(m.source_label || m.segment || "")}</span></td>
-      <td class="num">${fmtSgd(m.price_min)}</td><td class="num">${fmtSgd(m.price_max)}</td>
-      <td>${m.incl_coe === false ? "w/o COE" : "Incl."}</td>
-      <td class="num"><button class="btn-sm btn-gold" onclick="addFromFeedIdx(${idx})">+ Add</button></td>
-    </tr>`;
-  }).join("") || `<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--muted);">No items in prices.json.</td></tr>`;
-}
-
-function addFromFeedIdx(idx) {
-  const m = lastFilteredRaw[idx];
-  if (!m) return;
-  const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
-  const parts = String(m.model || "").split(" ");
-  const make = parts.slice(0, ["Land","Aston","Rolls"].includes(parts[0]) ? 2 : 1).join(" ");
-  const id = "custom_" + Date.now();
-  const tokens = normalizeModelText(m.model).split(" ").filter(t => t.length >= 2).slice(0, 4);
-  state.customRivals[id] = {
-    id, make, name: m.model.replace(make, "").trim() || m.model,
-    pt: /phev|plug/i.test(m.model) ? "PHEV" : (/electric|\bev\b/i.test(m.model) ? "EV" : (/hybrid|mhev/i.test(m.model) ? "MHEV" : "ICE")),
-    inclCoe: m.incl_coe !== false,
-    match: { familyTokens: tokens, familyExclude: [], trimRequired: [], trimForbidden: [], pick: "min" }
-  };
-  state.anchorRivalLinks[anchor.id] = [...new Set([...getAnchorRivalIds(anchor), id])];
-  saveSettings(); recomputeMatches(); renderPricingView();
-  alert(`Added "${m.model}" to ${anchor.model} shortlist.`);
-}
-
-function openAddRivalModal() { document.getElementById("addRivalModal").classList.add("open"); }
-function closeAddRivalModal() { document.getElementById("addRivalModal").classList.remove("open"); }
-function submitAddRival() {
-  const make = document.getElementById("addRivalMake").value.trim();
-  const name = document.getElementById("addRivalName").value.trim();
-  const pt = document.getElementById("addRivalPt").value;
-  const rawP = document.getElementById("addRivalPrice").value.trim();
-  const price = rawP ? parseInt(rawP, 10) : null;
-  const inclCoe = document.getElementById("addRivalInclCoe").checked;
-  if (!make || !name) { alert("Please enter make and model name."); return; }
-  const id = "custom_" + Date.now();
-  state.customRivals[id] = {
-    id, make, name, pt, inclCoe, manualPrice: price || null,
-    match: { familyTokens: normalizeModelText(`${make} ${name}`).split(" ").filter(t => t.length >= 2).slice(0, 3), familyExclude: [], trimRequired: [], trimForbidden: [], pick: "min" }
-  };
-  if (price) state.manualEdits[id] = { price, inclCoe };
-  const anchor = DEFAULT_ANCHORS.find(a => a.id === state.activeAnchorId) || DEFAULT_ANCHORS[0];
-  state.anchorRivalLinks[anchor.id] = [...getAnchorRivalIds(anchor), id];
-  saveSettings(); recomputeMatches(); renderPricingView(); closeAddRivalModal();
-}
-
-function applySmartPaste() {
-  const lines = (document.getElementById("pasteInput").value || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const allItems = [...DEFAULT_ANCHORS, ...Object.values(getAllRivals())];
-  let updated = 0;
-  for (const line of lines) {
-    const pm = line.match(/\$\s*([\d,]+)/);
-    if (!pm) continue;
-    const price = parseInt(pm[1].replace(/,/g, ""), 10);
-    if (price < 50000) continue;
-    const woCoe = /w\/o\s*coe|bef\.?\s*coe/i.test(line), normLine = normalizeModelText(line);
-    for (const item of allItems) {
-      const tokens = item.match ? [...item.match.familyTokens, ...(item.match.trimRequired || [])] : normalizeModelText(`${item.make} ${item.model || item.name}`).split(" ").slice(0, 2);
-      if (tokens.length && tokens.every(t => hasWord(normLine, t))) {
-        if (!(item.match && (item.match.trimForbidden || []).some(t => hasWord(normLine, t)))) {
-          state.manualEdits[item.id] = { price, inclCoe: !woCoe };
-          updated++;
-        }
-      }
-    }
-  }
-  saveSettings(); recomputeMatches(); renderPricingView();
-  if (state.tab === "lta") renderLtaBubbleChart();
-  document.getElementById("pasteStatus").textContent = `Updated ${updated} matching entries.`;
-}
-
-(function init() {
-  loadPersisted(); syncModalInputs(); renderCoeBar();
-  state.ltaFeed = OFFLINE_LTA_FALLBACK;
-  indexLtaMakes(OFFLINE_LTA_FALLBACK);
-  populateYearSelect(["2026"]); populateTrendMakeSelect();
-  recomputeMatches(); renderAll();
-  if (state.autoSync) syncAllFeeds(false);
-})();
-</script>
-</body>
-</html>
+    else if (state.ltaBubbleSize === "suvVol") p.r =
