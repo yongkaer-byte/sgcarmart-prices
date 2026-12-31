@@ -1,99 +1,44 @@
 {
-  "last_updated": "2026-12-30 13:36 SGT",
-  "count": 132,
-  "live_count": 125,
-  "estimate_count": 7,
+  "last_updated": "2026-12-31 10:38 SGT",
+  "count": 241,
+  "live_count": 228,
+  "estimate_count": 13,
   "models": [
     {
-      "model": "( 1 )",
-      "segment": "JLR-Direct",
-      "price_min": 489888,
-      "price_max": 493888,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21936/land-rover-defender-110-plug-in-hybrid/reviews"
-    },
-    {
-      "model": "( 10 )",
+      "model": "AVATR 07 Electric",
       "segment": "SUV",
-      "price_min": 178888,
-      "price_max": 178888,
+      "price_min": 266999,
+      "price_max": 289999,
       "incl_coe": true,
       "is_estimate": false,
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21996/mg-s5-ev/reviews"
+      "url": "https://www.sgcarmart.com/new-cars/info/22115/avatr-07-electric"
     },
     {
-      "model": "( 11 )",
+      "model": "AVATR 11 Electric",
       "segment": "SUV",
-      "price_min": 198888,
-      "price_max": 198888,
+      "price_min": 310999,
+      "price_max": 396999,
       "incl_coe": true,
       "is_estimate": false,
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/22100/mg-s6-ev/reviews"
+      "url": "https://www.sgcarmart.com/new-cars/info/22026/avatr-11-electric"
     },
     {
-      "model": "( 12 )",
+      "model": "Aion Hyptec HT Electric",
       "segment": "SUV",
-      "price_min": 224999,
-      "price_max": 236999,
+      "price_min": 199988,
+      "price_max": 199988,
       "incl_coe": true,
       "is_estimate": false,
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21529/kia-sorento-hybrid/reviews"
+      "url": "https://www.sgcarmart.com/new-cars/info/21974/aion-hyptec-ht-electric"
     },
     {
-      "model": "( 13 )",
-      "segment": "SUV",
-      "price_min": 234999,
-      "price_max": 234999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/22090/jaecoo-8-plug-in-hybrid/reviews"
-    },
-    {
-      "model": "( 147 )",
-      "segment": "SUV",
-      "price_min": 159999,
-      "price_max": 159999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21854/omoda-e5-electric/reviews"
-    },
-    {
-      "model": "( 15 )",
-      "segment": "SUV",
-      "price_min": 227888,
-      "price_max": 227888,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/12838/toyota-harrier-hybrid/reviews"
-    },
-    {
-      "model": "( 16 )",
-      "segment": "SUV",
-      "price_min": 224999,
-      "price_max": 224999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21899/xpeng-g6-electric/reviews"
-    },
-    {
-      "model": "( 17 )",
+      "model": "Aion V Electric",
       "segment": "SUV",
       "price_min": 176988,
       "price_max": 184988,
@@ -101,76 +46,10 @@
       "is_estimate": false,
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21973/aion-v-electric/reviews"
+      "url": "https://www.sgcarmart.com/new-cars/info/21973/aion-v-electric"
     },
     {
-      "model": "( 19 )",
-      "segment": "SUV",
-      "price_min": 192800,
-      "price_max": 198800,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/12725/nissan-kicks-e-power-hybrid/reviews"
-    },
-    {
-      "model": "( 2 )",
-      "segment": "Sports/GT",
-      "price_min": 259900,
-      "price_max": 259900,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/12901/volkswagen-golf-gti/reviews"
-    },
-    {
-      "model": "( 20 )",
-      "segment": "SUV",
-      "price_min": 204888,
-      "price_max": 231388,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21873/byd-sealion-7-electric/reviews"
-    },
-    {
-      "model": "( 21 )",
-      "segment": "SUV",
-      "price_min": 194999,
-      "price_max": 194999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21957/jaecoo-7-plug-in-hybrid/reviews"
-    },
-    {
-      "model": "( 26 )",
-      "segment": "SUV",
-      "price_min": 181888,
-      "price_max": 181888,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21508/byd-atto-3-electric/reviews"
-    },
-    {
-      "model": "( 3 )",
-      "segment": "SUV",
-      "price_min": 184999,
-      "price_max": 184999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/22101/deepal-s05-electric/reviews"
-    },
-    {
-      "model": "( 4 )",
+      "model": "Alfa Romeo Giulia",
       "segment": "Sports/GT",
       "price_min": 298888,
       "price_max": 298888,
@@ -178,117 +57,7 @@
       "is_estimate": false,
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/12258/alfa-romeo-giulia/reviews"
-    },
-    {
-      "model": "( 40 )",
-      "segment": "SUV",
-      "price_min": 166999,
-      "price_max": 166999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/22174/icaur-v23-electric/reviews"
-    },
-    {
-      "model": "( 45 )",
-      "segment": "SUV",
-      "price_min": 192999,
-      "price_max": 210999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21608/kia-niro-hybrid/reviews"
-    },
-    {
-      "model": "( 475 )",
-      "segment": "SUV",
-      "price_min": 169999,
-      "price_max": 169999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21962/jaecoo-6-electric/reviews"
-    },
-    {
-      "model": "( 5 )",
-      "segment": "Sports/GT",
-      "price_min": 206900,
-      "price_max": 206900,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21531/skoda-octavia-rs/reviews"
-    },
-    {
-      "model": "( 50 )",
-      "segment": "SUV",
-      "price_min": 154999,
-      "price_max": 154999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/22131/jaecoo-5-electric/reviews"
-    },
-    {
-      "model": "( 6 )",
-      "segment": "SUV",
-      "price_min": 188988,
-      "price_max": 188988,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/22034/proton-emas-7-electric/reviews"
-    },
-    {
-      "model": "( 7 )",
-      "segment": "SUV",
-      "price_min": 197900,
-      "price_max": 197900,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/12645/volkswagen-t-cross/reviews"
-    },
-    {
-      "model": "( 8 )",
-      "segment": "SUV",
-      "price_min": 218888,
-      "price_max": 218888,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/21656/hyundai-ioniq-5-electric/reviews"
-    },
-    {
-      "model": "( 83 )",
-      "segment": "SUV",
-      "price_min": 189999,
-      "price_max": 189999,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/22070/leapmotor-c10-electric/reviews"
-    },
-    {
-      "model": "( 9 )",
-      "segment": "SUV",
-      "price_min": 183900,
-      "price_max": 183900,
-      "incl_coe": true,
-      "is_estimate": false,
-      "price_tier": "live",
-      "source_label": "Sgcarmart AD",
-      "url": "https://www.sgcarmart.com/new-cars/info/12700/skoda-kamiq/reviews"
+      "url": "https://www.sgcarmart.com/new-cars/info/12258/alfa-romeo-giulia"
     },
     {
       "model": "Alfa Romeo Junior Elettrica Electric",
@@ -300,6 +69,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/22163/alfa-romeo-junior-elettrica-electric"
+    },
+    {
+      "model": "Alpine A110",
+      "segment": "Sports/GT",
+      "price_min": 373800,
+      "price_max": 373800,
+      "incl_coe": false,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12476/alpine-a110"
     },
     {
       "model": "Aston Martin DBX S",
@@ -324,6 +104,204 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22169/aston-martin-vantage-s"
     },
     {
+      "model": "Audi Q3 Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 314999,
+      "price_max": 324999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22111/audi-q3-mild-hybrid"
+    },
+    {
+      "model": "Audi Q3 Sportback Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 319999,
+      "price_max": 329999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22130/audi-q3-sportback-mild-hybrid"
+    },
+    {
+      "model": "Audi Q4 Sportback e-tron Electric",
+      "segment": "SUV",
+      "price_min": 357999,
+      "price_max": 357999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21876/audi-q4-sportback-e-tron-electric"
+    },
+    {
+      "model": "Audi Q4 e-tron Electric",
+      "segment": "SUV",
+      "price_min": 355999,
+      "price_max": 368999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21797/audi-q4-e-tron-electric"
+    },
+    {
+      "model": "Audi Q5 Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 396999,
+      "price_max": 433999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22009/audi-q5-mild-hybrid"
+    },
+    {
+      "model": "Audi Q5 Sportback Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 429999,
+      "price_max": 444999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22008/audi-q5-sportback-mild-hybrid"
+    },
+    {
+      "model": "Audi Q6 Sportback e-tron Electric",
+      "segment": "SUV",
+      "price_min": 421999,
+      "price_max": 449999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22112/audi-q6-sportback-e-tron-electric"
+    },
+    {
+      "model": "Audi Q6 e-tron Electric",
+      "segment": "SUV",
+      "price_min": 411999,
+      "price_max": 497999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21992/audi-q6-e-tron-electric"
+    },
+    {
+      "model": "Audi Q7",
+      "segment": "SUV",
+      "price_min": 525999,
+      "price_max": 525999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/11762/audi-q7"
+    },
+    {
+      "model": "Audi Q8 Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 551999,
+      "price_max": 551999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12380/audi-q8-mild-hybrid"
+    },
+    {
+      "model": "Audi RS 3 Sportback",
+      "segment": "Sports/GT",
+      "price_min": 485999,
+      "price_max": 485999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21480/audi-rs-3-sportback"
+    },
+    {
+      "model": "Audi RS 5 Avant Plug-in Hybrid",
+      "segment": "Sports/GT",
+      "price_min": 723999,
+      "price_max": 723999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22178/audi-rs-5-avant-plug-in-hybrid"
+    },
+    {
+      "model": "Audi RS 5 Sedan Plug-in Hybrid",
+      "segment": "Sports/GT",
+      "price_min": 713999,
+      "price_max": 713999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22176/audi-rs-5-sedan-plug-in-hybrid"
+    },
+    {
+      "model": "Audi RS Q8 Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 787999,
+      "price_max": 787999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12782/audi-rs-q8-mild-hybrid"
+    },
+    {
+      "model": "Audi S e-tron GT Electric",
+      "segment": "Sports/GT",
+      "price_min": 739999,
+      "price_max": 739999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22143/audi-s-e-tron-gt-electric"
+    },
+    {
+      "model": "Audi S3 Sportback",
+      "segment": "Sports/GT",
+      "price_min": 391999,
+      "price_max": 391999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12980/audi-s3-sportback"
+    },
+    {
+      "model": "Audi SQ5 Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 511999,
+      "price_max": 511999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22084/audi-sq5-mild-hybrid"
+    },
+    {
+      "model": "Audi SQ8",
+      "segment": "SUV",
+      "price_min": 606999,
+      "price_max": 606999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21590/audi-sq8"
+    },
+    {
       "model": "BMW 2 Series Coupe",
       "segment": "Sports/GT",
       "price_min": 319888,
@@ -344,6 +322,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/12899/bmw-4-series-convertible"
+    },
+    {
+      "model": "BMW 4 Series Coupe",
+      "segment": "Sports/GT",
+      "price_min": 361888,
+      "price_max": 361888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12720/bmw-4-series-coupe"
     },
     {
       "model": "BMW M2 Coupe",
@@ -379,6 +368,17 @@
       "url": "https://www.sgcarmart.com/new-cars/info/12953/bmw-m240i-coupe"
     },
     {
+      "model": "BMW M3 Sedan",
+      "segment": "Sports/GT",
+      "price_min": 635888,
+      "price_max": 635888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12832/bmw-m3-sedan"
+    },
+    {
       "model": "BMW M4 Convertible",
       "segment": "Sports/GT",
       "price_min": 664888,
@@ -388,6 +388,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/21689/bmw-m4-convertible"
+    },
+    {
+      "model": "BMW M4 Coupe",
+      "segment": "Sports/GT",
+      "price_min": 646888,
+      "price_max": 646888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12831/bmw-m4-coupe"
     },
     {
       "model": "BMW M5 Sedan Plug-in Hybrid",
@@ -401,6 +412,17 @@
       "url": "https://www.sgcarmart.com/new-cars/info/21925/bmw-m5-sedan-plug-in-hybrid"
     },
     {
+      "model": "BMW X1",
+      "segment": "SUV",
+      "price_min": 294888,
+      "price_max": 299888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21633/bmw-x1"
+    },
+    {
       "model": "BMW X1 M35i",
       "segment": "SUV",
       "price_min": 388888,
@@ -410,6 +432,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/21820/bmw-x1-m35i"
+    },
+    {
+      "model": "BMW X2",
+      "segment": "SUV",
+      "price_min": 304888,
+      "price_max": 304888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21799/bmw-x2"
     },
     {
       "model": "BMW X2 M35i",
@@ -489,6 +522,28 @@
       "url": "https://www.sgcarmart.com/new-cars/info/21954/bmw-x7-m60i-mild-hybrid"
     },
     {
+      "model": "BMW iX Electric",
+      "segment": "SUV",
+      "price_min": 483888,
+      "price_max": 505888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12836/bmw-ix-electric"
+    },
+    {
+      "model": "BMW iX1 Electric",
+      "segment": "SUV",
+      "price_min": 312888,
+      "price_max": 318888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21802/bmw-ix1-electric"
+    },
+    {
       "model": "BMW iX2 Electric",
       "segment": "SUV",
       "price_min": 323888,
@@ -511,6 +566,50 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22068/bmw-ix3-electric"
     },
     {
+      "model": "BYD Atto 2 Electric",
+      "segment": "SUV",
+      "price_min": 170888,
+      "price_max": 170888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22027/byd-atto-2-electric"
+    },
+    {
+      "model": "BYD Atto 3 Electric",
+      "segment": "SUV",
+      "price_min": 181888,
+      "price_max": 181888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21508/byd-atto-3-electric"
+    },
+    {
+      "model": "BYD Sealion 6 Plug-in Hybrid",
+      "segment": "SUV",
+      "price_min": 182388,
+      "price_max": 182388,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22025/byd-sealion-6-plug-in-hybrid"
+    },
+    {
+      "model": "BYD Sealion 7 Electric",
+      "segment": "SUV",
+      "price_min": 204888,
+      "price_max": 231388,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21873/byd-sealion-7-electric"
+    },
+    {
       "model": "Bentley Bentayga 4.0 V8",
       "segment": "POA-Estimate",
       "price_min": 1098000,
@@ -520,6 +619,39 @@
       "price_tier": "estimate",
       "source_label": "Sgcarmart PI Benchmark (Dec 2026)",
       "url": "https://www.sgcarmart.com/new-cars/listing/bentley"
+    },
+    {
+      "model": "CHANGAN Q05 Electric",
+      "segment": "SUV",
+      "price_min": 167999,
+      "price_max": 167999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22191/changan-q05-electric"
+    },
+    {
+      "model": "CHANGAN S05 Electric",
+      "segment": "SUV",
+      "price_min": 184999,
+      "price_max": 184999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22192/changan-s05-electric"
+    },
+    {
+      "model": "CHANGAN S07 Electric",
+      "segment": "SUV",
+      "price_min": 203999,
+      "price_max": 203999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22190/changan-s07-electric"
     },
     {
       "model": "DEEPAL NEVO Q05 Electric",
@@ -533,6 +665,28 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22189/deepal-nevo-q05-electric"
     },
     {
+      "model": "DEEPAL S05 Electric",
+      "segment": "SUV",
+      "price_min": 184999,
+      "price_max": 184999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22101/deepal-s05-electric"
+    },
+    {
+      "model": "DEEPAL S07 Electric",
+      "segment": "SUV",
+      "price_min": 203999,
+      "price_max": 203999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21984/deepal-s07-electric"
+    },
+    {
       "model": "DENZA B5 Plug-in Hybrid",
       "segment": "SUV",
       "price_min": 341888,
@@ -542,6 +696,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/22127/denza-b5-plug-in-hybrid"
+    },
+    {
+      "model": "Dongfeng Vigo Electric",
+      "segment": "SUV",
+      "price_min": 159888,
+      "price_max": 159888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22010/dongfeng-vigo-electric"
     },
     {
       "model": "Ferrari 12Cilindri",
@@ -621,6 +786,83 @@
       "url": "https://www.sgcarmart.com/new-cars/info/21643/ferrari-purosangue"
     },
     {
+      "model": "Honda CR-V",
+      "segment": "SUV",
+      "price_min": 246899,
+      "price_max": 256899,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21806/honda-cr-v"
+    },
+    {
+      "model": "Honda HR-V",
+      "segment": "SUV",
+      "price_min": 198899,
+      "price_max": 201899,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21475/honda-hr-v"
+    },
+    {
+      "model": "Honda HR-V Hybrid",
+      "segment": "SUV",
+      "price_min": 187899,
+      "price_max": 187899,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21524/honda-hr-v-hybrid"
+    },
+    {
+      "model": "Honda ZR-V Hybrid",
+      "segment": "SUV",
+      "price_min": 218899,
+      "price_max": 218899,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22119/honda-zr-v-hybrid"
+    },
+    {
+      "model": "Hongqi E-HS9 Electric",
+      "segment": "SUV",
+      "price_min": 498888,
+      "price_max": 498888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22167/hongqi-e-hs9-electric"
+    },
+    {
+      "model": "Hyundai Elexio Electric",
+      "segment": "SUV",
+      "price_min": 217999,
+      "price_max": 231999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22184/hyundai-elexio-electric"
+    },
+    {
+      "model": "Hyundai Ioniq 5 Electric",
+      "segment": "SUV",
+      "price_min": 218888,
+      "price_max": 218888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21656/hyundai-ioniq-5-electric"
+    },
+    {
       "model": "Hyundai Ioniq 5 N Electric",
       "segment": "SUV",
       "price_min": 368888,
@@ -643,6 +885,107 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22089/hyundai-ioniq-9-electric"
     },
     {
+      "model": "Hyundai Kona Hybrid",
+      "segment": "SUV",
+      "price_min": 200999,
+      "price_max": 210999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21706/hyundai-kona-hybrid"
+    },
+    {
+      "model": "Hyundai Santa Fe Turbo Hybrid",
+      "segment": "SUV",
+      "price_min": 253999,
+      "price_max": 267999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21878/hyundai-santa-fe-turbo-hybrid"
+    },
+    {
+      "model": "Hyundai Tucson Hybrid",
+      "segment": "SUV",
+      "price_min": 258999,
+      "price_max": 258999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12986/hyundai-tucson-hybrid"
+    },
+    {
+      "model": "IM 6 EV",
+      "segment": "SUV",
+      "price_min": 230888,
+      "price_max": 321888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22061/im-6-ev"
+    },
+    {
+      "model": "Jaecoo 5 Electric",
+      "segment": "SUV",
+      "price_min": 154999,
+      "price_max": 154999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22131/jaecoo-5-electric"
+    },
+    {
+      "model": "Jaecoo 6 Electric",
+      "segment": "SUV",
+      "price_min": 169999,
+      "price_max": 169999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21962/jaecoo-6-electric"
+    },
+    {
+      "model": "Jaecoo 7 Plug-in Hybrid",
+      "segment": "SUV",
+      "price_min": 194999,
+      "price_max": 194999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21957/jaecoo-7-plug-in-hybrid"
+    },
+    {
+      "model": "Jaecoo 8 Plug-in Hybrid",
+      "segment": "SUV",
+      "price_min": 234999,
+      "price_max": 234999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22090/jaecoo-8-plug-in-hybrid"
+    },
+    {
+      "model": "Jaguar F-PACE Plug-in Hybrid 2.0 R-Dynamic S",
+      "parent_model": "Jaguar F-PACE Plug-in Hybrid",
+      "is_trim": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "segment": "JLR-Trim",
+      "price_min": 389888,
+      "price_max": 389888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21969/jaguar-f-pace-plug-in-hybrid"
+    },
+    {
       "model": "Jeep Wrangler Rubicon 4-Door",
       "segment": "SUV",
       "price_min": 369888,
@@ -652,6 +995,61 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/12563/jeep-wrangler-rubicon-4-door"
+    },
+    {
+      "model": "Jeep Wrangler Sahara 4-Door",
+      "segment": "SUV",
+      "price_min": 355888,
+      "price_max": 355888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12431/jeep-wrangler-sahara-4-door"
+    },
+    {
+      "model": "Kia EV5 Electric",
+      "segment": "SUV",
+      "price_min": 198999,
+      "price_max": 218999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22011/kia-ev5-electric"
+    },
+    {
+      "model": "Kia EV9 Electric",
+      "segment": "SUV",
+      "price_min": 309999,
+      "price_max": 309999,
+      "incl_coe": false,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21810/kia-ev9-electric"
+    },
+    {
+      "model": "Kia Niro Hybrid",
+      "segment": "SUV",
+      "price_min": 192999,
+      "price_max": 210999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21608/kia-niro-hybrid"
+    },
+    {
+      "model": "Kia Sorento Hybrid",
+      "segment": "SUV",
+      "price_min": 224999,
+      "price_max": 236999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21529/kia-sorento-hybrid"
     },
     {
       "model": "Lamborghini Urus SE",
@@ -676,6 +1074,32 @@
       "price_max": 966888,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/12991/land-rover-defender-110-mild-hybrid"
+    },
+    {
+      "model": "Land Rover Defender 110 Plug-in Hybrid 2.0 Trophy Edition 1 5-Seater",
+      "parent_model": "Land Rover Defender 110 Plug-in Hybrid",
+      "is_trim": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "segment": "JLR-Trim",
+      "price_min": 493888,
+      "price_max": 493888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21936/land-rover-defender-110-plug-in-hybrid"
+    },
+    {
+      "model": "Land Rover Defender 110 Plug-in Hybrid 2.0 X-Dynamic HSE 5-Seater",
+      "parent_model": "Land Rover Defender 110 Plug-in Hybrid",
+      "is_trim": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "segment": "JLR-Trim",
+      "price_min": 489888,
+      "price_max": 489888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21936/land-rover-defender-110-plug-in-hybrid"
     },
     {
       "model": "Land Rover Defender 130 5.0 LWB X-Dynamic HSE 8-seater",
@@ -751,7 +1175,33 @@
       "is_estimate": true,
       "price_tier": "estimate",
       "source_label": "Sgcarmart Indexed Benchmark",
-      "url": "https://www.sgcarmart.com/new-cars/listing/land%20rover"
+      "url": "https://www.sgcarmart.com/new-cars/info/21708/land-rover-range-rover-plug-in-hybrid"
+    },
+    {
+      "model": "Land Rover Range Rover Sport Mild Hybrid 3.0 Dynamic HSE",
+      "parent_model": "Land Rover Range Rover Sport Mild Hybrid",
+      "is_trim": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "segment": "JLR-Trim",
+      "price_min": 657888,
+      "price_max": 657888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21674/land-rover-range-rover-sport-mild-hybrid"
+    },
+    {
+      "model": "Land Rover Range Rover Sport Mild Hybrid 3.0 S",
+      "parent_model": "Land Rover Range Rover Sport Mild Hybrid",
+      "is_trim": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "segment": "JLR-Trim",
+      "price_min": 570888,
+      "price_max": 570888,
+      "incl_coe": true,
+      "url": "https://www.sgcarmart.com/new-cars/info/21674/land-rover-range-rover-sport-mild-hybrid"
     },
     {
       "model": "Land Rover Range Rover Velar Mild Hybrid 3.0 S",
@@ -765,6 +1215,61 @@
       "price_max": 466888,
       "incl_coe": true,
       "url": "https://www.sgcarmart.com/new-cars/info/21901/land-rover-range-rover-velar-mild-hybrid"
+    },
+    {
+      "model": "Leapmotor B10 Electric",
+      "segment": "SUV",
+      "price_min": 171999,
+      "price_max": 171999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22181/leapmotor-b10-electric"
+    },
+    {
+      "model": "Leapmotor C10 Electric",
+      "segment": "SUV",
+      "price_min": 189999,
+      "price_max": 189999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22070/leapmotor-c10-electric"
+    },
+    {
+      "model": "Lexus LBX Hybrid",
+      "segment": "SUV",
+      "price_min": 259800,
+      "price_max": 264800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21811/lexus-lbx-hybrid"
+    },
+    {
+      "model": "Lexus NX 350h Hybrid",
+      "segment": "SUV",
+      "price_min": 341800,
+      "price_max": 374800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21487/lexus-nx-350h-hybrid"
+    },
+    {
+      "model": "Lexus RX 350h Hybrid",
+      "segment": "SUV",
+      "price_min": 429800,
+      "price_max": 461800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21653/lexus-rx-350h-hybrid"
     },
     {
       "model": "Lexus RX 450h+ Plug-in Hybrid",
@@ -787,6 +1292,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/21705/lexus-rx-500h-hybrid"
+    },
+    {
+      "model": "Lexus RZ Electric",
+      "segment": "SUV",
+      "price_min": 342800,
+      "price_max": 342800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21652/lexus-rz-electric"
     },
     {
       "model": "Lotus Eletre",
@@ -820,6 +1336,39 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/21512/lotus-emira"
+    },
+    {
+      "model": "MG Cyberster EV",
+      "segment": "Sports/GT",
+      "price_min": 309888,
+      "price_max": 328888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21949/mg-cyberster-ev"
+    },
+    {
+      "model": "MG S5 EV",
+      "segment": "SUV",
+      "price_min": 178888,
+      "price_max": 178888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21996/mg-s5-ev"
+    },
+    {
+      "model": "MG S6 EV",
+      "segment": "SUV",
+      "price_min": 198888,
+      "price_max": 198888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22100/mg-s6-ev"
     },
     {
       "model": "MINI Aceman Electric",
@@ -864,6 +1413,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/21965/mini-cooper-s-convertible"
+    },
+    {
+      "model": "MINI Countryman Electric",
+      "segment": "SUV",
+      "price_min": 281888,
+      "price_max": 299888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21889/mini-countryman-electric"
     },
     {
       "model": "MINI Countryman S",
@@ -954,6 +1514,17 @@
       "url": "https://www.sgcarmart.com/new-cars/info/21994/maserati-grancabrio-electric"
     },
     {
+      "model": "Maserati GranTurismo",
+      "segment": "Sports/GT",
+      "price_min": 698000,
+      "price_max": 698000,
+      "incl_coe": false,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21837/maserati-granturismo"
+    },
+    {
       "model": "Maserati GranTurismo Electric",
       "segment": "Sports/GT",
       "price_min": 861300,
@@ -987,6 +1558,17 @@
       "url": "https://www.sgcarmart.com/new-cars/info/21977/maserati-grecale-electric"
     },
     {
+      "model": "Maserati Grecale Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 304800,
+      "price_max": 348800,
+      "incl_coe": false,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21571/maserati-grecale-mild-hybrid"
+    },
+    {
       "model": "Maserati MC20",
       "segment": "Sports/GT",
       "price_min": 978000,
@@ -996,6 +1578,28 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/21509/maserati-mc20"
+    },
+    {
+      "model": "Mazda CX-5 Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 225888,
+      "price_max": 245888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21845/mazda-cx-5-mild-hybrid"
+    },
+    {
+      "model": "Mazda CX-60",
+      "segment": "SUV",
+      "price_min": 302888,
+      "price_max": 302888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21735/mazda-cx-60"
     },
     {
       "model": "Mazda CX-80 Plug-in Hybrid",
@@ -1020,6 +1624,61 @@
       "url": "https://www.sgcarmart.com/new-cars/info/21912/mercedes-benz-cle-cabriolet-mild-hybrid"
     },
     {
+      "model": "Mercedes-Benz CLE Coupe Mild Hybrid",
+      "segment": "Sports/GT",
+      "price_min": 318888,
+      "price_max": 482888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21800/mercedes-benz-cle-coupe-mild-hybrid"
+    },
+    {
+      "model": "Mercedes-Benz EQA Electric",
+      "segment": "PI-SUV",
+      "price_min": 236000,
+      "price_max": 280900,
+      "incl_coe": true,
+      "is_estimate": true,
+      "price_tier": "estimate",
+      "source_label": "Sgcarmart PI",
+      "url": "https://www.sgcarmart.com/new-cars/info/21458/mercedes-benz-eqa-electric"
+    },
+    {
+      "model": "Mercedes-Benz EQB Electric",
+      "segment": "PI-SUV",
+      "price_min": 288800,
+      "price_max": 299000,
+      "incl_coe": true,
+      "is_estimate": true,
+      "price_tier": "estimate",
+      "source_label": "Sgcarmart PI",
+      "url": "https://www.sgcarmart.com/new-cars/info/21567/mercedes-benz-eqb-electric"
+    },
+    {
+      "model": "Mercedes-Benz EQC Electric",
+      "segment": "PI-SUV",
+      "price_min": 415000,
+      "price_max": 415000,
+      "incl_coe": true,
+      "is_estimate": true,
+      "price_tier": "estimate",
+      "source_label": "Sgcarmart PI",
+      "url": "https://www.sgcarmart.com/new-cars/info/12977/mercedes-benz-eqc-electric"
+    },
+    {
+      "model": "Mercedes-Benz EQS SUV Electric",
+      "segment": "SUV",
+      "price_min": 618888,
+      "price_max": 618888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21752/mercedes-benz-eqs-suv-electric"
+    },
+    {
       "model": "Mercedes-Benz G-Class Mild Hybrid",
       "segment": "SUV",
       "price_min": 787888,
@@ -1029,6 +1688,50 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/22029/mercedes-benz-g-class-mild-hybrid"
+    },
+    {
+      "model": "Mercedes-Benz GLA Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 252888,
+      "price_max": 252888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21782/mercedes-benz-gla-mild-hybrid"
+    },
+    {
+      "model": "Mercedes-Benz GLA-Class",
+      "segment": "PI-SUV",
+      "price_min": 231800,
+      "price_max": 231800,
+      "incl_coe": true,
+      "is_estimate": true,
+      "price_tier": "estimate",
+      "source_label": "Sgcarmart PI",
+      "url": "https://www.sgcarmart.com/new-cars/info/12753/mercedes-benz-gla-class"
+    },
+    {
+      "model": "Mercedes-Benz GLA-Class Mild Hybrid",
+      "segment": "PI-SUV",
+      "price_min": 306000,
+      "price_max": 306000,
+      "incl_coe": true,
+      "is_estimate": true,
+      "price_tier": "estimate",
+      "source_label": "Sgcarmart PI",
+      "url": "https://www.sgcarmart.com/new-cars/info/22080/mercedes-benz-gla-class-mild-hybrid"
+    },
+    {
+      "model": "Mercedes-Benz GLB Electric",
+      "segment": "SUV",
+      "price_min": 306888,
+      "price_max": 316888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22126/mercedes-benz-glb-electric"
     },
     {
       "model": "Mercedes-Benz GLB Hybrid",
@@ -1042,6 +1745,39 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22188/mercedes-benz-glb-hybrid"
     },
     {
+      "model": "Mercedes-Benz GLB Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 248888,
+      "price_max": 378888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21821/mercedes-benz-glb-mild-hybrid"
+    },
+    {
+      "model": "Mercedes-Benz GLB-Class",
+      "segment": "PI-SUV",
+      "price_min": 269000,
+      "price_max": 269000,
+      "incl_coe": true,
+      "is_estimate": true,
+      "price_tier": "estimate",
+      "source_label": "Sgcarmart PI",
+      "url": "https://www.sgcarmart.com/new-cars/info/12687/mercedes-benz-glb-class"
+    },
+    {
+      "model": "Mercedes-Benz GLC Coupe Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 331888,
+      "price_max": 475888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21772/mercedes-benz-glc-coupe-mild-hybrid"
+    },
+    {
       "model": "Mercedes-Benz GLC Electric",
       "segment": "SUV",
       "price_min": 327888,
@@ -1051,6 +1787,17 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/22067/mercedes-benz-glc-electric"
+    },
+    {
+      "model": "Mercedes-Benz GLC Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 307888,
+      "price_max": 467888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21713/mercedes-benz-glc-mild-hybrid"
     },
     {
       "model": "Mercedes-Benz GLE Coupe Mild Hybrid",
@@ -1119,6 +1866,39 @@
       "url": "https://www.sgcarmart.com/new-cars/info/21557/mitsuoka-rock-star"
     },
     {
+      "model": "Nissan Kicks e-POWER Hybrid",
+      "segment": "SUV",
+      "price_min": 192800,
+      "price_max": 198800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12725/nissan-kicks-e-power-hybrid"
+    },
+    {
+      "model": "Nissan Qashqai Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 223800,
+      "price_max": 223800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12922/nissan-qashqai-mild-hybrid"
+    },
+    {
+      "model": "Nissan X-Trail e-POWER e-4ORCE Hybrid",
+      "segment": "SUV",
+      "price_min": 243800,
+      "price_max": 243800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21665/nissan-x-trail-e-power-e-4orce-hybrid"
+    },
+    {
       "model": "ORA 5 Electric",
       "segment": "SUV",
       "price_min": 177999,
@@ -1128,6 +1908,50 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/22157/ora-5-electric"
+    },
+    {
+      "model": "Omoda E5 Electric",
+      "segment": "SUV",
+      "price_min": 159999,
+      "price_max": 159999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21854/omoda-e5-electric"
+    },
+    {
+      "model": "Polestar 4 Coupe Electric",
+      "segment": "SUV",
+      "price_min": 268888,
+      "price_max": 268888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21830/polestar-4-coupe-electric"
+    },
+    {
+      "model": "Polestar 4 SUV Electric",
+      "segment": "SUV",
+      "price_min": 268888,
+      "price_max": 268888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22211/polestar-4-suv-electric"
+    },
+    {
+      "model": "Porsche 718 Cayman",
+      "segment": "Sports/GT",
+      "price_min": 774088,
+      "price_max": 774088,
+      "incl_coe": false,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/11880/porsche-718-cayman"
     },
     {
       "model": "Porsche 718 Spyder",
@@ -1339,15 +2163,26 @@
       "url": "https://www.sgcarmart.com/new-cars/info/12714/porsche-taycan-electric"
     },
     {
+      "model": "Proton e.MAS 7 Electric",
+      "segment": "SUV",
+      "price_min": 178988,
+      "price_max": 178988,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22034/proton-emas-7-electric"
+    },
+    {
       "model": "Rolls-Royce Cullinan",
-      "segment": "POA-Estimate",
+      "segment": "PI-SUV",
       "price_min": 2246000,
       "price_max": 2300500,
       "incl_coe": true,
       "is_estimate": true,
       "price_tier": "estimate",
-      "source_label": "Sgcarmart PI / Carma.sg (Dec 2026)",
-      "url": "https://www.sgcarmart.com/new-cars/listing/rolls-royce"
+      "source_label": "Sgcarmart PI",
+      "url": "https://www.sgcarmart.com/new-cars/info/12740/rolls-royce-cullinan"
     },
     {
       "model": "Seres 3 Electric",
@@ -1372,6 +2207,50 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22041/skoda-elroq-electric"
     },
     {
+      "model": "Skoda Enyaq Electric",
+      "segment": "SUV",
+      "price_min": 203900,
+      "price_max": 203900,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21870/skoda-enyaq-electric"
+    },
+    {
+      "model": "Skoda Kamiq",
+      "segment": "SUV",
+      "price_min": 183900,
+      "price_max": 183900,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12700/skoda-kamiq"
+    },
+    {
+      "model": "Skoda Kodiaq Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 187900,
+      "price_max": 197900,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21886/skoda-kodiaq-mild-hybrid"
+    },
+    {
+      "model": "Skoda Octavia RS",
+      "segment": "Sports/GT",
+      "price_min": 206900,
+      "price_max": 206900,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21531/skoda-octavia-rs"
+    },
+    {
       "model": "Skyworth K Electric",
       "segment": "SUV",
       "price_min": 182888,
@@ -1394,10 +2273,32 @@
       "url": "https://www.sgcarmart.com/new-cars/info/12883/subaru-brz"
     },
     {
+      "model": "Subaru E-Outback Electric",
+      "segment": "SUV",
+      "price_min": 213800,
+      "price_max": 213800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22138/subaru-e-outback-electric"
+    },
+    {
+      "model": "Subaru Forester e-BOXER Hybrid",
+      "segment": "SUV",
+      "price_min": 189800,
+      "price_max": 189800,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22046/subaru-forester-e-boxer-hybrid"
+    },
+    {
       "model": "Subaru Solterra XT Electric",
       "segment": "SUV",
-      "price_min": 199800,
-      "price_max": 199800,
+      "price_min": 213800,
+      "price_max": 213800,
       "incl_coe": true,
       "is_estimate": false,
       "price_tier": "live",
@@ -1407,8 +2308,8 @@
     {
       "model": "Suzuki Fronx Mild Hybrid",
       "segment": "SUV",
-      "price_min": 195888,
-      "price_max": 195888,
+      "price_min": 191888,
+      "price_max": 191888,
       "incl_coe": true,
       "is_estimate": false,
       "price_tier": "live",
@@ -1416,15 +2317,70 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22108/suzuki-fronx-mild-hybrid"
     },
     {
+      "model": "Suzuki Jimny 3-Door",
+      "segment": "SUV",
+      "price_min": 178888,
+      "price_max": 178888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12481/suzuki-jimny-3-door"
+    },
+    {
       "model": "Suzuki Jimny 5-Door",
       "segment": "SUV",
-      "price_min": 213888,
-      "price_max": 213888,
+      "price_min": 206888,
+      "price_max": 206888,
       "incl_coe": true,
       "is_estimate": false,
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/22063/suzuki-jimny-5-door"
+    },
+    {
+      "model": "Suzuki S-Cross Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 199888,
+      "price_max": 199888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21727/suzuki-s-cross-mild-hybrid"
+    },
+    {
+      "model": "Suzuki e VITARA Electric",
+      "segment": "SUV",
+      "price_min": 174888,
+      "price_max": 174888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22125/suzuki-e-vitara-electric"
+    },
+    {
+      "model": "Tesla Model Y Electric",
+      "segment": "SUV",
+      "price_min": 224999,
+      "price_max": 259999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21506/tesla-model-y-electric"
+    },
+    {
+      "model": "Toyota Corolla Cross Hybrid",
+      "segment": "SUV",
+      "price_min": 191888,
+      "price_max": 191888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21664/toyota-corolla-cross-hybrid"
     },
     {
       "model": "Toyota GR Yaris",
@@ -1438,6 +2394,39 @@
       "url": "https://www.sgcarmart.com/new-cars/info/12809/toyota-gr-yaris"
     },
     {
+      "model": "Toyota GR86",
+      "segment": "Sports/GT",
+      "price_min": 177888,
+      "price_max": 183888,
+      "incl_coe": false,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21690/toyota-gr86"
+    },
+    {
+      "model": "Toyota Harrier Hybrid",
+      "segment": "SUV",
+      "price_min": 227888,
+      "price_max": 227888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12838/toyota-harrier-hybrid"
+    },
+    {
+      "model": "Toyota RAV4 Hybrid",
+      "segment": "SUV",
+      "price_min": 216888,
+      "price_max": 216888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22093/toyota-rav4-hybrid"
+    },
+    {
       "model": "Toyota Urban Cruiser Electric",
       "segment": "SUV",
       "price_min": 192888,
@@ -1447,6 +2436,28 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/22095/toyota-urban-cruiser-electric"
+    },
+    {
+      "model": "Toyota Yaris Cross Hybrid",
+      "segment": "SUV",
+      "price_min": 198888,
+      "price_max": 198888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12810/toyota-yaris-cross-hybrid"
+    },
+    {
+      "model": "Toyota bZ4X Electric",
+      "segment": "SUV",
+      "price_min": 198888,
+      "price_max": 198888,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22094/toyota-bz4x-electric"
     },
     {
       "model": "Toyota bZ4X Touring Electric",
@@ -1460,6 +2471,17 @@
       "url": "https://www.sgcarmart.com/new-cars/info/22199/toyota-bz4x-touring-electric"
     },
     {
+      "model": "Volkswagen Golf GTI",
+      "segment": "Sports/GT",
+      "price_min": 259900,
+      "price_max": 259900,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12901/volkswagen-golf-gti"
+    },
+    {
       "model": "Volkswagen ID.4 GTX Electric",
       "segment": "SUV",
       "price_min": 241900,
@@ -1469,6 +2491,193 @@
       "price_tier": "live",
       "source_label": "Sgcarmart AD",
       "url": "https://www.sgcarmart.com/new-cars/info/21866/volkswagen-id4-gtx-electric"
+    },
+    {
+      "model": "Volkswagen T-Cross",
+      "segment": "SUV",
+      "price_min": 197900,
+      "price_max": 197900,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12645/volkswagen-t-cross"
+    },
+    {
+      "model": "Volkswagen Tiguan Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 206900,
+      "price_max": 216900,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21852/volkswagen-tiguan-mild-hybrid"
+    },
+    {
+      "model": "Volvo EC40 Electric",
+      "segment": "SUV",
+      "price_min": 310000,
+      "price_max": 310000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21892/volvo-ec40-electric"
+    },
+    {
+      "model": "Volvo EX30 Electric",
+      "segment": "SUV",
+      "price_min": 228000,
+      "price_max": 248000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21813/volvo-ex30-electric"
+    },
+    {
+      "model": "Volvo EX40 Electric",
+      "segment": "SUV",
+      "price_min": 280000,
+      "price_max": 280000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21881/volvo-ex40-electric"
+    },
+    {
+      "model": "Volvo EX90 Electric",
+      "segment": "SUV",
+      "price_min": 462000,
+      "price_max": 532000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22099/volvo-ex90-electric"
+    },
+    {
+      "model": "Volvo XC60 Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 367000,
+      "price_max": 367000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/12962/volvo-xc60-mild-hybrid"
+    },
+    {
+      "model": "Volvo XC60 Plug-in Hybrid",
+      "segment": "SUV",
+      "price_min": 362000,
+      "price_max": 362000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21625/volvo-xc60-plug-in-hybrid"
+    },
+    {
+      "model": "Volvo XC90 Mild Hybrid",
+      "segment": "SUV",
+      "price_min": 472000,
+      "price_max": 472000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21460/volvo-xc90-mild-hybrid"
+    },
+    {
+      "model": "XPENG G6 Electric",
+      "segment": "SUV",
+      "price_min": 224999,
+      "price_max": 224999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21899/xpeng-g6-electric"
+    },
+    {
+      "model": "XPENG L03 Electric",
+      "segment": "SUV",
+      "price_min": 194999,
+      "price_max": 194999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22198/xpeng-l03-electric"
+    },
+    {
+      "model": "ZEEKR 7X Electric",
+      "segment": "SUV",
+      "price_min": 269999,
+      "price_max": 305999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22040/zeekr-7x-electric"
+    },
+    {
+      "model": "ZEEKR X Electric",
+      "segment": "SUV",
+      "price_min": 199999,
+      "price_max": 199999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21900/zeekr-x-electric"
+    },
+    {
+      "model": "iCAUR V23 Electric",
+      "segment": "SUV",
+      "price_min": 166999,
+      "price_max": 166999,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22174/icaur-v23-electric"
+    },
+    {
+      "model": "smart #1 electric",
+      "segment": "SUV",
+      "price_min": 208000,
+      "price_max": 208000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21857/smart-1-electric"
+    },
+    {
+      "model": "smart #3 electric",
+      "segment": "SUV",
+      "price_min": 211000,
+      "price_max": 289000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/21919/smart-3-electric"
+    },
+    {
+      "model": "smart #5 electric",
+      "segment": "SUV",
+      "price_min": 242000,
+      "price_max": 279000,
+      "incl_coe": true,
+      "is_estimate": false,
+      "price_tier": "live",
+      "source_label": "Sgcarmart AD",
+      "url": "https://www.sgcarmart.com/new-cars/info/22039/smart-5-electric"
     }
   ]
 }
