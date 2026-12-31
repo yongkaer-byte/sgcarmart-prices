@@ -170,7 +170,7 @@
         <div id="priceLadder" class="ladder-list"></div>
         <div style="margin-top:18px">
           <div class="card-header" style="margin-bottom:8px"><div class="card-title">Matched Competitor Matrix</div><span class="mini-note" id="matrixCount"></span></div>
-          <div class="table-wrap"><table><thead><tr><th>Model / Trim</th><th>PT</th><th>Status</th><th class="num">Price (Edit / Manual)</th><th class="num">vs. Anchor</th><th class="num">LTA Vol (<span id="pricingLtaTag">YTD</span>)</th><th class="num">Action</th></tr></thead><tbody id="competitorTableBody"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Model / Trim</th><th>Engine / Power</th><th>PT</th><th>Status</th><th class="num">Price (Edit / Manual)</th><th class="num">vs. Anchor</th><th class="num">LTA Vol (<span id="pricingLtaTag">YTD</span>)</th><th class="num">Action</th></tr></thead><tbody id="competitorTableBody"></tbody></table></div>
         </div>
       </main>
     </div>
@@ -359,6 +359,66 @@ const DEFAULT_RIVALS={
   lambo_urus:{id:"lambo_urus",make:"Lamborghini",name:"Urus SE",pt:"PHEV",inclCoe:false,poaHint:true,match:{familyTokens:["lamborghini","urus"],familyExclude:[],trimRequired:[],trimForbidden:[],pick:"min"}},
   rr_cullinan:{id:"rr_cullinan",make:"Rolls-Royce",name:"Cullinan",pt:"ICE",inclCoe:true,poaHint:true,match:{familyTokens:["rolls","royce","cullinan"],familyExclude:[],trimRequired:[],trimForbidden:[],pick:"min"}}
 };
+
+const SPEC_MAP={
+  rr_evoque:"1.5L I3 MHEV · 158 bhp",
+  rr_evoque_s:"1.5L I3 MHEV · 158 bhp",
+  rr_evoque_prem:"1.5L I3 MHEV · 158 bhp",
+  rr_velar_s:"3.0L I6 MHEV · 395 bhp",
+  rr_sport_s:"3.0L I6 MHEV · 355 bhp",
+  rr_sport_hse:"3.0L I6 MHEV · 395 bhp",
+  rr_swb_hse:"3.0L I6 PHEV (38.2 kWh) · 454 bhp",
+  rr_swb_ab:"3.0L I6 PHEV (38.2 kWh) · 454 bhp",
+  rr_lwb_sv:"3.0L I6 PHEV (38.2 kWh) · 542 bhp",
+  rr_lwb_sv_44:"4.4L V8 TT MHEV · 606 bhp",
+  def_110_hse:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",
+  def_110_trophy:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",
+  def_130_hse:"5.0L V8 SC · 420 bhp",
+  def_130_8s:"5.0L V8 SC · 420 bhp",
+  def_130_7s:"5.0L V8 SC · 420 bhp",
+  def_110_octa:"4.4L V8 TT MHEV · 626 bhp",
+  jag_fpace:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",
+  jag_epace:"1.5L I3 MHEV · 158 bhp",
+  por_macan:"2.0L I4 Turbo · 261 bhp",
+  por_macan_ev:"100 kWh · 355–630 bhp",
+  bmw_x3:"2.0L I4 MHEV · 190 bhp",
+  mb_glc:"2.0L I4 MHEV · 204 bhp",
+  mb_glc_ev:"94 kWh · 483 bhp",
+  audi_q5:"2.0L I4 MHEV · 201 bhp",
+  audi_q6_ev:"100 kWh · 322–382 bhp",
+  volvo_xc60:"2.0L I4 MHEV · 247 bhp",
+  lexus_nx:"2.5L I4 HEV · 240 bhp",
+  maserati_grecale:"2.0L I4 MHEV · 296 bhp",
+  maserati_grecale_tr:"3.0L V6 TT · 523 bhp",
+  bmw_x5:"3.0L I6 MHEV · 400 bhp",
+  bmw_ix:"100.1 kWh · 402–536 bhp",
+  bmw_x6:"3.0L I6 MHEV · 375 bhp",
+  bmw_x7:"3.0L I6 MHEV · 375 bhp",
+  mb_gle:"3.0L I6 MHEV · 381 bhp",
+  mb_gle_coupe:"3.0L I6 MHEV · 381 bhp",
+  mb_eqs_suv:"118 kWh · 355 bhp",
+  mb_gls:"3.0L I6 MHEV · 381 bhp",
+  mb_maybach_gls:"4.0L V8 TT MHEV · 550 bhp",
+  mb_g500:"3.0L I6 MHEV · 443 bhp",
+  mb_g63:"4.0L V8 TT MHEV · 577 bhp",
+  por_cayenne:"3.0L V6 Turbo · 348 bhp",
+  por_cayenne_e:"3.0L V6 PHEV (25.9 kWh) · 463 bhp",
+  por_cayenne_ev:"113 kWh · 402 bhp",
+  por_cayenne_ev_top:"113 kWh · 1,140 bhp",
+  audi_q7:"3.0L V6 MHEV · 335 bhp",
+  audi_q8:"3.0L V6 MHEV · 335 bhp",
+  volvo_xc90:"2.0L I4 MHEV · 247 bhp",
+  volvo_ex90:"111 kWh · 402–510 bhp",
+  lexus_rx:"2.5L I4 HEV · 247 bhp",
+  lotus_eletre_600:"112 kWh · 603 bhp",
+  lotus_eletre_900:"112 kWh · 905 bhp",
+  denza_b5:"1.5T PHEV (31.8 kWh) · 570 bhp",
+  bentley_bentayga:"4.0L V8 TT · 542 bhp",
+  aston_dbx:"4.0L V8 TT · 697–717 bhp",
+  lambo_urus:"4.0L V8 PHEV (25.9 kWh) · 789 bhp",
+  rr_cullinan:"6.75L V12 TT · 563 bhp"
+};
+const getSpec=id=>SPEC_MAP[id]||"—";
 
 const DEFAULT_INTEL=[
   {id:"in_bmw_g65",year:"2027",window:"H1–H2 2027 SG",brand:"BMW",model:"X5 (G65) & iX5 60 xDrive",pt:"Multi",target:"Range Rover",threat:"HIGH",estPrice:"S$560k–S$630k OTR",specs:"5 powertrains (MHEV/PHEV/BEV/H2); 40 xDrive 400hp; iX5 800V 141–144 kWh",notes:"Unveiled Jun 2026 with Neue Klasse Panoramic iDrive. PML SG ROI open for 40 xDrive. Core threat to RR Sport and Defender 110."},
@@ -554,7 +614,7 @@ function renderPricingView(){
     railHtml+=`<div class="rail-group-label">${g}</div>`;
     for(const a of DEFAULT_ANCHORS.filter(x=>x.group===g)){
       const rp=resolvedPrices[a.id]||{price:null,status:"poa",inclCoe:true},disp=effectivePrice(rp,allowEst);
-      railHtml+=`<div class="jlr-item ${a.id===state.activeAnchorId?"active":""}" onclick="selectAnchor('${a.id}')"><div><div class="jlr-model">${esc(a.model)}</div><div class="jlr-trim">${esc(a.trim)}</div></div><div class="jlr-price"><div class="amt ${disp==null?"muted":""}">${disp==null?(rp.poaHint?"POA":"Unlisted"):fmtSgd(disp)}</div><div class="jlr-tags">${statusBadgeHtml(rp,allowEst)}<span class="tag ${ptTagClass(a.pt)}">${esc(a.pt)}</span></div></div></div>`;
+      railHtml+=`<div class="jlr-item ${a.id===state.activeAnchorId?"active":""}" onclick="selectAnchor('${a.id}')"><div><div class="jlr-model">${esc(a.model)}</div><div class="jlr-trim">${esc(a.trim)}</div><div class="mini-note" style="font-size:10.5px;color:var(--dm);margin-top:2px">${esc(getSpec(a.id))}</div></div><div class="jlr-price"><div class="amt ${disp==null?"muted":""}">${disp==null?(rp.poaHint?"POA":"Unlisted"):fmtSgd(disp)}</div><div class="jlr-tags">${statusBadgeHtml(rp,allowEst)}<span class="tag ${ptTagClass(a.pt)}">${esc(a.pt)}</span></div></div></div>`;
     }
   }
   document.getElementById("jlrRail").innerHTML=railHtml;
@@ -564,7 +624,7 @@ function renderPricingView(){
   document.getElementById("pricingLtaTag").textContent=`${state.ltaPeriod} ${state.ltaYear}`;
   const anchorMeta=arp.status==="estimate"&&allowEst?`Est. via <strong>${esc(arp.sourceLabel||"SG Market")}</strong> (${esc(arp.scrapedModel||"")})`:(arp.scrapedModel&&arp.status==="live"?`Matched Sgcarmart row: <strong>${esc(arp.scrapedModel)}</strong>`:"No published live AD price &mdash; enter a manual price on the right if needed");
 
-  document.getElementById("anchorHero").innerHTML=`<div><div class="mini-note" style="text-transform:uppercase;font-weight:700;color:var(--gdb)">${esc(anchor.make)} &bull; Selected Anchor</div><div style="font-size:21px;font-weight:800;margin-top:2px">${esc(anchor.model)} <span style="font-weight:400;color:var(--mu)">${esc(anchor.trim)}</span></div><div class="hero-meta">${anchorMeta}${arp.url?` &middot; <a href="${esc(arp.url)}" target="_blank" rel="noopener">Source &#x2197;</a>`:""}</div></div><div style="text-align:right"><div class="hero-price ${anchorVal==null?"muted":""}">${fmtSgd(anchorVal)}</div><div class="hero-meta" style="display:flex;justify-content:flex-end;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px">${statusBadgeHtml(arp,allowEst)}<span class="tag ${ptTagClass(anchor.pt)}">${esc(anchor.pt)}</span><input type="number" class="inline-price-input" value="${(arp.price!=null&&(allowEst||arp.status!=="estimate"))?Math.round(arp.price):""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}',this.value,${arp.inclCoe!==false})" />${state.manualEdits[anchor.id]?`<button class="btn-sm" onclick="clearManualEdit('${esc(anchor.id)}')">Revert</button>`:""}${anchorVol!=null?`<span class="pill" style="padding:2px 8px;font-size:11px">LTA ${esc(anchor.make)} ${state.ltaPeriod} ${state.ltaYear}: <strong>${fmtInt(anchorVol)}</strong></span>`:""}</div></div>`;
+  document.getElementById("anchorHero").innerHTML=`<div><div class="mini-note" style="text-transform:uppercase;font-weight:700;color:var(--gdb)">${esc(anchor.make)} &bull; Selected Anchor</div><div style="font-size:21px;font-weight:800;margin-top:2px">${esc(anchor.model)} <span style="font-weight:400;color:var(--mu)">${esc(anchor.trim)}</span></div><div class="hero-meta">${anchorMeta}${arp.url?` &middot; <a href="${esc(arp.url)}" target="_blank" rel="noopener">Source &#x2197;</a>`:""}</div></div><div style="text-align:right"><div class="hero-price ${anchorVal==null?"muted":""}">${fmtSgd(anchorVal)}</div><div class="hero-meta" style="display:flex;justify-content:flex-end;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px">${statusBadgeHtml(arp,allowEst)}<span class="tag ${ptTagClass(anchor.pt)}">${esc(anchor.pt)}</span><span class="pill" style="padding:2px 8px;font-size:11px;color:var(--tx)">${esc(getSpec(anchor.id))}</span><input type="number" class="inline-price-input" value="${(arp.price!=null&&(allowEst||arp.status!=="estimate"))?Math.round(arp.price):""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}',this.value,${arp.inclCoe!==false})" />${state.manualEdits[anchor.id]?`<button class="btn-sm" onclick="clearManualEdit('${esc(anchor.id)}')">Revert</button>`:""}${anchorVol!=null?`<span class="pill" style="padding:2px 8px;font-size:11px">LTA ${esc(anchor.make)} ${state.ltaPeriod} ${state.ltaYear}: <strong>${fmtInt(anchorVol)}</strong></span>`:""}</div></div>`;
 
   const ptFilter=document.getElementById("ptFilter").value,allR=getAllRivals();
   const rivalObjs=getAnchorRivalIds(anchor).map(id=>allR[id]).filter(r=>r&&(ptFilter==="ALL"||r.pt===ptFilter));
@@ -576,7 +636,7 @@ function renderPricingView(){
     const diffTxt=r.isAnchor?"ANCHOR":(hasD?`${diff>=0?"+":"-"}${fmtSgd(Math.abs(diff))}`:"—");
     const diffCls=r.isAnchor?"color:var(--gdb)":(hasD?(diff>0?"color:#34d399":"color:#fb7185"):"color:var(--mu)");
     const barCls=r.isAnchor?"anchor":(r.rp.status==="manual"?"rival-manual":(r.rp.status==="estimate"?"rival-est":"rival-live"));
-    return`<div class="ladder-row"><div><div class="ladder-name" title="${esc(r.name)}">${esc(r.name)}</div><div class="ladder-sub">${esc(r.pt)} &middot; ${r.rp.status==="estimate"?esc(r.rp.sourceLabel||"Estimate"):(r.rp.inclCoe===false&&state.basis==="otr"?"w/o COE + Cat B":(r.rp.inclCoe===false?"w/o COE":"incl. COE"))}</div></div><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%">${pct>=24?esc(r.rp.status==="estimate"?"EST":r.rp.status.toUpperCase()):""}</div></div><div class="ladder-val"><div>${fmtSgd(r.val)}</div><div class="ladder-delta" style="${diffCls}">${diffTxt}</div></div></div>`;
+    return`<div class="ladder-row"><div><div class="ladder-name" title="${esc(r.name)}">${esc(r.name)}</div><div class="ladder-sub">${esc(getSpec(r.id))} &middot; ${r.rp.status==="estimate"?esc(r.rp.sourceLabel||"Estimate"):(r.rp.inclCoe===false&&state.basis==="otr"?"w/o COE + Cat B":(r.rp.inclCoe===false?"w/o COE":"incl. COE"))}</div></div><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%">${pct>=24?esc(r.rp.status==="estimate"?"EST":r.rp.status.toUpperCase()):""}</div></div><div class="ladder-val"><div>${fmtSgd(r.val)}</div><div class="ladder-delta" style="${diffCls}">${diffTxt}</div></div></div>`;
   }).join(""):`<div class="mini-note" style="padding:12px 0">No priced models in this shortlist. Sync <code>prices.json</code> or enter manual prices below.</div>`;
 
   document.getElementById("matrixCount").textContent=`${rivalObjs.length} rivals shown`;
@@ -585,8 +645,8 @@ function renderPricingView(){
     const hasD=val!=null&&anchorVal!=null,diff=hasD?val-anchorVal:null,diffPct=hasD&&anchorVal?((diff/anchorVal)*100).toFixed(1):null,vol=getMakePeriodVol(r.make);
     const sub=(rp.status==="estimate"&&allowEst)?`Est. via ${rp.sourceLabel||"Market Benchmark"}`:(rp.status==="live"&&rp.scrapedModel?rp.scrapedModel:(rp.status==="manual"?"Manual entry":(rp.poaHint?"POA on Sgcarmart":"Not currently listed")));
     const inp=(rp.price!=null&&(allowEst||rp.status!=="estimate"))?Math.round(rp.price):"";
-    return`<tr><td><div style="font-weight:600">${esc(r.make)} ${esc(r.name)}</div><div class="mini-note">${esc(sub)}</div></td><td><span class="tag ${ptTagClass(r.pt)}">${esc(r.pt)}</span></td><td>${statusBadgeHtml(rp,allowEst)}</td><td class="num"><div style="display:inline-flex;gap:4px;align-items:center"><input type="number" class="inline-price-input" value="${inp}" placeholder="POA / Enter S$" onchange="editItemPrice('${esc(r.id)}',this.value,${rp.inclCoe!==false})" />${state.manualEdits[r.id]?`<button class="btn-sm" onclick="clearManualEdit('${esc(r.id)}')">&#x21ba;</button>`:""}</div>${val!=null&&rp.inclCoe===false&&state.basis==="otr"?`<div class="mini-note">OTR: ${fmtSgd(val)}</div>`:""}</td><td class="num" style="color:${!hasD?"var(--dm)":(diff>0?"#34d399":(diff<0?"#fb7185":"var(--mu)"))};font-weight:600">${hasD?`${diff>=0?"+":"-"}${fmtSgd(Math.abs(diff))}<div class="mini-note">${diff>=0?"+":""}${diffPct}%</div>`:"—"}</td><td class="num">${vol!=null?fmtInt(vol):"—"}</td><td class="num"><button class="btn-sm" onclick="removeRivalFromAnchor('${esc(anchor.id)}','${esc(r.id)}')">&#x2715;</button></td></tr>`;
-  }).join("")||`<tr><td colspan="7" style="text-align:center;color:var(--mu);padding:20px">No competitors match this filter.</td></tr>`;
+    return`<tr><td><div style="font-weight:600">${esc(r.make)} ${esc(r.name)}</div><div class="mini-note">${esc(sub)}</div></td><td style="font-size:11.5px;color:#cbd5e1;white-space:nowrap">${esc(getSpec(r.id))}</td><td><span class="tag ${ptTagClass(r.pt)}">${esc(r.pt)}</span></td><td>${statusBadgeHtml(rp,allowEst)}</td><td class="num"><div style="display:inline-flex;gap:4px;align-items:center"><input type="number" class="inline-price-input" value="${inp}" placeholder="POA / Enter S$" onchange="editItemPrice('${esc(r.id)}',this.value,${rp.inclCoe!==false})" />${state.manualEdits[r.id]?`<button class="btn-sm" onclick="clearManualEdit('${esc(r.id)}')">&#x21ba;</button>`:""}</div>${val!=null&&rp.inclCoe===false&&state.basis==="otr"?`<div class="mini-note">OTR: ${fmtSgd(val)}</div>`:""}</td><td class="num" style="color:${!hasD?"var(--dm)":(diff>0?"#34d399":(diff<0?"#fb7185":"var(--mu)"))};font-weight:600">${hasD?`${diff>=0?"+":"-"}${fmtSgd(Math.abs(diff))}<div class="mini-note">${diff>=0?"+":""}${diffPct}%</div>`:"—"}</td><td class="num">${vol!=null?fmtInt(vol):"—"}</td><td class="num"><button class="btn-sm" onclick="removeRivalFromAnchor('${esc(anchor.id)}','${esc(r.id)}')">&#x2715;</button></td></tr>`;
+  }).join("")||`<tr><td colspan="8" style="text-align:center;color:var(--mu);padding:20px">No competitors match this filter.</td></tr>`;
 }
 
 function selectAnchor(id){state.activeAnchorId=id;renderPricingView();}
