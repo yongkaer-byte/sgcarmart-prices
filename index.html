@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JLR Pricing, LTA Volume &amp; Market Intel Studio</title>
+<title>JLR Executive Pricing, LTA Volume &amp; Market Intel Studio</title>
 <style>
   :root{--bg:#0a0d12;--panel:#121720;--p2:#181f2b;--p3:#1f2837;--bd:#263143;--bds:#1d2533;--tx:#eef2f7;--mu:#93a1b5;--dm:#66758c;--gd:#d4af37;--gdb:#eccb5c;--gdbg:rgba(212,175,55,.14);--gn:#22c55e;--gnbg:rgba(34,197,94,.14);--rd:#f43f5e;--rdbg:rgba(244,63,94,.15);--bl:#38bdf8;--blbg:rgba(56,189,248,.14);--tl:#14b8a6;--tlbg:rgba(20,184,166,.14);--am:#f59e0b;--ambg:rgba(245,158,11,.14);--pr:#a78bfa;--prbg:rgba(167,139,250,.16)}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
   a{color:var(--gdb);text-decoration:none} a:hover{text-decoration:underline}
   button,input,select,textarea{font-family:inherit;font-size:13px;color:var(--tx)}
-  button{cursor:pointer;border:1px solid var(--bd);background:var(--p2);border-radius:8px;padding:7px 12px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
+  button{cursor:pointer;border:1px solid var(--bd);background:var(--p2);border-radius:8px;padding:7px 12px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
   button:hover{background:var(--p3);border-color:#36455d} button:disabled{opacity:.5;cursor:not-allowed}
   .btn-gold{background:linear-gradient(135deg,#d4af37,#b89222);color:#0b0e14;border-color:#e5c158;font-weight:600}
   .btn-green{background:rgba(34,197,94,.16);color:#6ee7b7;border-color:rgba(34,197,94,.35);font-weight:600}
   .btn-sm{padding:4px 9px;min-height:28px;font-size:12px}
-  input[type=text],input[type=number],input[type=url],select,textarea{background:#0d1118;border:1px solid var(--bd);border-radius:8px;padding:7px 10px;outline:none}
+  input[type=text],input[type=number],input[type=url],select,textarea{background:#0d1118;border:1px solid var(--bd);border-radius:8px;padding:6px 9px;outline:none}
   input:focus,select:focus,textarea:focus{border-color:var(--gd)}
-  .app-shell{max-width:1460px;margin:0 auto;padding:14px 16px 40px}
-  .topbar{background:linear-gradient(180deg,#141a24,#0f141c);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px}
+  .app-shell{max-width:1480px;margin:0 auto;padding:14px 16px 40px}
+  .topbar{background:linear-gradient(180deg,#141a24,#0f141c);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:11px}
   .topbar-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .brand-block{display:flex;align-items:center;gap:12px}
   .brand-badge{width:44px;height:44px;border-radius:11px;background:var(--gdbg);border:1px solid rgba(212,175,55,.45);color:var(--gdb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
@@ -44,48 +44,53 @@
   .tag-mhev{background:var(--blbg);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)} .tag-ev{background:var(--gnbg);color:#86efac;border:1px solid rgba(34,197,94,.3)}
   .tag-ice{background:rgba(244,63,94,.12);color:#fda4af;border:1px solid rgba(244,63,94,.25)} .tag-high{background:var(--rdbg);color:#fda4af;border:1px solid rgba(244,63,94,.4)}
   .tag-med{background:var(--ambg);color:#fcd34d;border:1px solid rgba(245,158,11,.4)} .tag-jlr{background:var(--gdbg);color:var(--gdb);border:1px solid rgba(212,175,55,.45)}
-  .pricing-grid{display:grid;grid-template-columns:350px 1fr;gap:14px;align-items:start}
+  .tag-ves-a{background:var(--gnbg);color:#86efac;border:1px solid rgba(34,197,94,.3)} .tag-ves-b{background:var(--blbg);color:#93c5fd;border:1px solid rgba(56,189,248,.3)}
+  .tag-ves-c{background:var(--rdbg);color:#fda4af;border:1px solid rgba(244,63,94,.35)}
+  .pricing-grid{display:grid;grid-template-columns:345px 1fr;gap:14px;align-items:start}
   .card{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px}
   .card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
   .card-title{font-size:14px;font-weight:700} .card-sub{font-size:12px;color:var(--mu)}
   .rail-group-label{font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.7px;text-transform:uppercase;margin:12px 0 6px} .rail-group-label:first-child{margin-top:0}
-  .jlr-item{border:1px solid var(--bd);background:var(--p2);border-radius:10px;padding:10px 12px;margin-bottom:7px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .jlr-item{border:1px solid var(--bd);background:var(--p2);border-radius:10px;padding:9px 11px;margin-bottom:7px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .jlr-item:hover{border-color:#3f4f6b;background:#1c2432} .jlr-item.active{border-color:var(--gd);background:linear-gradient(90deg,rgba(212,175,55,.14),rgba(24,31,43,.95))}
-  .jlr-model{font-size:13px;font-weight:700} .jlr-trim{font-size:11.5px;color:var(--mu);margin-top:2px}
-  .jlr-price{text-align:right;flex-shrink:0} .jlr-price .amt{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums} .jlr-price .amt.muted{color:var(--dm);font-size:12.5px}
-  .jlr-tags{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
-  .detail-hero{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--bds);margin-bottom:14px}
-  .hero-price{font-size:28px;font-weight:800;color:var(--gdb);font-variant-numeric:tabular-nums} .hero-price.muted{color:var(--mu);font-size:22px} .hero-meta{font-size:12px;color:var(--mu);margin-top:4px}
-  .ladder-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-  .ladder-row{display:grid;grid-template-columns:205px 1fr 115px;gap:10px;align-items:center}
-  .ladder-name{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ladder-sub{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jlr-model{font-size:13px;font-weight:700} .jlr-trim{font-size:11px;color:var(--mu);margin-top:1px}
+  .jlr-price{text-align:right;flex-shrink:0} .jlr-price .amt{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums} .jlr-price .amt.muted{color:var(--dm);font-size:12px}
+  .jlr-tags{display:flex;gap:3px;justify-content:flex-end;margin-top:3px;flex-wrap:wrap}
+  .detail-hero{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--bds);margin-bottom:12px}
+  .hero-price{font-size:27px;font-weight:800;color:var(--gdb);font-variant-numeric:tabular-nums} .hero-price.muted{color:var(--mu);font-size:21px} .hero-meta{font-size:12px;color:var(--mu);margin-top:4px}
+  .sim-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#0e131c;border:1px solid var(--bds);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+  .ladder-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+  .ladder-row{display:grid;grid-template-columns:215px 1fr 122px;gap:10px;align-items:center}
+  .ladder-name{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ladder-sub{font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bar-track{height:22px;background:#0c1017;border:1px solid var(--bds);border-radius:6px;overflow:hidden}
   .bar-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:rgba(255,255,255,.92)}
   .bar-fill.anchor{background:linear-gradient(90deg,#b89222,#e5c158);color:#0a0d12} .bar-fill.rival-live{background:linear-gradient(90deg,#0ea5e9,#38bdf8)}
   .bar-fill.rival-est{background:linear-gradient(90deg,#7c3aed,#a78bfa)} .bar-fill.rival-manual{background:linear-gradient(90deg,#d97706,#f59e0b);color:#0a0d12}
   .ladder-val{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;font-weight:700} .ladder-delta{font-size:11px;font-weight:600}
   .table-wrap{width:100%;overflow-x:auto;border:1px solid var(--bds);border-radius:10px}
-  table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bds);vertical-align:middle}
-  th{background:#0f141d;color:var(--mu);font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap;position:sticky;top:0}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--bds);vertical-align:middle}
+  th{background:#0f141d;color:var(--mu);font-size:10.5px;font-weight:700;text-transform:uppercase;white-space:nowrap;position:sticky;top:0}
   th.sortable{cursor:pointer} td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   tbody tr:hover{background:rgba(255,255,255,.025)} tbody tr.highlight-lr{background:rgba(212,175,55,.09)} tbody tr.highlight-lr td:first-child{border-left:3px solid var(--gd)}
   tbody tr.highlight-jag{background:rgba(56,189,248,.06)} tbody tr.highlight-jag td:first-child{border-left:3px solid var(--bl)} tbody tr.clickable{cursor:pointer}
-  .inline-price-input{width:108px;text-align:right;padding:4px 6px!important;font-size:12.5px!important;font-weight:600}
+  .inline-price-input{width:96px;text-align:right;padding:3px 5px!important;font-size:12px!important;font-weight:600}
+  .inline-mini-input{width:76px;text-align:right;padding:3px 5px!important;font-size:11.5px!important}
   .controls-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:14px}
   .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
   .kpi-card{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
-  .kpi-label{font-size:11px;color:var(--mu);text-transform:uppercase;font-weight:700} .kpi-val{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+  .kpi-label{font-size:11px;color:var(--mu);text-transform:uppercase;font-weight:700} .kpi-val{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
   .kpi-val.gold{color:var(--gdb)} .kpi-foot{font-size:11.5px;color:var(--mu);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
   .svg-box svg{display:block;width:100%;height:auto}
   .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--mu);margin-top:8px}
   .legend-item{display:inline-flex;align-items:center;gap:5px} .swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
   .stack-list{display:flex;flex-direction:column;gap:9px;margin-top:6px;max-height:360px;overflow-y:auto;padding-right:4px}
-  .stack-row{display:grid;grid-template-columns:120px 1fr 84px;gap:8px;align-items:center;font-size:12px}
+  .stack-row{display:grid;grid-template-columns:125px 1fr 118px;gap:8px;align-items:center;font-size:12px}
   .stack-label{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .stack-label.is-lr{color:var(--gdb)}
   .stack-track{height:18px;border-radius:4px;overflow:hidden;background:#0c1017;display:flex;border:1px solid var(--bds)} .stack-seg{height:100%}
-  .stack-num{text-align:right;color:var(--mu);font-size:11.5px;white-space:nowrap}
+  .stack-num{text-align:right;color:var(--mu);font-size:11px;white-space:nowrap;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+  .mix-box{background:linear-gradient(180deg,#161d29,#111620);border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
   .themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
   .theme-card{background:linear-gradient(180deg,#161d29,#111620);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
   .theme-title{font-size:12.5px;font-weight:700;color:var(--gdb);margin-bottom:4px} .theme-body{font-size:12px;color:var(--mu)}
@@ -109,10 +114,10 @@
   .modal-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
   .field-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .field-row input[type=url]{flex:1;min-width:220px}
   .field-label{font-size:11px;color:var(--mu);text-transform:uppercase;font-weight:700;margin-bottom:5px;display:block}
-  .check-label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer}
+  .check-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}
   .mini-note{font-size:11.5px;color:var(--mu)} .hidden{display:none!important}
   @media(max-width:1120px){.pricing-grid,.charts-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.intel-grid,.themes-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:680px){.app-shell{padding:10px 10px 32px}.kpi-grid{grid-template-columns:1fr 1fr}.intel-grid,.themes-grid{grid-template-columns:1fr}.ladder-row{grid-template-columns:138px 1fr 90px}.stack-row{grid-template-columns:95px 1fr 72px}.hero-price{font-size:22px}}
+  @media(max-width:680px){.app-shell{padding:10px 10px 32px}.kpi-grid{grid-template-columns:1fr 1fr}.intel-grid,.themes-grid{grid-template-columns:1fr}.ladder-row{grid-template-columns:138px 1fr 94px}.stack-row{grid-template-columns:95px 1fr 90px}.hero-price{font-size:22px}}
 </style>
 </head>
 <body>
@@ -122,8 +127,8 @@
       <div class="brand-block">
         <div class="brand-badge">JLR</div>
         <div>
-          <div class="brand-title">JLR Competitive Pricing, LTA Volume &amp; Market Intel</div>
-          <div class="brand-sub">Singapore &amp; APAC Intelligence &bull; Live Sgcarmart, LTA M03 &amp; 2027–2029 Launch Pipeline</div>
+          <div class="brand-title">JLR Executive Pricing, LTA Volume &amp; Market Intel Studio</div>
+          <div class="brand-sub">Singapore &amp; APAC Commercial Intelligence &bull; Sgcarmart, LTA M03, 2027 VES Simulator &amp; Launch Pipeline</div>
         </div>
       </div>
       <div class="tabs">
@@ -135,8 +140,9 @@
     <div class="status-strip">
       <span id="priceStatusPill" class="pill"><span class="dot amber"></span> Prices: <strong>Loading...</strong></span>
       <span id="ltaStatusPill" class="pill"><span class="dot amber"></span> LTA M03: <strong>Loading...</strong></span>
+      <span id="histStatusPill" class="pill"><span class="dot amber"></span> History: <strong>0</strong></span>
       <span class="spacer"></span>
-      <button class="btn-green" onclick="syncAllFeeds(true)">&#x21bb; Sync All Live Feeds</button>
+      <button class="btn-green" onclick="syncAllFeeds(true)">&#x21bb; Sync All</button>
       <button onclick="openModal('live')">Sync &amp; Import</button>
       <button onclick="resetLocalData()">Reset</button>
     </div>
@@ -147,35 +153,72 @@
       <span class="coe-chip"><span class="label">Cat E:</span> <span class="val" id="coeCatE">S$117,042</span> <span id="coeDeltaE" class="delta-down">&#x25bc;11,847</span></span>
       <button class="btn-sm" id="btnSyncCoe" onclick="syncCOE()">Sync Live COE</button>
       <span class="spacer"></span>
-      <div class="segmented">
-        <button id="basisOtr" class="active" onclick="setBasis('otr')">Est. OTR (Incl. Cat B)</button>
-        <button id="basisListed" onclick="setBasis('listed')">Sgcarmart Listed</button>
+      <div class="segmented" title="Price Basis">
+        <button id="basisOtr" class="active" onclick="setBasis('otr')">Est. OTR</button>
+        <button id="basisListed" onclick="setBasis('listed')">Listed</button>
+      </div>
+      <div class="segmented" title="1 Jan 2027 VES & EEAI Tax Simulator">
+        <button id="tax2026" class="active" onclick="setTaxMode('2026')">2026 Tax</button>
+        <button id="tax2027" onclick="setTaxMode('2027')">2027 VES/EEAI</button>
       </div>
     </div>
   </header>
 
+  <!-- TAB 1: PRICING STUDIO -->
   <section id="viewPricing">
     <div class="pricing-grid">
       <aside class="card" id="jlrRail"></aside>
       <main class="card">
         <div class="detail-hero" id="anchorHero"></div>
-        <div class="card-header" style="margin-bottom:6px">
-          <div><div class="card-title">Competitive Price Ladder</div><div class="card-sub">Live AD (blue), POA/indicative estimates (purple), manual overrides (amber).</div></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <label class="check-label" style="font-size:12px"><input type="checkbox" id="chkShowEstPricing" checked onchange="toggleEstimates('pricing')" /> Show Estimates</label>
-            <select id="ptFilter" onchange="renderPricingView()"><option value="ALL">All Powertrains</option><option value="MHEV">MHEV / HEV</option><option value="PHEV">PHEV</option><option value="EV">BEV</option><option value="ICE">ICE</option></select>
-            <button class="btn-sm btn-gold" onclick="openAddRivalModal()">+ Add Rival</button>
+
+        <!-- Commercial Simulator Bar -->
+        <div class="sim-bar">
+          <div class="segmented">
+            <button id="modeComp" class="active" onclick="setPricingMode('comp')">vs. Competitors</button>
+            <button id="modeWalk" onclick="setPricingMode('walk')">JLR Lineup Walk</button>
+          </div>
+          <label class="check-label" title="Add standard-equipment option parity to German/luxury rivals"><input type="checkbox" id="chkOptParity" onchange="toggleOptParity()" /> Spec-Adjusted (Option Parity)</label>
+          <label class="check-label"><input type="checkbox" id="chkShowEstPricing" checked onchange="toggleEstimates('pricing')" /> Show Estimates</label>
+          <span class="spacer"></span>
+          <select id="ptFilter" onchange="renderPricingView()"><option value="ALL">All Powertrains</option><option value="MHEV">MHEV / HEV</option><option value="PHEV">PHEV</option><option value="EV">BEV</option><option value="ICE">ICE</option></select>
+          <button class="btn-sm" onclick="copyExecSummary()">&#x1f4cb; Copy Summary</button>
+          <button class="btn-sm btn-gold" onclick="openAddRivalModal()">+ Add Rival</button>
+        </div>
+
+        <div id="priceLadder" class="ladder-list"></div>
+
+        <div style="margin-top:18px">
+          <div class="card-header" style="margin-bottom:8px">
+            <div class="card-title" id="matrixTitle">Matched Competitor Matrix</div>
+            <span class="mini-note" id="matrixCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="matrixHead"></thead>
+              <tbody id="competitorTableBody"></tbody>
+            </table>
           </div>
         </div>
-        <div id="priceLadder" class="ladder-list"></div>
-        <div style="margin-top:18px">
-          <div class="card-header" style="margin-bottom:8px"><div class="card-title">Matched Competitor Matrix</div><span class="mini-note" id="matrixCount"></span></div>
-          <div class="table-wrap"><table><thead><tr><th>Model / Trim</th><th>Engine / Power</th><th>PT</th><th>Status</th><th class="num">Price (Edit / Manual)</th><th class="num">vs. Anchor</th><th class="num">LTA Vol (<span id="pricingLtaTag">YTD</span>)</th><th class="num">Action</th></tr></thead><tbody id="competitorTableBody"></tbody></table></div>
+
+        <!-- Historical Price & Relative Index Panel -->
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--bds)">
+          <div class="card-header" style="margin-bottom:8px">
+            <div>
+              <div class="card-title">Price History &amp; Relative Price Index</div>
+              <div class="card-sub" id="histSub">Tracks Anchor vs. Rival over time from <code>price_history.json</code></div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <select id="histRivalSel" onchange="renderHistoryChart()"></select>
+              <button class="btn-sm" onclick="downloadSvgPng('histSvgWrap','jlr-price-history.png')">&#x2b07; PNG</button>
+            </div>
+          </div>
+          <div class="svg-box" id="histSvgWrap"></div>
         </div>
       </main>
     </div>
   </section>
 
+  <!-- TAB 2: LTA VOLUME (M03) -->
   <section id="viewLta" class="hidden">
     <div id="ltaBanner" class="banner hidden"></div>
     <div class="controls-bar">
@@ -185,12 +228,33 @@
       <span class="spacer"></span><span class="mini-note" id="ltaWindowNote"></span>
       <button class="btn-sm btn-green" onclick="syncLtaFeed(true)">&#x21bb; Sync lta_m03.json</button>
     </div>
+
     <div class="kpi-grid" id="ltaKpis"></div>
+
+    <!-- Private House-of-Brands Model-Mix Overlay -->
+    <div class="mix-box">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--gdb)">PRIVATE HOUSE-OF-BRANDS MIX OVERLAY (Local Only)</div>
+        <div class="mini-note">LTA groups all Land Rover units together. Enter your internal % mix to estimate sub-brand volume:</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label class="mini-note">Range Rover % <input type="number" id="mixRR" class="inline-mini-input" min="0" max="100" onchange="updateLrMix()" /></label>
+        <label class="mini-note">Defender % <input type="number" id="mixDef" class="inline-mini-input" min="0" max="100" onchange="updateLrMix()" /></label>
+        <label class="mini-note">Discovery % <input type="number" id="mixDisc" class="inline-mini-input" min="0" max="100" onchange="updateLrMix()" /></label>
+      </div>
+      <span class="spacer"></span>
+      <div id="mixEstOutput" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+
     <div class="charts-grid">
       <div class="card">
         <div class="card-header">
           <div><div class="card-title" id="trendChartTitle">LAND ROVER — Quarterly</div><div class="card-sub" id="trendChartSub"></div></div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select id="trendMakeSelect" onchange="renderLtaTrendChart()"></select><div class="segmented"><button id="trendModeQ" class="active" onclick="setTrendMode('Q')">Q1–Q4</button><button id="trendModeM" onclick="setTrendMode('M')">Monthly</button></div></div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <select id="trendMakeSelect" onchange="renderLtaTrendChart()"></select>
+            <div class="segmented"><button id="trendModeQ" class="active" onclick="setTrendMode('Q')">Q1–Q4</button><button id="trendModeM" onclick="setTrendMode('M')">Monthly</button></div>
+            <button class="btn-sm" onclick="downloadSvgPng('trendSvgWrap','jlr-lta-trend.png')">&#x2b07; PNG</button>
+          </div>
         </div>
         <div class="svg-box" id="trendSvgWrap"></div><div class="legend" id="trendLegend"></div>
       </div>
@@ -201,22 +265,26 @@
             <label class="check-label" style="font-size:11.5px"><input type="checkbox" id="chkBubbleEst" checked onchange="toggleEstimates('bubble')" /> Incl. Est.</label>
             <div class="segmented"><button id="bubbleSizeVal" class="active" onclick="setBubbleSize('value')">Est. Value</button><button id="bubbleSizeSuv" onclick="setBubbleSize('suvVol')">SUV Vol</button><button id="bubbleSizePct" onclick="setBubbleSize('suvPct')">SUV %</button></div>
             <div class="segmented"><button id="bubbleScaleLin" class="active" onclick="setBubbleScale('lin')">Linear</button><button id="bubbleScaleLog" onclick="setBubbleScale('log')">Log Y</button></div>
+            <button class="btn-sm" onclick="downloadSvgPng('bubbleSvgWrap','jlr-price-vs-volume.png')">&#x2b07; PNG</button>
           </div>
         </div>
         <div class="svg-box" id="bubbleSvgWrap"></div>
         <div class="legend"><span class="legend-item"><span class="swatch" style="background:var(--gdb)"></span> Land Rover / Jaguar</span><span class="legend-item"><span class="swatch" style="background:var(--bl)"></span> Exec Luxury</span><span class="legend-item"><span class="swatch" style="background:var(--pr)"></span> Ultra-Luxury / GT</span><span class="mini-note">Dashed = incl. est.</span></div>
       </div>
     </div>
+
     <div class="charts-grid">
-      <div class="card"><div class="card-header"><div><div class="card-title">AMD vs. Parallel Importer (PI) Pressure</div><div class="card-sub">Authorised distributor vs. PI share</div></div></div><div class="legend" style="margin:0 0 8px"><span class="legend-item"><span class="swatch" style="background:#22c55e"></span> AMD</span><span class="legend-item"><span class="swatch" style="background:#f43f5e"></span> PI</span></div><div class="stack-list" id="amdPiChart"></div></div>
+      <div class="card"><div class="card-header"><div><div class="card-title">AMD vs. Parallel Importer (PI) Pressure</div><div class="card-sub">Authorised distributor vs. PI share &bull; Red badge flags PI Erosion (&gt;15%)</div></div></div><div class="legend" style="margin:0 0 8px"><span class="legend-item"><span class="swatch" style="background:#22c55e"></span> AMD</span><span class="legend-item"><span class="swatch" style="background:#f43f5e"></span> PI</span></div><div class="stack-list" id="amdPiChart"></div></div>
       <div class="card"><div class="card-header"><div><div class="card-title">Powertrain Mix Shift</div><div class="card-sub">Only BEV + PHEV counted as Electrified &bull; MHEV/HEV grouped under ICE</div></div></div><div class="legend" style="margin:0 0 8px"><span class="legend-item"><span class="swatch" style="background:#22c55e"></span> BEV</span><span class="legend-item"><span class="swatch" style="background:#14b8a6"></span> PHEV</span><span class="legend-item"><span class="swatch" style="background:#f59e0b"></span> ICE (incl. MHEV/HEV)</span></div><div class="stack-list" id="powertrainChart"></div></div>
     </div>
+
     <div class="card">
       <div class="card-header"><div><div class="card-title">Make-Level Registration Breakdown (LTA M03)</div><div class="card-sub">Click any row to load that brand in the trend chart above.</div></div><input type="text" id="ltaSearchInput" placeholder="Search make..." oninput="renderLtaTable()" style="min-width:200px" /></div>
       <div class="table-wrap" style="max-height:520px;overflow-y:auto"><table><thead><tr><th class="sortable" onclick="sortLta('make')">Make</th><th class="num sortable" onclick="sortLta('vol')">Vol</th><th class="num sortable" onclick="sortLta('yoy')">YoY %</th><th class="num sortable" onclick="sortLta('q1')">Q1</th><th class="num sortable" onclick="sortLta('q2')">Q2</th><th class="num sortable" onclick="sortLta('q3')">Q3</th><th class="num sortable" onclick="sortLta('q4')">Q4</th><th class="num sortable" onclick="sortLta('amd')">AMD</th><th class="num sortable" onclick="sortLta('pi')">PI</th><th class="num sortable" onclick="sortLta('piPct')">PI %</th><th class="num sortable" onclick="sortLta('suvPct')">SUV %</th><th class="num sortable" onclick="sortLta('elecPct')">Elec %</th><th class="num">BEV / PHEV / ICE</th></tr></thead><tbody id="ltaTableBody"></tbody></table></div>
     </div>
   </section>
 
+  <!-- TAB 3: MARKET INTEL (2027-2029) -->
   <section id="viewIntel" class="hidden">
     <div class="themes-grid">
       <div class="theme-card"><div class="theme-title">1. Luxury OEMs Pivot Back to Multi-Energy &amp; PHEV</div><div class="theme-body">Porsche K1 (2028) shifted from EV-only to V6/V8 ICE+PHEV; Lamborghini Urus Gen-2 (2029) &amp; Lanzador pivoted to PHEV; Mercedes added a 1.5L hybrid to Baby G-Class. Validates JLR’s MLA-Flex strategy.</div></div>
@@ -236,9 +304,10 @@
   </section>
 </div>
 
+<!-- MODALS -->
 <div class="modal-backdrop" id="syncModal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
-    <div class="modal-head"><div><div style="font-size:15px;font-weight:700">Live Feeds &amp; Smart Paste Sync</div><div class="mini-note">Auto-sync GitHub feeds (<code>prices.json</code> &amp; <code>lta_m03.json</code>) or paste manually</div></div><button class="btn-sm" onclick="closeModal()">&#x2715; Close</button></div>
+    <div class="modal-head"><div><div style="font-size:15px;font-weight:700">Live Feeds &amp; Smart Paste Sync</div><div class="mini-note">Auto-sync GitHub feeds (<code>prices.json</code>, <code>lta_m03.json</code>, <code>price_history.json</code>) or paste manually</div></div><button class="btn-sm" onclick="closeModal()">&#x2715; Close</button></div>
     <div style="padding:10px 18px 0;border-bottom:1px solid var(--bds);display:flex;gap:6px"><button id="modalTabLive" class="tab-btn active" onclick="switchModalTab('live')">1. Live GitHub Feeds</button><button id="modalTabPaste" class="tab-btn" onclick="switchModalTab('paste')">2. Smart Paste Prices</button></div>
     <div class="modal-body" id="modalBodyLive">
       <div><label class="field-label">Sgcarmart Prices Raw JSON URL</label><div class="field-row"><input type="url" id="pricesUrlInput" /><button onclick="fetchPricesFeed(false)">Preview</button><button class="btn-green" onclick="fetchPricesFeed(true)">Apply Prices</button></div></div>
@@ -250,7 +319,7 @@
     </div>
     <div class="modal-body hidden" id="modalBodyPaste">
       <div class="mini-note">Paste one line per model/price (e.g. <code>BMW X5 40 xDrive $480,000 w/o COE</code>).</div>
-      <textarea id="pasteInput" rows="8" placeholder="Range Rover 3.0 LWB SV PHEV $1,257,888&#10;Defender 110 OCTA $817,888 w/o COE"></textarea>
+      <textarea id="pasteInput" rows="8" placeholder="Range Rover 4.4 V8 SV LWB $1,450,000&#10;Defender 110 OCTA $817,888 w/o COE"></textarea>
       <div class="field-row"><button class="btn-gold" onclick="applySmartPaste()">Parse &amp; Apply</button><span class="mini-note" id="pasteStatus"></span></div>
     </div>
   </div>
@@ -294,12 +363,73 @@
 <script>
 const DEFAULT_PRICES_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/prices.json";
 const DEFAULT_LTA_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/lta_m03.json";
+const DEFAULT_HIST_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/price_history.json";
 const COE_API_URL="https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&sort=_id%20desc&limit=40";
-const STORAGE_KEY="jlr_pricing_lta_studio_v5";
+const STORAGE_KEY="jlr_pricing_lta_studio_v6";
 const DEFAULT_COE={label:"23 Dec 2026 (2nd Bid)",catA:115001,deltaA:-13789,catB:90001,deltaB:-38988,catE:117042,deltaE:-11847};
+// 1 Jan 2027 Singapore VES & EEAI net ARF delta vs 2026
+const VES_2027_DELTA={A:10000,B:0,C1:7500,C2:7500,C3:10000};
+
 const OFFLINE_LTA_FALLBACK={last_updated:"Offline Baseline",latest_month:"2026-11",months:["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],makes:{"LAND ROVER":{"2026-01":{t:29,amd:29,pi:0,suv:29,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:9,hev:18,ice:2,other_fuel:0},"2026-02":{t:9,amd:9,pi:0,suv:9,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:5,ice:1,other_fuel:0},"2026-03":{t:14,amd:14,pi:0,suv:14,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:5,hev:8,ice:1,other_fuel:0},"2026-04":{t:9,amd:9,pi:0,suv:9,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:5,ice:1,other_fuel:0},"2026-05":{t:4,amd:4,pi:0,suv:4,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:1,hev:3,ice:0,other_fuel:0},"2026-06":{t:10,amd:10,pi:0,suv:10,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:6,ice:1,other_fuel:0},"2026-07":{t:10,amd:10,pi:0,suv:10,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:6,ice:1,other_fuel:0},"2026-08":{t:3,amd:3,pi:0,suv:3,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:1,hev:2,ice:0,other_fuel:0},"2026-09":{t:7,amd:7,pi:0,suv:7,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:3,hev:4,ice:0,other_fuel:0},"2026-10":{t:6,amd:6,pi:0,suv:6,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:2,hev:4,ice:0,other_fuel:0},"2026-11":{t:5,amd:5,pi:0,suv:5,cpe:0,sdn:0,mpv:0,hb:0,other_body:0,ev:0,phev:2,hev:3,ice:0,other_fuel:0}}}};
 const LUXURY_COHORT=new Set(["LANDROVER","JAGUAR","PORSCHE","MERCEDESBENZ","BMW","AUDI","VOLVO","LEXUS","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","MINI","POLESTAR","ROLLSROYCE","DENZA","GENESIS"]);
 const ULTRA_COHORT=new Set(["LANDROVER","PORSCHE","ASTONMARTIN","BENTLEY","FERRARI","LAMBORGHINI","LOTUS","MASERATI","MCLAREN","ROLLSROYCE"]);
+
+const SPEC_MAP={
+  rr_evoque_s:{s:"1.5L I3 MHEV · 158 bhp",bhp:158,seats:"5",ves:"C1",opt:0},
+  rr_evoque_prem:{s:"1.5L I3 MHEV · 158 bhp",bhp:158,seats:"5",ves:"C1",opt:0},
+  rr_velar_s:{s:"3.0L I6 MHEV · 395 bhp",bhp:395,seats:"5",ves:"C2",opt:0},
+  rr_sport_s:{s:"3.0L I6 MHEV · 355 bhp",bhp:355,seats:"5",ves:"C2",opt:0},
+  rr_sport_hse:{s:"3.0L I6 MHEV · 395 bhp",bhp:395,seats:"5",ves:"C2",opt:0},
+  rr_swb_hse:{s:"3.0L I6 PHEV (38.2 kWh) · 454 bhp",bhp:454,seats:"5",ves:"B",opt:0},
+  rr_swb_ab:{s:"3.0L I6 PHEV (38.2 kWh) · 454 bhp",bhp:454,seats:"5",ves:"B",opt:0},
+  rr_lwb_sv:{s:"3.0L I6 PHEV (38.2 kWh) · 542 bhp",bhp:542,seats:"4",ves:"B",opt:0},
+  rr_lwb_sv_44:{s:"4.4L V8 TT MHEV · 606 bhp",bhp:606,seats:"5",ves:"C3",opt:0},
+  def_110_hse:{s:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",bhp:398,seats:"5",ves:"B",opt:0},
+  def_110_trophy:{s:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",bhp:398,seats:"5",ves:"B",opt:0},
+  def_130_8s:{s:"5.0L V8 SC · 420 bhp",bhp:420,seats:"8",ves:"C3",opt:0},
+  def_130_7s:{s:"5.0L V8 SC · 420 bhp",bhp:420,seats:"7",ves:"C3",opt:0},
+  def_110_octa:{s:"4.4L V8 TT MHEV · 626 bhp",bhp:626,seats:"5",ves:"C3",opt:0},
+  jag_fpace:{s:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",bhp:398,seats:"5",ves:"B",opt:0},
+  por_macan:{s:"2.0L I4 Turbo · 261 bhp",bhp:261,seats:"5",ves:"C2",opt:35000},
+  por_macan_ev:{s:"100 kWh · 355–630 bhp",bhp:355,seats:"5",ves:"A",opt:35000},
+  bmw_x3:{s:"2.0L I4 MHEV · 190 bhp",bhp:190,seats:"5",ves:"C1",opt:15000},
+  mb_glc:{s:"2.0L I4 MHEV · 204 bhp",bhp:204,seats:"5",ves:"C1",opt:15000},
+  mb_glc_ev:{s:"94 kWh · 483 bhp",bhp:483,seats:"5",ves:"A",opt:15000},
+  audi_q5:{s:"2.0L I4 MHEV · 201 bhp",bhp:201,seats:"5",ves:"C1",opt:15000},
+  audi_q6_ev:{s:"100 kWh · 322–382 bhp",bhp:322,seats:"5",ves:"A",opt:15000},
+  volvo_xc60:{s:"2.0L I4 MHEV · 247 bhp",bhp:247,seats:"5",ves:"C1",opt:5000},
+  lexus_nx:{s:"2.5L I4 HEV · 240 bhp",bhp:240,seats:"5",ves:"B",opt:5000},
+  maserati_grecale:{s:"2.0L I4 MHEV · 296 bhp",bhp:296,seats:"5",ves:"C2",opt:30000},
+  maserati_grecale_tr:{s:"3.0L V6 TT · 523 bhp",bhp:523,seats:"5",ves:"C3",opt:35000},
+  bmw_x5:{s:"3.0L I6 MHEV · 400 bhp",bhp:400,seats:"5",ves:"C2",opt:25000},
+  bmw_ix:{s:"100.1 kWh · 402–536 bhp",bhp:402,seats:"5",ves:"A",opt:20000},
+  bmw_x6:{s:"3.0L I6 MHEV · 375 bhp",bhp:375,seats:"5",ves:"C2",opt:25000},
+  bmw_x7:{s:"3.0L I6 MHEV · 375 bhp",bhp:375,seats:"7",ves:"C3",opt:25000},
+  mb_gle:{s:"3.0L I6 MHEV · 381 bhp",bhp:381,seats:"5/7",ves:"C2",opt:25000},
+  mb_gle_coupe:{s:"3.0L I6 MHEV · 381 bhp",bhp:381,seats:"5",ves:"C2",opt:25000},
+  mb_eqs_suv:{s:"118 kWh · 355 bhp",bhp:355,seats:"7",ves:"A",opt:20000},
+  mb_gls:{s:"3.0L I6 MHEV · 381 bhp",bhp:381,seats:"7",ves:"C3",opt:25000},
+  mb_maybach_gls:{s:"4.0L V8 TT MHEV · 550 bhp",bhp:550,seats:"4/5",ves:"C3",opt:30000},
+  mb_g500:{s:"3.0L I6 MHEV · 443 bhp",bhp:443,seats:"5",ves:"C3",opt:30000},
+  mb_g63:{s:"4.0L V8 TT MHEV · 577 bhp",bhp:577,seats:"5",ves:"C3",opt:35000},
+  por_cayenne:{s:"3.0L V6 Turbo · 348 bhp",bhp:348,seats:"5",ves:"C3",opt:45000},
+  por_cayenne_e:{s:"3.0L V6 PHEV (25.9 kWh) · 463 bhp",bhp:463,seats:"5",ves:"B",opt:45000},
+  por_cayenne_ev:{s:"113 kWh · 402 bhp",bhp:402,seats:"5",ves:"A",opt:40000},
+  por_cayenne_ev_top:{s:"113 kWh · 1,140 bhp",bhp:1140,seats:"5",ves:"A",opt:40000},
+  audi_q7:{s:"3.0L V6 MHEV · 335 bhp",bhp:335,seats:"7",ves:"C2",opt:20000},
+  audi_q8:{s:"3.0L V6 MHEV · 335 bhp",bhp:335,seats:"5",ves:"C2",opt:20000},
+  volvo_xc90:{s:"2.0L I4 MHEV · 247 bhp",bhp:247,seats:"7",ves:"C1",opt:5000},
+  volvo_ex90:{s:"111 kWh · 402–510 bhp",bhp:402,seats:"7",ves:"A",opt:5000},
+  lexus_rx:{s:"2.5L I4 HEV · 247 bhp",bhp:247,seats:"5",ves:"B",opt:5000},
+  lotus_eletre_600:{s:"112 kWh · 603 bhp",bhp:603,seats:"5",ves:"A",opt:20000},
+  lotus_eletre_900:{s:"112 kWh · 905 bhp",bhp:905,seats:"5",ves:"A",opt:20000},
+  denza_b5:{s:"1.5T PHEV (31.8 kWh) · 570 bhp",bhp:570,seats:"5",ves:"B",opt:0},
+  bentley_bentayga:{s:"4.0L V8 TT · 542 bhp",bhp:542,seats:"5",ves:"C3",opt:60000},
+  aston_dbx:{s:"4.0L V8 TT · 697–717 bhp",bhp:697,seats:"5",ves:"C3",opt:50000},
+  lambo_urus:{s:"4.0L V8 PHEV (25.9 kWh) · 789 bhp",bhp:789,seats:"5",ves:"B",opt:60000},
+  rr_cullinan:{s:"6.75L V12 TT · 563 bhp",bhp:563,seats:"5",ves:"C3",opt:80000}
+};
+const getSpecObj=id=>SPEC_MAP[id]||{s:"—",bhp:0,seats:"5",ves:"C2",opt:0};
 
 const DEFAULT_ANCHORS=[
   {id:"rr_evoque_s",group:"RANGE ROVER",make:"Land Rover",model:"Range Rover Evoque",trim:"1.5 S MHEV",pt:"MHEV",inclCoe:true,match:{familyTokens:["land","rover","evoque"],familyExclude:[],trimRequired:["1.5","s"],trimForbidden:["phev","premium"],pick:"min",fallbackToRange:true},rivals:["mb_glc","mb_glc_ev","bmw_x3","audi_q5","por_macan","por_macan_ev","volvo_xc60","lexus_nx"]},
@@ -360,66 +490,6 @@ const DEFAULT_RIVALS={
   rr_cullinan:{id:"rr_cullinan",make:"Rolls-Royce",name:"Cullinan",pt:"ICE",inclCoe:true,poaHint:true,match:{familyTokens:["rolls","royce","cullinan"],familyExclude:[],trimRequired:[],trimForbidden:[],pick:"min"}}
 };
 
-const SPEC_MAP={
-  rr_evoque:"1.5L I3 MHEV · 158 bhp",
-  rr_evoque_s:"1.5L I3 MHEV · 158 bhp",
-  rr_evoque_prem:"1.5L I3 MHEV · 158 bhp",
-  rr_velar_s:"3.0L I6 MHEV · 395 bhp",
-  rr_sport_s:"3.0L I6 MHEV · 355 bhp",
-  rr_sport_hse:"3.0L I6 MHEV · 395 bhp",
-  rr_swb_hse:"3.0L I6 PHEV (38.2 kWh) · 454 bhp",
-  rr_swb_ab:"3.0L I6 PHEV (38.2 kWh) · 454 bhp",
-  rr_lwb_sv:"3.0L I6 PHEV (38.2 kWh) · 542 bhp",
-  rr_lwb_sv_44:"4.4L V8 TT MHEV · 606 bhp",
-  def_110_hse:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",
-  def_110_trophy:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",
-  def_130_hse:"5.0L V8 SC · 420 bhp",
-  def_130_8s:"5.0L V8 SC · 420 bhp",
-  def_130_7s:"5.0L V8 SC · 420 bhp",
-  def_110_octa:"4.4L V8 TT MHEV · 626 bhp",
-  jag_fpace:"2.0L I4 PHEV (19.2 kWh) · 398 bhp",
-  jag_epace:"1.5L I3 MHEV · 158 bhp",
-  por_macan:"2.0L I4 Turbo · 261 bhp",
-  por_macan_ev:"100 kWh · 355–630 bhp",
-  bmw_x3:"2.0L I4 MHEV · 190 bhp",
-  mb_glc:"2.0L I4 MHEV · 204 bhp",
-  mb_glc_ev:"94 kWh · 483 bhp",
-  audi_q5:"2.0L I4 MHEV · 201 bhp",
-  audi_q6_ev:"100 kWh · 322–382 bhp",
-  volvo_xc60:"2.0L I4 MHEV · 247 bhp",
-  lexus_nx:"2.5L I4 HEV · 240 bhp",
-  maserati_grecale:"2.0L I4 MHEV · 296 bhp",
-  maserati_grecale_tr:"3.0L V6 TT · 523 bhp",
-  bmw_x5:"3.0L I6 MHEV · 400 bhp",
-  bmw_ix:"100.1 kWh · 402–536 bhp",
-  bmw_x6:"3.0L I6 MHEV · 375 bhp",
-  bmw_x7:"3.0L I6 MHEV · 375 bhp",
-  mb_gle:"3.0L I6 MHEV · 381 bhp",
-  mb_gle_coupe:"3.0L I6 MHEV · 381 bhp",
-  mb_eqs_suv:"118 kWh · 355 bhp",
-  mb_gls:"3.0L I6 MHEV · 381 bhp",
-  mb_maybach_gls:"4.0L V8 TT MHEV · 550 bhp",
-  mb_g500:"3.0L I6 MHEV · 443 bhp",
-  mb_g63:"4.0L V8 TT MHEV · 577 bhp",
-  por_cayenne:"3.0L V6 Turbo · 348 bhp",
-  por_cayenne_e:"3.0L V6 PHEV (25.9 kWh) · 463 bhp",
-  por_cayenne_ev:"113 kWh · 402 bhp",
-  por_cayenne_ev_top:"113 kWh · 1,140 bhp",
-  audi_q7:"3.0L V6 MHEV · 335 bhp",
-  audi_q8:"3.0L V6 MHEV · 335 bhp",
-  volvo_xc90:"2.0L I4 MHEV · 247 bhp",
-  volvo_ex90:"111 kWh · 402–510 bhp",
-  lexus_rx:"2.5L I4 HEV · 247 bhp",
-  lotus_eletre_600:"112 kWh · 603 bhp",
-  lotus_eletre_900:"112 kWh · 905 bhp",
-  denza_b5:"1.5T PHEV (31.8 kWh) · 570 bhp",
-  bentley_bentayga:"4.0L V8 TT · 542 bhp",
-  aston_dbx:"4.0L V8 TT · 697–717 bhp",
-  lambo_urus:"4.0L V8 PHEV (25.9 kWh) · 789 bhp",
-  rr_cullinan:"6.75L V12 TT · 563 bhp"
-};
-const getSpec=id=>SPEC_MAP[id]||"—";
-
 const DEFAULT_INTEL=[
   {id:"in_bmw_g65",year:"2027",window:"H1–H2 2027 SG",brand:"BMW",model:"X5 (G65) & iX5 60 xDrive",pt:"Multi",target:"Range Rover",threat:"HIGH",estPrice:"S$560k–S$630k OTR",specs:"5 powertrains (MHEV/PHEV/BEV/H2); 40 xDrive 400hp; iX5 800V 141–144 kWh",notes:"Unveiled Jun 2026 with Neue Klasse Panoramic iDrive. PML SG ROI open for 40 xDrive. Core threat to RR Sport and Defender 110."},
   {id:"in_mb_gle_gls",year:"2027",window:"H1 2027 SG",brand:"Mercedes-Benz",model:"GLE & GLS Facelift (2nd LCI)",pt:"MHEV",target:"Range Rover",threat:"HIGH",estPrice:"S$550k–S$720k OTR",specs:"MBUX Superscreen (3×12.3\"), MB.OS AI, upgraded 3.0L I6 MHEV",notes:"Revealing Jan 2027. Closes cabin-tech gap against RR Sport, Defender 110/130, and Range Rover SWB."},
@@ -444,7 +514,17 @@ const DEFAULT_INTEL=[
   {id:"in_lambo_lanz",year:"2029",window:"2028–2029 Global",brand:"Lamborghini",model:"Lanzador 2+2 Ultra-GT (PHEV Pivot)",pt:"PHEV",target:"Range Rover",threat:"MED",estPrice:"S$1.4M+ OTR",specs:"High-riding 2+2 Ultra-GT pivoted from pure EV to plug-in hybrid",notes:"Fills fourth-model slot between Revuelto/Temerario and Urus, chasing bespoke Range Rover SV / Ferrari buyers."}
 ];
 
-let state={tab:"pricing",basis:"otr",activeAnchorId:"rr_sport_s",pricesUrl:DEFAULT_PRICES_URL,ltaUrl:DEFAULT_LTA_URL,autoSync:true,overwriteManual:false,coe:{...DEFAULT_COE},showEstimatesPricing:true,showEstimatesBubble:true,pricesFeed:null,ltaFeed:null,ltaIsLive:false,ltaYear:"2026",ltaPeriod:"YTD",ltaCohort:"LUXURY",ltaTrendMake:"LAND ROVER",ltaTrendMode:"Q",ltaBubbleScale:"lin",ltaBubbleSize:"value",ltaSort:{col:"vol",dir:"desc"},intelFilter:{year:"ALL",target:"ALL",pt:"ALL",threat:"ALL"},manualEdits:{},customRivals:{},anchorRivalLinks:{},customIntel:[]};
+let state={
+  tab:"pricing",basis:"otr",taxMode:"2026",pricingMode:"comp",optParity:false,activeAnchorId:"rr_sport_s",
+  pricesUrl:DEFAULT_PRICES_URL,ltaUrl:DEFAULT_LTA_URL,histUrl:DEFAULT_HIST_URL,
+  autoSync:true,overwriteManual:false,coe:{...DEFAULT_COE},showEstimatesPricing:true,showEstimatesBubble:true,
+  pricesFeed:null,ltaFeed:null,histFeed:[],ltaIsLive:false,
+  ltaYear:"2026",ltaPeriod:"YTD",ltaCohort:"LUXURY",ltaTrendMake:"LAND ROVER",ltaTrendMode:"Q",
+  ltaBubbleScale:"lin",ltaBubbleSize:"value",ltaSort:{col:"vol",dir:"desc"},
+  intelFilter:{year:"ALL",target:"ALL",pt:"ALL",threat:"ALL"},
+  lrMix:{rr:45,def:45,disc:10},
+  manualEdits:{},optEdits:{},promoEdits:{},customRivals:{},anchorRivalLinks:{},customIntel:[]
+};
 let resolvedPrices={},ltaMakeIndex={},lastFilteredRaw=[];
 
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -456,16 +536,33 @@ const hasWord=(t,tok)=>new RegExp(`(?:^|\\s|-)${tok.replace(/[.*+?^${}()|[\]\\]/
 const getAllRivals=()=>({...DEFAULT_RIVALS,...state.customRivals});
 const getAnchorRivalIds=a=>state.anchorRivalLinks[a.id]||a.rivals||[];
 const ptTagClass=pt=>pt==="PHEV"?"tag-phev":((pt==="EV"||pt==="BEV")?"tag-ev":(pt==="ICE"?"tag-ice":(pt==="Multi"?"tag-est":"tag-mhev")));
-const effectivePrice=(p,allowEst=true)=>(!p||p.price==null||(!allowEst&&p.status==="estimate"))?null:((state.basis==="otr"&&p.inclCoe===false)?p.price+(state.coe.catB||0):p.price);
+const vesTagClass=v=>v==="A"?"tag-ves-a":(v==="B"?"tag-ves-b":"tag-ves-c");
+
+function getOptAdj(id,isAnchor){
+  if(isAnchor||!state.optParity)return 0;
+  return state.optEdits[id]!=null?state.optEdits[id]:(getSpecObj(id).opt||0);
+}
+function getPromoAdj(id){return state.promoEdits[id]||0;}
+function getVesDelta(id){return state.taxMode==="2027"?(VES_2027_DELTA[getSpecObj(id).ves]||0):0;}
+
+function effectivePrice(id,p,allowEst=true,isAnchor=false){
+  if(!p||p.price==null||(!allowEst&&p.status==="estimate"))return null;
+  let base=(state.basis==="otr"&&p.inclCoe===false)?p.price+(state.coe.catB||0):p.price;
+  base+=getVesDelta(id);
+  base+=getOptAdj(id,isAnchor);
+  base-=getPromoAdj(id);
+  return Math.max(0,base);
+}
 
 function loadPersisted(){
   try{
-    const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("jlr_pricing_lta_studio_v4")||localStorage.getItem("jlr_pricing_lta_studio_v3");
+    const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("jlr_pricing_lta_studio_v5");
     if(!raw)return; const s=JSON.parse(raw);
     if(s.pricesUrl)state.pricesUrl=s.pricesUrl; if(s.ltaUrl)state.ltaUrl=s.ltaUrl;
     if(typeof s.autoSync==="boolean")state.autoSync=s.autoSync; if(typeof s.overwriteManual==="boolean")state.overwriteManual=s.overwriteManual;
-    if(s.manualEdits)state.manualEdits=s.manualEdits; if(s.customRivals)state.customRivals=s.customRivals;
-    if(Array.isArray(s.customIntel))state.customIntel=s.customIntel;
+    if(s.manualEdits)state.manualEdits=s.manualEdits; if(s.optEdits)state.optEdits=s.optEdits; if(s.promoEdits)state.promoEdits=s.promoEdits;
+    if(s.customRivals)state.customRivals=s.customRivals; if(Array.isArray(s.customIntel))state.customIntel=s.customIntel;
+    if(s.lrMix)state.lrMix=s.lrMix;
     if(localStorage.getItem(STORAGE_KEY)&&s.anchorRivalLinks)state.anchorRivalLinks=s.anchorRivalLinks;
     if(s.coe&&s.coe.catB)state.coe=s.coe;
   }catch(e){}
@@ -474,13 +571,13 @@ function saveSettings(){
   const a=document.getElementById("chkAutoSync"),o=document.getElementById("chkOverwriteManual"),p=document.getElementById("pricesUrlInput"),l=document.getElementById("ltaUrlInput");
   if(a)state.autoSync=a.checked; if(o)state.overwriteManual=o.checked;
   if(p&&p.value.trim())state.pricesUrl=p.value.trim(); if(l&&l.value.trim())state.ltaUrl=l.value.trim();
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({pricesUrl:state.pricesUrl,ltaUrl:state.ltaUrl,autoSync:state.autoSync,overwriteManual:state.overwriteManual,manualEdits:state.manualEdits,customRivals:state.customRivals,anchorRivalLinks:state.anchorRivalLinks,customIntel:state.customIntel,coe:state.coe}));}catch(e){}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({pricesUrl:state.pricesUrl,ltaUrl:state.ltaUrl,autoSync:state.autoSync,overwriteManual:state.overwriteManual,manualEdits:state.manualEdits,optEdits:state.optEdits,promoEdits:state.promoEdits,customRivals:state.customRivals,anchorRivalLinks:state.anchorRivalLinks,customIntel:state.customIntel,lrMix:state.lrMix,coe:state.coe}));}catch(e){}
 }
 function resetLocalData(){
-  if(!confirm("Clear manual edits, custom rivals, custom intel notes, and reset feed URLs?"))return;
-  [STORAGE_KEY,"jlr_pricing_lta_studio_v4","jlr_pricing_lta_studio_v3"].forEach(k=>localStorage.removeItem(k));
-  state.manualEdits={};state.customRivals={};state.anchorRivalLinks={};state.customIntel=[];
-  state.pricesUrl=DEFAULT_PRICES_URL;state.ltaUrl=DEFAULT_LTA_URL;state.coe={...DEFAULT_COE};
+  if(!confirm("Clear manual edits, option/promo adjustments, custom rivals, custom intel, and reset URLs?"))return;
+  [STORAGE_KEY,"jlr_pricing_lta_studio_v5"].forEach(k=>localStorage.removeItem(k));
+  state.manualEdits={};state.optEdits={};state.promoEdits={};state.customRivals={};state.anchorRivalLinks={};state.customIntel=[];
+  state.lrMix={rr:45,def:45,disc:10};state.pricesUrl=DEFAULT_PRICES_URL;state.ltaUrl=DEFAULT_LTA_URL;state.coe={...DEFAULT_COE};
   syncModalInputs();renderCoeBar();recomputeMatches();renderAll();
 }
 async function fetchJsonWithFallback(primaryUrl,relPath){
@@ -490,7 +587,16 @@ async function fetchJsonWithFallback(primaryUrl,relPath){
   for(const u of urls){try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status}`);return await r.json();}catch(e){err=e;}}
   throw err||new Error("Fetch failed");
 }
-async function syncAllFeeds(manual){await Promise.allSettled([fetchPricesFeed(true),syncLtaFeed(manual)]);}
+async function syncAllFeeds(manual){await Promise.allSettled([fetchPricesFeed(true),syncLtaFeed(manual),syncHistFeed()]);}
+
+async function syncHistFeed(){
+  const pill=document.getElementById("histStatusPill");
+  try{
+    const data=await fetchJsonWithFallback(state.histUrl,"./price_history.json");
+    if(Array.isArray(data)){state.histFeed=data;pill.className="pill live";pill.innerHTML=`<span class="dot green"></span> History: <strong>${data.length}</strong>`;}
+  }catch(e){pill.className="pill";pill.innerHTML=`<span class="dot"></span> History: <strong>0</strong>`;}
+  renderHistoryChart();
+}
 
 function matchWithRule(rule,models,ignoreTrimReq=false){
   const cands=[];
@@ -529,7 +635,7 @@ function recomputeMatches(){
   };
   DEFAULT_ANCHORS.forEach(resolve);Object.values(getAllRivals()).forEach(resolve);resolvedPrices=next;
   const pill=document.getElementById("priceStatusPill");
-  if(state.pricesFeed){const tot=state.pricesFeed.count||models.length;pill.className=tot>0?"pill live":"pill warn";pill.innerHTML=`<span class="dot ${tot>0?"green":"amber"}"></span> Prices: <strong>${esc(state.pricesFeed.last_updated||"Loaded")}</strong> &middot; ${liveM} live, ${estM} est / ${tot} in feed`;}
+  if(state.pricesFeed){const tot=state.pricesFeed.count||models.length;pill.className=tot>0?"pill live":"pill warn";pill.innerHTML=`<span class="dot ${tot>0?"green":"amber"}"></span> Prices: <strong>${esc(state.pricesFeed.last_updated||"Loaded")}</strong> &middot; ${liveM} live, ${estM} est / ${tot}`;}
   else{pill.className="pill warn";pill.innerHTML=`<span class="dot amber"></span> Prices: <strong>Not Synced</strong>`;}
 }
 async function fetchPricesFeed(applyNow){
@@ -595,6 +701,9 @@ function renderCoeBar(){document.getElementById("coeRoundLabel").textContent=sta
 
 function switchTab(t){state.tab=t;["pricing","lta","intel"].forEach(k=>{document.getElementById("tabBtn"+k[0].toUpperCase()+k.slice(1)).classList.toggle("active",t===k);document.getElementById("view"+k[0].toUpperCase()+k.slice(1)).classList.toggle("hidden",t!==k);});if(t==="lta")renderLtaView();if(t==="intel")renderIntelView();}
 function setBasis(b){state.basis=b;document.getElementById("basisOtr").classList.toggle("active",b==="otr");document.getElementById("basisListed").classList.toggle("active",b==="listed");renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
+function setTaxMode(m){state.taxMode=m;document.getElementById("tax2026").classList.toggle("active",m==="2026");document.getElementById("tax2027").classList.toggle("active",m==="2027");renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
+function setPricingMode(m){state.pricingMode=m;document.getElementById("modeComp").classList.toggle("active",m==="comp");document.getElementById("modeWalk").classList.toggle("active",m==="walk");renderPricingView();}
+function toggleOptParity(){state.optParity=document.getElementById("chkOptParity").checked;renderPricingView();}
 function toggleEstimates(sc){if(sc==="pricing"){state.showEstimatesPricing=document.getElementById("chkShowEstPricing").checked;renderPricingView();}else{state.showEstimatesBubble=document.getElementById("chkBubbleEst").checked;renderLtaBubbleChart();}}
 function setLtaPeriod(p){state.ltaPeriod=p;document.querySelectorAll("#ltaPeriodGroup button").forEach(b=>b.classList.toggle("active",b.dataset.p===p));renderLtaView();renderPricingView();}
 function setLtaCohort(c){state.ltaCohort=c;document.querySelectorAll("#ltaCohortGroup button").forEach(b=>b.classList.toggle("active",b.dataset.c===c));renderLtaView();}
@@ -613,47 +722,151 @@ function renderPricingView(){
   for(const g of["RANGE ROVER","DEFENDER","JAGUAR"]){
     railHtml+=`<div class="rail-group-label">${g}</div>`;
     for(const a of DEFAULT_ANCHORS.filter(x=>x.group===g)){
-      const rp=resolvedPrices[a.id]||{price:null,status:"poa",inclCoe:true},disp=effectivePrice(rp,allowEst);
-      railHtml+=`<div class="jlr-item ${a.id===state.activeAnchorId?"active":""}" onclick="selectAnchor('${a.id}')"><div><div class="jlr-model">${esc(a.model)}</div><div class="jlr-trim">${esc(a.trim)}</div><div class="mini-note" style="font-size:10.5px;color:var(--dm);margin-top:2px">${esc(getSpec(a.id))}</div></div><div class="jlr-price"><div class="amt ${disp==null?"muted":""}">${disp==null?(rp.poaHint?"POA":"Unlisted"):fmtSgd(disp)}</div><div class="jlr-tags">${statusBadgeHtml(rp,allowEst)}<span class="tag ${ptTagClass(a.pt)}">${esc(a.pt)}</span></div></div></div>`;
+      const rp=resolvedPrices[a.id]||{price:null,status:"poa",inclCoe:true},disp=effectivePrice(a.id,rp,allowEst,true),sp=getSpecObj(a.id);
+      railHtml+=`<div class="jlr-item ${a.id===state.activeAnchorId?"active":""}" onclick="selectAnchor('${a.id}')"><div><div class="jlr-model">${esc(a.model)}</div><div class="jlr-trim">${esc(a.trim)}</div><div class="mini-note" style="font-size:10px;color:var(--dm);margin-top:2px">${esc(sp.s)} &middot; ${sp.seats}s</div></div><div class="jlr-price"><div class="amt ${disp==null?"muted":""}">${disp==null?(rp.poaHint?"POA":"Unlisted"):fmtSgd(disp)}</div><div class="jlr-tags">${statusBadgeHtml(rp,allowEst)}<span class="tag ${vesTagClass(sp.ves)}">VES ${sp.ves}</span><span class="tag ${ptTagClass(a.pt)}">${esc(a.pt)}</span></div></div></div>`;
     }
   }
   document.getElementById("jlrRail").innerHTML=railHtml;
 
   const anchor=DEFAULT_ANCHORS.find(a=>a.id===state.activeAnchorId)||DEFAULT_ANCHORS[0];
-  const arp=resolvedPrices[anchor.id]||{price:null,status:"poa",inclCoe:true},anchorVal=effectivePrice(arp,allowEst),anchorVol=getMakePeriodVol(anchor.make);
-  document.getElementById("pricingLtaTag").textContent=`${state.ltaPeriod} ${state.ltaYear}`;
+  const arp=resolvedPrices[anchor.id]||{price:null,status:"poa",inclCoe:true},anchorVal=effectivePrice(anchor.id,arp,allowEst,true),anchorVol=getMakePeriodVol(anchor.make),asp=getSpecObj(anchor.id);
+  const vesD=getVesDelta(anchor.id);
   const anchorMeta=arp.status==="estimate"&&allowEst?`Est. via <strong>${esc(arp.sourceLabel||"SG Market")}</strong> (${esc(arp.scrapedModel||"")})`:(arp.scrapedModel&&arp.status==="live"?`Matched Sgcarmart row: <strong>${esc(arp.scrapedModel)}</strong>`:"No published live AD price &mdash; enter a manual price on the right if needed");
 
-  document.getElementById("anchorHero").innerHTML=`<div><div class="mini-note" style="text-transform:uppercase;font-weight:700;color:var(--gdb)">${esc(anchor.make)} &bull; Selected Anchor</div><div style="font-size:21px;font-weight:800;margin-top:2px">${esc(anchor.model)} <span style="font-weight:400;color:var(--mu)">${esc(anchor.trim)}</span></div><div class="hero-meta">${anchorMeta}${arp.url?` &middot; <a href="${esc(arp.url)}" target="_blank" rel="noopener">Source &#x2197;</a>`:""}</div></div><div style="text-align:right"><div class="hero-price ${anchorVal==null?"muted":""}">${fmtSgd(anchorVal)}</div><div class="hero-meta" style="display:flex;justify-content:flex-end;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px">${statusBadgeHtml(arp,allowEst)}<span class="tag ${ptTagClass(anchor.pt)}">${esc(anchor.pt)}</span><span class="pill" style="padding:2px 8px;font-size:11px;color:var(--tx)">${esc(getSpec(anchor.id))}</span><input type="number" class="inline-price-input" value="${(arp.price!=null&&(allowEst||arp.status!=="estimate"))?Math.round(arp.price):""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}',this.value,${arp.inclCoe!==false})" />${state.manualEdits[anchor.id]?`<button class="btn-sm" onclick="clearManualEdit('${esc(anchor.id)}')">Revert</button>`:""}${anchorVol!=null?`<span class="pill" style="padding:2px 8px;font-size:11px">LTA ${esc(anchor.make)} ${state.ltaPeriod} ${state.ltaYear}: <strong>${fmtInt(anchorVol)}</strong></span>`:""}</div></div>`;
+  document.getElementById("anchorHero").innerHTML=`<div><div class="mini-note" style="text-transform:uppercase;font-weight:700;color:var(--gdb)">${esc(anchor.make)} &bull; Selected Anchor ${state.taxMode==="2027"?`&bull; 2027 VES +${fmtSgd(vesD)}`:""}</div><div style="font-size:21px;font-weight:800;margin-top:2px">${esc(anchor.model)} <span style="font-weight:400;color:var(--mu)">${esc(anchor.trim)}</span></div><div class="hero-meta">${anchorMeta}${arp.url?` &middot; <a href="${esc(arp.url)}" target="_blank" rel="noopener">Source &#x2197;</a>`:""}</div></div><div style="text-align:right"><div class="hero-price ${anchorVal==null?"muted":""}">${fmtSgd(anchorVal)}</div><div class="hero-meta" style="display:flex;justify-content:flex-end;gap:5px;align-items:center;flex-wrap:wrap;margin-top:6px">${statusBadgeHtml(arp,allowEst)}<span class="tag ${vesTagClass(asp.ves)}">VES ${asp.ves}</span><span class="tag ${ptTagClass(anchor.pt)}">${esc(anchor.pt)}</span><span class="pill" style="padding:2px 8px;font-size:11px;color:var(--tx)">${esc(asp.s)} &middot; ${asp.seats}-seat</span><input type="number" class="inline-price-input" value="${(arp.price!=null&&(allowEst||arp.status!=="estimate"))?Math.round(arp.price):""}" placeholder="Manual S$" onchange="editItemPrice('${esc(anchor.id)}',this.value,${arp.inclCoe!==false})" />${state.manualEdits[anchor.id]?`<button class="btn-sm" onclick="clearManualEdit('${esc(anchor.id)}')">Revert</button>`:""}${anchorVol!=null?`<span class="pill" style="padding:2px 8px;font-size:11px">LTA ${state.ltaPeriod}: <strong>${fmtInt(anchorVol)}</strong></span>`:""}</div></div>`;
 
-  const ptFilter=document.getElementById("ptFilter").value,allR=getAllRivals();
+  const ptFilter=document.getElementById("ptFilter").value;
+
+  if(state.pricingMode==="walk"){
+    // JLR INTERNAL LINEUP PRICE-WALK MODE
+    const jlrList=DEFAULT_ANCHORS.filter(a=>ptFilter==="ALL"||a.pt===ptFilter).map(a=>{
+      const rp=resolvedPrices[a.id]||{price:null,status:"poa",inclCoe:true};
+      return{id:a.id,a,rp,val:effectivePrice(a.id,rp,allowEst,true),sp:getSpecObj(a.id)};
+    }).sort((x,y)=>(x.val??9e9)-(y.val??9e9));
+    const priced=jlrList.filter(x=>x.val!=null),maxP=Math.max(1,...priced.map(x=>x.val));
+    document.getElementById("priceLadder").innerHTML=priced.map((x,idx)=>{
+      const pct=Math.max(6,Math.round((x.val/maxP)*100)),prev=idx>0?priced[idx-1].val:null,step=prev!=null?x.val-prev:null;
+      const isAct=x.id===anchor.id;
+      return`<div class="ladder-row"><div><div class="ladder-name">${esc(x.a.model)} ${esc(x.a.trim)}</div><div class="ladder-sub">${esc(x.sp.s)} &middot; ${x.sp.seats}s &middot; VES ${x.sp.ves}</div></div><div class="bar-track"><div class="bar-fill ${isAct?"anchor":"rival-live"}" style="width:${pct}%">${pct>=22?esc(x.a.group):""}</div></div><div class="ladder-val"><div>${fmtSgd(x.val)}</div><div class="ladder-delta" style="color:var(--mu)">${step!=null?`+${fmtSgd(step)} step`:"ENTRY"}</div></div></div>`;
+    }).join("");
+    document.getElementById("matrixTitle").textContent="JLR Internal Lineup Price-Walk";
+    document.getElementById("matrixCount").textContent=`${jlrList.length} JLR trims`;
+    document.getElementById("matrixHead").innerHTML=`<tr><th>JLR Model / Trim</th><th>Engine / Power</th><th>Seats</th><th>VES</th><th>Status</th><th class="num">Display Price</th><th class="num">S$/bhp</th><th class="num">Step-Up</th></tr>`;
+    let prevV=null;
+    document.getElementById("competitorTableBody").innerHTML=jlrList.map(x=>{
+      const step=(x.val!=null&&prevV!=null)?x.val-prevV:null; if(x.val!=null)prevV=x.val;
+      const spb=(x.val&&x.sp.bhp)?fmtSgd(x.val/x.sp.bhp):"—";
+      return`<tr class="${x.id===anchor.id?"highlight-lr":""} clickable" onclick="selectAnchor('${x.id}')"><td><strong>${esc(x.a.model)}</strong><div class="mini-note">${esc(x.a.trim)}</div></td><td style="font-size:11px;color:#cbd5e1;white-space:nowrap">${esc(x.sp.s)}</td><td>${x.sp.seats}</td><td><span class="tag ${vesTagClass(x.sp.ves)}">${x.sp.ves}</span></td><td>${statusBadgeHtml(x.rp,allowEst)}</td><td class="num"><strong>${fmtSgd(x.val)}</strong></td><td class="num">${spb}</td><td class="num" style="color:var(--mu)">${step!=null?"+"+fmtSgd(step):"—"}</td></tr>`;
+    }).join("");
+    renderHistoryChart();
+    return;
+  }
+
+  // COMPETITOR MODE
+  const allR=getAllRivals();
   const rivalObjs=getAnchorRivalIds(anchor).map(id=>allR[id]).filter(r=>r&&(ptFilter==="ALL"||r.pt===ptFilter));
-  const pricedRows=[...(anchorVal!=null?[{id:anchor.id,isAnchor:true,name:`${anchor.model} ${anchor.trim}`,pt:anchor.pt,rp:arp,val:anchorVal}]:[]),...rivalObjs.map(r=>{const rp=resolvedPrices[r.id]||{price:null,status:"poa",inclCoe:r.inclCoe};return{id:r.id,isAnchor:false,name:`${r.make} ${r.name}`,pt:r.pt,rp,val:effectivePrice(rp,allowEst)};}).filter(x=>x.val!=null)].sort((a,b)=>a.val-b.val);
+  const pricedRows=[...(anchorVal!=null?[{id:anchor.id,isAnchor:true,name:`${anchor.model} ${anchor.trim}`,pt:anchor.pt,rp:arp,val:anchorVal}]:[]),...rivalObjs.map(r=>{const rp=resolvedPrices[r.id]||{price:null,status:"poa",inclCoe:r.inclCoe};return{id:r.id,isAnchor:false,name:`${r.make} ${r.name}`,pt:r.pt,rp,val:effectivePrice(r.id,rp,allowEst,false)};}).filter(x=>x.val!=null)].sort((a,b)=>a.val-b.val);
 
   const maxP=Math.max(1,...pricedRows.map(r=>r.val));
   document.getElementById("priceLadder").innerHTML=pricedRows.length?pricedRows.map(r=>{
-    const pct=Math.max(6,Math.round((r.val/maxP)*100)),hasD=!r.isAnchor&&anchorVal!=null,diff=hasD?r.val-anchorVal:0;
+    const pct=Math.max(6,Math.round((r.val/maxP)*100)),hasD=!r.isAnchor&&anchorVal!=null,diff=hasD?r.val-anchorVal:0,sp=getSpecObj(r.id);
     const diffTxt=r.isAnchor?"ANCHOR":(hasD?`${diff>=0?"+":"-"}${fmtSgd(Math.abs(diff))}`:"—");
     const diffCls=r.isAnchor?"color:var(--gdb)":(hasD?(diff>0?"color:#34d399":"color:#fb7185"):"color:var(--mu)");
     const barCls=r.isAnchor?"anchor":(r.rp.status==="manual"?"rival-manual":(r.rp.status==="estimate"?"rival-est":"rival-live"));
-    return`<div class="ladder-row"><div><div class="ladder-name" title="${esc(r.name)}">${esc(r.name)}</div><div class="ladder-sub">${esc(getSpec(r.id))} &middot; ${r.rp.status==="estimate"?esc(r.rp.sourceLabel||"Estimate"):(r.rp.inclCoe===false&&state.basis==="otr"?"w/o COE + Cat B":(r.rp.inclCoe===false?"w/o COE":"incl. COE"))}</div></div><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%">${pct>=24?esc(r.rp.status==="estimate"?"EST":r.rp.status.toUpperCase()):""}</div></div><div class="ladder-val"><div>${fmtSgd(r.val)}</div><div class="ladder-delta" style="${diffCls}">${diffTxt}</div></div></div>`;
+    const optTag=(!r.isAnchor&&state.optParity&&getOptAdj(r.id,false)>0)?` · +$${Math.round(getOptAdj(r.id,false)/1000)}k opt`:"";
+    return`<div class="ladder-row"><div><div class="ladder-name" title="${esc(r.name)}">${esc(r.name)}</div><div class="ladder-sub">${esc(sp.s)} &middot; VES ${sp.ves}${optTag}</div></div><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%">${pct>=24?esc(r.rp.status==="estimate"?"EST":r.rp.status.toUpperCase()):""}</div></div><div class="ladder-val"><div>${fmtSgd(r.val)}</div><div class="ladder-delta" style="${diffCls}">${diffTxt}</div></div></div>`;
   }).join(""):`<div class="mini-note" style="padding:12px 0">No priced models in this shortlist. Sync <code>prices.json</code> or enter manual prices below.</div>`;
 
+  document.getElementById("matrixTitle").textContent="Matched Competitor Matrix";
   document.getElementById("matrixCount").textContent=`${rivalObjs.length} rivals shown`;
+  document.getElementById("matrixHead").innerHTML=`<tr><th>Model / Trim</th><th>Engine / Power</th><th>VES</th><th>Status</th><th class="num">Base Price</th><th class="num" title="Option parity (+$) / Promo (-$)">Opt / Promo</th><th class="num">Adj. Price</th><th class="num">vs. Anchor</th><th class="num">S$/bhp</th><th class="num">LTA</th><th class="num"></th></tr>`;
+
   document.getElementById("competitorTableBody").innerHTML=rivalObjs.map(r=>{
-    const rp=resolvedPrices[r.id]||{price:null,status:"poa",inclCoe:r.inclCoe},val=effectivePrice(rp,allowEst);
+    const rp=resolvedPrices[r.id]||{price:null,status:"poa",inclCoe:r.inclCoe},val=effectivePrice(r.id,rp,allowEst,false),sp=getSpecObj(r.id);
     const hasD=val!=null&&anchorVal!=null,diff=hasD?val-anchorVal:null,diffPct=hasD&&anchorVal?((diff/anchorVal)*100).toFixed(1):null,vol=getMakePeriodVol(r.make);
-    const sub=(rp.status==="estimate"&&allowEst)?`Est. via ${rp.sourceLabel||"Market Benchmark"}`:(rp.status==="live"&&rp.scrapedModel?rp.scrapedModel:(rp.status==="manual"?"Manual entry":(rp.poaHint?"POA on Sgcarmart":"Not currently listed")));
+    const sub=(rp.status==="estimate"&&allowEst)?`Est. via ${rp.sourceLabel||"Market"}`:(rp.status==="live"&&rp.scrapedModel?rp.scrapedModel:(rp.status==="manual"?"Manual":(rp.poaHint?"POA":"Unlisted")));
     const inp=(rp.price!=null&&(allowEst||rp.status!=="estimate"))?Math.round(rp.price):"";
-    return`<tr><td><div style="font-weight:600">${esc(r.make)} ${esc(r.name)}</div><div class="mini-note">${esc(sub)}</div></td><td style="font-size:11.5px;color:#cbd5e1;white-space:nowrap">${esc(getSpec(r.id))}</td><td><span class="tag ${ptTagClass(r.pt)}">${esc(r.pt)}</span></td><td>${statusBadgeHtml(rp,allowEst)}</td><td class="num"><div style="display:inline-flex;gap:4px;align-items:center"><input type="number" class="inline-price-input" value="${inp}" placeholder="POA / Enter S$" onchange="editItemPrice('${esc(r.id)}',this.value,${rp.inclCoe!==false})" />${state.manualEdits[r.id]?`<button class="btn-sm" onclick="clearManualEdit('${esc(r.id)}')">&#x21ba;</button>`:""}</div>${val!=null&&rp.inclCoe===false&&state.basis==="otr"?`<div class="mini-note">OTR: ${fmtSgd(val)}</div>`:""}</td><td class="num" style="color:${!hasD?"var(--dm)":(diff>0?"#34d399":(diff<0?"#fb7185":"var(--mu)"))};font-weight:600">${hasD?`${diff>=0?"+":"-"}${fmtSgd(Math.abs(diff))}<div class="mini-note">${diff>=0?"+":""}${diffPct}%</div>`:"—"}</td><td class="num">${vol!=null?fmtInt(vol):"—"}</td><td class="num"><button class="btn-sm" onclick="removeRivalFromAnchor('${esc(anchor.id)}','${esc(r.id)}')">&#x2715;</button></td></tr>`;
-  }).join("")||`<tr><td colspan="8" style="text-align:center;color:var(--mu);padding:20px">No competitors match this filter.</td></tr>`;
+    const optV=state.optEdits[r.id]!=null?state.optEdits[r.id]:(sp.opt||0),promoV=state.promoEdits[r.id]||0;
+    const spb=(val&&sp.bhp)?fmtSgd(val/sp.bhp):"—";
+    return`<tr><td><div style="font-weight:600">${esc(r.make)} ${esc(r.name)}</div><div class="mini-note">${esc(sub)} &middot; ${sp.seats}s</div></td><td style="font-size:11px;color:#cbd5e1;white-space:nowrap">${esc(sp.s)}</td><td><span class="tag ${vesTagClass(sp.ves)}">${sp.ves}</span></td><td>${statusBadgeHtml(rp,allowEst)}</td><td class="num"><input type="number" class="inline-price-input" value="${inp}" placeholder="POA / S$" onchange="editItemPrice('${esc(r.id)}',this.value,${rp.inclCoe!==false})" /></td><td class="num"><div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end"><input type="number" class="inline-mini-input" value="${optV}" title="Option Parity +S$ (active when Spec-Adjusted is checked)" onchange="editOptAdj('${esc(r.id)}',this.value)" placeholder="+Opt" /><input type="number" class="inline-mini-input" value="${promoV||""}" title="Est. Promo / Discount -S$" onchange="editPromoAdj('${esc(r.id)}',this.value)" placeholder="-Promo" /></div></td><td class="num"><strong>${fmtSgd(val)}</strong></td><td class="num" style="color:${!hasD?"var(--dm)":(diff>0?"#34d399":(diff<0?"#fb7185":"var(--mu)"))};font-weight:600">${hasD?`${diff>=0?"+":"-"}${fmtSgd(Math.abs(diff))}<div class="mini-note">${diff>=0?"+":""}${diffPct}%</div>`:"—"}</td><td class="num" style="font-size:11px;color:var(--mu)">${spb}</td><td class="num">${vol!=null?fmtInt(vol):"—"}</td><td class="num"><button class="btn-sm" onclick="removeRivalFromAnchor('${esc(anchor.id)}','${esc(r.id)}')">&#x2715;</button></td></tr>`;
+  }).join("")||`<tr><td colspan="11" style="text-align:center;color:var(--mu);padding:20px">No competitors match this filter.</td></tr>`;
+
+  populateHistRivalSelect(rivalObjs);
+  renderHistoryChart();
+}
+
+function populateHistRivalSelect(rivalObjs){
+  const sel=document.getElementById("histRivalSel"); if(!sel)return;
+  const cur=sel.value;
+  sel.innerHTML=rivalObjs.map(r=>`<option value="${esc(r.id)}" ${r.id===cur?"selected":""}>vs. ${esc(r.make)} ${esc(r.name)}</option>`).join("");
+}
+function renderHistoryChart(){
+  const wrap=document.getElementById("histSvgWrap"),sub=document.getElementById("histSub");
+  const anchor=DEFAULT_ANCHORS.find(a=>a.id===state.activeAnchorId)||DEFAULT_ANCHORS[0];
+  const rId=document.getElementById("histRivalSel")?.value,rival=getAllRivals()[rId];
+  if(!state.histFeed||state.histFeed.length<2){
+    wrap.innerHTML=`<div class="mini-note" style="padding:18px;text-align:center;background:#0d1118;border-radius:8px;border:1px solid var(--bds)">${state.histFeed.length===1?`1 snapshot logged (${esc(state.histFeed[0].date)}). Run <code>sync_cars.sh</code> on another day to plot the price &amp; index trend line.`:`Run the Termux <code>price_history.json</code> patch to start recording bi-weekly price &amp; Relative Index history.`}</div>`;
+    return;
+  }
+  const pts=[];
+  for(const h of state.histFeed){
+    const ms=Object.entries(h.models||{}).map(([model,v])=>({model,price_min:v.p,price_max:v.pm,incl_coe:v.c,is_estimate:v.e}));
+    const am=findBestMatch(anchor,ms),rm=rival?findBestMatch(rival,ms):null;
+    const ap=am?((state.basis==="otr"&&am.row.incl_coe===false)?am.value+state.coe.catB:am.value):null;
+    const rp=rm?((state.basis==="otr"&&rm.row.incl_coe===false)?rm.value+state.coe.catB:rm.value):null;
+    if(ap||rp)pts.push({d:h.date.slice(5),ap,rp,idx:(ap&&rp)?(ap/rp):null});
+  }
+  if(pts.length<2){wrap.innerHTML=`<div class="mini-note" style="padding:16px;text-align:center">Not enough matching history points for this pair yet.</div>`;return;}
+  const vals=pts.flatMap(p=>[p.ap,p.rp]).filter(Boolean),minV=Math.min(...vals)*0.95,maxV=Math.max(...vals)*1.05;
+  const W=640,H=180,pL=54,pR=20,pT=16,pB=28,iW=W-pL-pR,iH=H-pT-pB;
+  const sx=i=>pL+(i/(pts.length-1))*iW,sy=v=>pT+iH-((v-minV)/Math.max(1,maxV-minV))*iH;
+  const line=(key,col)=>{const d=pts.map((p,i)=>p[key]!=null?`${sx(i)},${sy(p[key])}`:null).filter(Boolean).join(" ");return d?`<polyline fill="none" stroke="${col}" stroke-width="2.2" points="${d}"/>`:"";};
+  const last=pts[pts.length-1];
+  sub.innerHTML=`Latest Relative Index (${esc(anchor.model)} &divide; ${esc(rival?rival.name:"Rival")}): <strong>${last.idx?last.idx.toFixed(2)+"x":"—"}</strong>`;
+  let g="";for(let i=0;i<=3;i++){const y=pT+(iH*i)/3,v=maxV-((maxV-minV)*i)/3;g+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#1f293a"/><text x="${pL-6}" y="${y+3}" text-anchor="end" fill="#7c8ca3" font-size="9.5">$${Math.round(v/1000)}k</text>`;}
+  const xl=pts.map((p,i)=>(i===0||i===pts.length-1||i%Math.ceil(pts.length/5)===0)?`<text x="${sx(i)}" y="${H-8}" text-anchor="middle" fill="#7c8ca3" font-size="9.5">${esc(p.d)}</text>`:"").join("");
+  wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}${line("ap","#eccb5c")}${line("rp","#38bdf8")}${xl}</svg>`;
 }
 
 function selectAnchor(id){state.activeAnchorId=id;renderPricingView();}
 function editItemPrice(id,v,inclCoe){const t=String(v||"").trim();if(!t){clearManualEdit(id);return;}const n=parseInt(t,10);if(!n||n<50000)return;state.manualEdits[id]={price:n,inclCoe};saveSettings();recomputeMatches();renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
 function clearManualEdit(id){delete state.manualEdits[id];saveSettings();recomputeMatches();renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
+function editOptAdj(id,v){state.optEdits[id]=parseInt(v,10)||0;saveSettings();renderPricingView();}
+function editPromoAdj(id,v){state.promoEdits[id]=parseInt(v,10)||0;saveSettings();renderPricingView();}
 function removeRivalFromAnchor(aid,rid){const a=DEFAULT_ANCHORS.find(x=>x.id===aid);if(!a)return;state.anchorRivalLinks[aid]=[...getAnchorRivalIds(a)].filter(id=>id!==rid);saveSettings();renderPricingView();}
 
+function copyExecSummary(){
+  const a=DEFAULT_ANCHORS.find(x=>x.id===state.activeAnchorId)||DEFAULT_ANCHORS[0],arp=resolvedPrices[a.id]||{},av=effectivePrice(a.id,arp,state.showEstimatesPricing,true),asp=getSpecObj(a.id);
+  const allR=getAllRivals(),rivals=getAnchorRivalIds(a).map(id=>allR[id]).filter(Boolean);
+  let txt=`JLR COMPETITIVE PRICING BRIEF (${state.coe.label} | ${state.basis.toUpperCase()} | ${state.taxMode} Tax${state.optParity?" | Spec-Adjusted":""})\n`;
+  txt+=`ANCHOR: ${a.model} ${a.trim} (${asp.s}, VES ${asp.ves}) — ${fmtSgd(av)}\n\n`;
+  for(const r of rivals){
+    const rp=resolvedPrices[r.id]||{},v=effectivePrice(r.id,rp,state.showEstimatesPricing,false),sp=getSpecObj(r.id);
+    const d=(v!=null&&av!=null)?`${v>=av?"+":"-"}${fmtSgd(Math.abs(v-av))} (${(((v-av)/av)*100).toFixed(1)}%)`:"—";
+    txt+=`- ${r.make} ${r.name} [${sp.s}, VES ${sp.ves}]: ${fmtSgd(v)} | vs Anchor: ${d}\n`;
+  }
+  navigator.clipboard.writeText(txt).then(()=>alert("Executive summary copied to clipboard.")).catch(()=>prompt("Copy summary:",txt));
+}
+
+function downloadSvgPng(wrapId,filename){
+  const svg=document.querySelector(`#${wrapId} svg`); if(!svg){alert("No chart to export.");return;}
+  const xml=new XMLSerializer().serializeToString(svg),vb=svg.getAttribute("viewBox").split(" ").map(Number);
+  const W=(vb[2]||560)*2,H=(vb[3]||260)*2,img=new Image();
+  img.onload=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d");ctx.fillStyle="#121720";ctx.fillRect(0,0,W,H);ctx.drawImage(img,0,0,W,H);const a=document.createElement("a");a.download=filename;a.href=c.toDataURL("image/png");a.click();};
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml);
+}
+
+/* ===================== TAB 2: LTA VOLUME ===================== */
+function updateLrMix(){
+  state.lrMix={rr:parseFloat(document.getElementById("mixRR").value)||0,def:parseFloat(document.getElementById("mixDef").value)||0,disc:parseFloat(document.getElementById("mixDisc").value)||0};
+  saveSettings();renderLrMixOutput();
+}
+function renderLrMixOutput(lrVol){
+  document.getElementById("mixRR").value=state.lrMix.rr;document.getElementById("mixDef").value=state.lrMix.def;document.getElementById("mixDisc").value=state.lrMix.disc;
+  const v=lrVol!=null?lrVol:(getMakePeriodVol("LAND ROVER")||0),tot=Math.max(1,state.lrMix.rr+state.lrMix.def+state.lrMix.disc);
+  const uRR=Math.round((v*state.lrMix.rr)/tot),uDef=Math.round((v*state.lrMix.def)/tot),uDisc=Math.max(0,v-uRR-uDef);
+  document.getElementById("mixEstOutput").innerHTML=`<span class="pill">Range Rover: <strong>${uRR}</strong></span><span class="pill">Defender: <strong>${uDef}</strong></span><span class="pill">Discovery: <strong>${uDisc}</strong></span>`;
+}
 function getCohortRows(){
   const f=state.ltaFeed;if(!f)return{rows:[],months:[],prevMonths:[],sgTotal:0,sgPrev:0};
   const ms=getMonthsForPeriod(f,state.ltaYear,state.ltaPeriod),pms=getPrevYearSameMonths(f,ms);
@@ -678,7 +891,7 @@ function renderLtaView(){
   const cElec=cVol>0?(rows.reduce((s,r)=>s+r.elecUnits,0)/cVol)*100:0,sgYoy=sgPrev>0?((sgTotal-sgPrev)/sgPrev)*100:null,lrShare=cVol>0?((lrC.t/cVol)*100).toFixed(2):"0.00";
   const yb=v=>v==null?`<span class="delta-flat">YoY N/A</span>`:`<span class="${v>=0?"delta-down":"delta-up"}">${v>=0?"&#x25b2;":"&#x25bc;"}${Math.abs(v).toFixed(1)}% YoY</span>`;
   document.getElementById("ltaKpis").innerHTML=`<div class="kpi-card"><div class="kpi-label">Land Rover (${esc(state.ltaPeriod)} ${esc(state.ltaYear)})</div><div class="kpi-val gold">${fmtInt(lrC.t)}</div><div class="kpi-foot">${yb(lrYoy)} &middot; ${lrSuv.toFixed(0)}% SUV &middot; ${lrC.amd} AMD / ${lrC.pi} PI</div></div><div class="kpi-card"><div class="kpi-label">Selected Cohort Volume</div><div class="kpi-val">${fmtInt(cVol)}</div><div class="kpi-foot">${yb(cYoy)} &middot; LR share: <strong>${lrShare}%</strong></div></div><div class="kpi-card"><div class="kpi-label">Total SG Registrations</div><div class="kpi-val">${fmtInt(sgTotal)}</div><div class="kpi-foot">${yb(sgYoy)} &middot; ${esc(span)}</div></div><div class="kpi-card"><div class="kpi-label">Electrified Share (BEV + PHEV)</div><div class="kpi-val" style="color:var(--tl)">${lrElec.toFixed(1)}%</div><div class="kpi-foot">Land Rover (${lrC.ev+lrC.phev}/${lrC.t}) vs. <strong>${cElec.toFixed(1)}%</strong> cohort</div></div>`;
-  renderLtaTrendChart();renderLtaBubbleChart(rows);renderAmdPiChart(rows);renderPowertrainChart(rows);renderLtaTable(rows);
+  renderLrMixOutput(lrC.t);renderLtaTrendChart();renderLtaBubbleChart(rows);renderAmdPiChart(rows);renderPowertrainChart(rows);renderLtaTable(rows);
 }
 function renderLtaTrendChart(){
   const f=state.ltaFeed;if(!f)return;const sel=document.getElementById("trendMakeSelect");if(sel&&sel.value)state.ltaTrendMake=sel.value;
@@ -695,8 +908,8 @@ function renderLtaTrendChart(){
   document.getElementById("trendLegend").innerHTML=hasP?`<span class="legend-item"><span class="swatch" style="background:#e5c158"></span> ${esc(cy)}</span><span class="legend-item"><span class="swatch" style="background:#475569"></span> ${esc(py)}</span>`:`<span class="legend-item"><span class="swatch" style="background:#e5c158"></span> ${esc(cy)}</span>`;
 }
 function getAvgPriceByMake(allowEst){
-  const b={},add=(mk,rp)=>{if(!rp)return;if(!(rp.status==="live"||rp.status==="manual"||(allowEst&&rp.status==="estimate")))return;const v=effectivePrice(rp,allowEst);if(!v||v<100000)return;const nm=normMake(mk);if(!b[nm])b[nm]={vals:[],hasEst:false};b[nm].vals.push(v);if(rp.status==="estimate")b[nm].hasEst=true;};
-  DEFAULT_ANCHORS.forEach(a=>add(a.make,resolvedPrices[a.id]));Object.values(getAllRivals()).forEach(r=>add(r.make,resolvedPrices[r.id]));
+  const b={},add=(id,mk,rp,isA)=>{if(!rp)return;if(!(rp.status==="live"||rp.status==="manual"||(allowEst&&rp.status==="estimate")))return;const v=effectivePrice(id,rp,allowEst,isA);if(!v||v<100000)return;const nm=normMake(mk);if(!b[nm])b[nm]={vals:[],hasEst:false};b[nm].vals.push(v);if(rp.status==="estimate")b[nm].hasEst=true;};
+  DEFAULT_ANCHORS.forEach(a=>add(a.id,a.make,resolvedPrices[a.id],true));Object.values(getAllRivals()).forEach(r=>add(r.id,r.make,resolvedPrices[r.id],false));
   const out={};Object.keys(b).forEach(nm=>{out[nm]={avg:b[nm].vals.reduce((s,v)=>s+v,0)/b[nm].vals.length,hasEst:b[nm].hasEst};});return out;
 }
 function renderLtaBubbleChart(cached){
@@ -715,16 +928,20 @@ function renderLtaBubbleChart(cached){
   const c=pts.map(p=>{const cx=sx(p.x),cy=sy(p.y),jlr=p.nm==="LANDROVER"||p.nm==="JAGUAR",fill=jlr?"#eccb5c":(ULTRA_COHORT.has(p.nm)?"#a78bfa":"#38bdf8"),sel=p.make===state.ltaTrendMake,lbl=p.make.replace("MERCEDES BENZ","MB").replace("ASTON MARTIN","ASTON").replace("LAMBORGHINI","LAMBO").replace("ROLLS ROYCE","R-R");return`<g style="cursor:pointer" onclick="focusLtaMake('${esc(p.make)}')"><circle cx="${cx}" cy="${cy}" r="${p.r.toFixed(1)}" fill="${fill}" fill-opacity="${jlr?.85:.62}" stroke="${sel?"#fff":fill}" stroke-width="${sel?2.2:1.3}" ${p.hasEst?'stroke-dasharray="3,2"':""}><title>${p.make}: ${p.y} units | Avg ${fmtSgd(p.x)} | Est. Value S$${(p.estVal/1e6).toFixed(1)}M | SUV: ${p.suv} (${p.suvPct.toFixed(0)}%)</title></circle><text x="${cx}" y="${cy-p.r-3}" text-anchor="middle" fill="${jlr?"#fef08a":"#cbd5e1"}" font-size="9" font-weight="${jlr?700:500}">${esc(lbl)}</text></g>`;}).join("");
   wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}${c}</svg>`;
 }
-function renderAmdPiChart(rows){const s=[...rows].filter(r=>r.vol>0).sort((a,b)=>b.vol-a.vol).slice(0,18);document.getElementById("amdPiChart").innerHTML=s.map(r=>`<div class="stack-row"><div class="stack-label ${normMake(r.make)==="LANDROVER"?"is-lr":""}">${esc(r.make)}</div><div class="stack-track" title="AMD:${r.amd} | PI:${r.pi}"><div class="stack-seg" style="width:${(r.amd/r.vol)*100}%;background:#22c55e"></div><div class="stack-seg" style="width:${(r.pi/r.vol)*100}%;background:#f43f5e"></div></div><div class="stack-num">${r.piPct>0?r.piPct.toFixed(0)+"% PI":"0% PI"} &middot; ${r.vol}</div></div>`).join("")||`<div class="mini-note">No records.</div>`;}
+function renderAmdPiChart(rows){
+  const s=[...rows].filter(r=>r.vol>0).sort((a,b)=>b.vol-a.vol).slice(0,18);
+  document.getElementById("amdPiChart").innerHTML=s.map(r=>`<div class="stack-row"><div class="stack-label ${normMake(r.make)==="LANDROVER"?"is-lr":""}">${esc(r.make)}</div><div class="stack-track" title="AMD:${r.amd} | PI:${r.pi}"><div class="stack-seg" style="width:${(r.amd/r.vol)*100}%;background:#22c55e"></div><div class="stack-seg" style="width:${(r.pi/r.vol)*100}%;background:#f43f5e"></div></div><div class="stack-num">${r.piPct>15?`<span class="tag tag-high" title="PI Erosion Alert (>15%)">PI!</span>`:""}<span>${r.piPct>0?r.piPct.toFixed(0)+"%":"0%"} &middot; ${r.vol}</span></div></div>`).join("")||`<div class="mini-note">No records.</div>`;
+}
 function renderPowertrainChart(rows){const s=[...rows].filter(r=>r.vol>0).sort((a,b)=>b.vol-a.vol).slice(0,18);document.getElementById("powertrainChart").innerHTML=s.map(r=>{const d=Math.max(1,r.ev+r.phev+r.iceTotal);return`<div class="stack-row"><div class="stack-label ${normMake(r.make)==="LANDROVER"?"is-lr":""}">${esc(r.make)}</div><div class="stack-track" title="BEV:${r.ev} | PHEV:${r.phev} | ICE:${r.iceTotal} (MHEV/HEV:${r.hev}, Petrol/Diesel:${r.ice})"><div class="stack-seg" style="width:${(r.ev/d)*100}%;background:#22c55e"></div><div class="stack-seg" style="width:${(r.phev/d)*100}%;background:#14b8a6"></div><div class="stack-seg" style="width:${(r.iceTotal/d)*100}%;background:#f59e0b"></div></div><div class="stack-num">${r.elecPct.toFixed(0)}% Elec</div></div>`;}).join("")||`<div class="mini-note">No records.</div>`;}
 function renderLtaTable(cached){
   const rows=cached||getCohortRows().rows,q=(document.getElementById("ltaSearchInput").value||"").trim().toLowerCase();
   const fl=rows.filter(r=>!q||r.make.toLowerCase().includes(q)),{col,dir}=state.ltaSort,mul=dir==="asc"?1:-1;
   fl.sort((a,b)=>col==="make"?a.make.localeCompare(b.make)*mul:(((a[col]??-99999)-(b[col]??-99999))*mul||b.vol-a.vol));
-  document.getElementById("ltaTableBody").innerHTML=fl.map(r=>{const nm=normMake(r.make),cls=nm==="LANDROVER"?"highlight-lr clickable":(nm==="JAGUAR"?"highlight-jag clickable":"clickable"),yh=r.yoy==null?"—":`<span class="${r.yoy>=0?"delta-down":"delta-up"}">${r.yoy>=0?"+":""}${r.yoy.toFixed(1)}%</span>`;return`<tr class="${cls}" onclick="focusLtaMake('${esc(r.make)}')"><td><strong>${esc(r.make)}</strong></td><td class="num"><strong>${fmtInt(r.vol)}</strong></td><td class="num">${yh}</td><td class="num">${fmtInt(r.q1)}</td><td class="num">${fmtInt(r.q2)}</td><td class="num">${fmtInt(r.q3)}</td><td class="num">${fmtInt(r.q4)}</td><td class="num">${fmtInt(r.amd)}</td><td class="num">${fmtInt(r.pi)}</td><td class="num">${r.piPct.toFixed(1)}%</td><td class="num">${r.suvPct.toFixed(0)}%</td><td class="num" style="color:var(--tl);font-weight:600">${r.elecPct.toFixed(0)}%</td><td class="num" style="white-space:nowrap;font-size:11.5px;color:var(--mu)" title="MHEV/HEV:${r.hev} | Pure ICE:${r.ice}"><span style="color:#86efac">${r.ev}</span> / <span style="color:#5eead4">${r.phev}</span> / <span style="color:#fcd34d">${r.iceTotal}</span></td></tr>`;}).join("")||`<tr><td colspan="13" style="text-align:center;padding:20px;color:var(--mu)">No matching makes.</td></tr>`;
+  document.getElementById("ltaTableBody").innerHTML=fl.map(r=>{const nm=normMake(r.make),cls=nm==="LANDROVER"?"highlight-lr clickable":(nm==="JAGUAR"?"highlight-jag clickable":"clickable"),yh=r.yoy==null?"—":`<span class="${r.yoy>=0?"delta-down":"delta-up"}">${r.yoy>=0?"+":""}${r.yoy.toFixed(1)}%</span>`;return`<tr class="${cls}" onclick="focusLtaMake('${esc(r.make)}')"><td><strong>${esc(r.make)}</strong></td><td class="num"><strong>${fmtInt(r.vol)}</strong></td><td class="num">${yh}</td><td class="num">${fmtInt(r.q1)}</td><td class="num">${fmtInt(r.q2)}</td><td class="num">${fmtInt(r.q3)}</td><td class="num">${fmtInt(r.q4)}</td><td class="num">${fmtInt(r.amd)}</td><td class="num">${fmtInt(r.pi)}</td><td class="num">${r.piPct.toFixed(1)}%</td><td class="num">${r.suvPct.toFixed(0)}%</td><td class="num" style="color:var(--tl);font-weight:600">${r.elecPct.toFixed(0)}%</td><td class="num" style="white-space:nowrap;font-size:11px;color:var(--mu)" title="MHEV/HEV:${r.hev} | Pure ICE:${r.ice}"><span style="color:#86efac">${r.ev}</span> / <span style="color:#5eead4">${r.phev}</span> / <span style="color:#fcd34d">${r.iceTotal}</span></td></tr>`;}).join("")||`<tr><td colspan="13" style="text-align:center;padding:20px;color:var(--mu)">No matching makes.</td></tr>`;
 }
 function focusLtaMake(mk){state.ltaTrendMake=mk;const s=document.getElementById("trendMakeSelect");if(s)s.value=mk;renderLtaTrendChart();renderLtaBubbleChart();}
 
+/* ===================== TAB 3: MARKET INTEL ===================== */
 function renderIntelView(){
   const all=[...DEFAULT_INTEL,...(state.customIntel||[])];
   const c27=all.filter(x=>x.year==="2027").length,c28=all.filter(x=>x.year==="2028").length,c29=all.filter(x=>x.year==="2029").length;
@@ -745,6 +962,7 @@ function submitAddIntel(){
 }
 function deleteCustomIntel(id){state.customIntel=(state.customIntel||[]).filter(x=>x.id!==id);saveSettings();renderIntelView();}
 
+/* ===================== MODALS ===================== */
 function syncModalInputs(){document.getElementById("pricesUrlInput").value=state.pricesUrl;document.getElementById("ltaUrlInput").value=state.ltaUrl;document.getElementById("chkAutoSync").checked=state.autoSync;document.getElementById("chkOverwriteManual").checked=state.overwriteManual;}
 function openModal(t){syncModalInputs();switchModalTab(t||"live");document.getElementById("syncModal").classList.add("open");if(state.pricesFeed){renderDiffPreview(state.pricesFeed);renderRawFeedTable(state.pricesFeed);}}
 function closeModal(){document.getElementById("syncModal").classList.remove("open");}
