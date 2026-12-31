@@ -135,6 +135,7 @@
         <button id="tabBtnPricing" class="tab-btn active" onclick="switchTab('pricing')">Pricing Studio</button>
         <button id="tabBtnLta" class="tab-btn" onclick="switchTab('lta')">LTA Volume (M03)</button>
         <button id="tabBtnIntel" class="tab-btn" onclick="switchTab('intel')">Market Intel (2027–2029)</button>
+        <button id="tabBtnCoe" class="tab-btn" onclick="switchTab('coe')">COE Intel &amp; Forecast</button>
       </div>
     </div>
     <div class="status-strip">
@@ -304,6 +305,98 @@
   </section>
 </div>
 
+
+  <!-- TAB 4: COE INTELLIGENCE & FORECAST -->
+  <section id="viewCoe" class="hidden">
+    <div class="controls-bar">
+      <div class="segmented" id="coeSpanGroup">
+        <button data-s="12" onclick="setCoeSpan(12)">6M (12 Rounds)</button>
+        <button data-s="24" class="active" onclick="setCoeSpan(24)">1Y (24 Rounds)</button>
+        <button data-s="48" onclick="setCoeSpan(48)">2Y (48 Rounds)</button>
+      </div>
+      <span class="mini-note">Next Exercise: <strong>4–6 Jan 2027</strong> &bull; LTA Quota: <strong>Nov 2026–Jan 2027 (5,707 Cat B)</strong></span>
+      <span class="spacer"></span>
+      <button class="btn-sm btn-green" onclick="syncCOE()">&#x21bb; Sync Live COE History</button>
+    </div>
+
+    <div class="kpi-grid" id="coeKpis"></div>
+
+    <!-- Forecast & Scenario Simulator -->
+    <div class="card" style="margin-bottom:14px;border-color:rgba(212,175,55,.4);background:linear-gradient(180deg,rgba(212,175,55,.06),var(--panel))">
+      <div class="card-header" style="margin-bottom:8px">
+        <div>
+          <div class="card-title">Next-Round COE Forecast &amp; Catalyst Simulator (6 Jan 2027)</div>
+          <div class="card-sub">Blends 6-round PQP mean reversion, bid-to-quota pressure, and Singapore market catalysts</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn-sm btn-gold" onclick="applyForecastToPricing()">Test Forecast Cat B in Pricing Studio</button>
+          <button class="btn-sm" onclick="restoreLiveCoeToPricing()">Restore Live Cat B</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;padding:8px 10px;background:#0d1118;border:1px solid var(--bds);border-radius:8px">
+        <label class="check-label"><input type="checkbox" id="catMotorshow" checked onchange="renderCoeView()" /> SG Motorshow 2027 Demand (+S$8k Cat B / +S$5k Cat A)</label>
+        <label class="check-label"><input type="checkbox" id="catVesHangover" checked onchange="renderCoeView()" /> 1 Jan 2027 VES/EEAI Pull-Forward Hangover (-S$4k)</label>
+        <label class="check-label"><input type="checkbox" id="catQuotaUp" onchange="renderCoeView()" /> Feb–Apr 2027 LTA Quota Expansion (-S$5k)</label>
+      </div>
+      <div class="kpi-grid" id="coeForecastCards" style="margin-bottom:0"></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">COE Premium Trajectory (Cat A / Cat B / Cat E)</div>
+            <div class="card-sub">Dashed gold line = Cat B 3-Month PQP &bull; Star = Next-round Cat B base forecast</div>
+          </div>
+          <button class="btn-sm" onclick="downloadSvgPng('coeTrendWrap','sg-coe-trend.png')">&#x2b07; PNG</button>
+        </div>
+        <div class="svg-box" id="coeTrendWrap"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#eccb5c"></span> Cat B</span>
+          <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span> Cat A</span>
+          <span class="legend-item"><span class="swatch" style="background:#a78bfa"></span> Cat E</span>
+          <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span> Cat B PQP (3M Avg)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Cat B Supply vs. Demand Pressure</div>
+            <div class="card-sub">Quota available (bars) vs. Bids Received &amp; Bid-to-Quota Ratio (line)</div>
+          </div>
+          <button class="btn-sm" onclick="downloadSvgPng('coeDemandWrap','sg-coe-demand.png')">&#x2b07; PNG</button>
+        </div>
+        <div class="svg-box" id="coeDemandWrap"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#334155"></span> Cat B Quota</span>
+          <span class="legend-item"><span class="swatch" style="background:#f43f5e"></span> Bids Received</span>
+          <span class="mini-note">Ratio &gt; 1.4x typically signals upward premium pressure</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">COE Bidding Exercise Ledger</div>
+          <div class="card-sub">Live records from data.gov.sg (Cat A, Cat B, Cat E premiums, spread &amp; Cat B oversubscription)</div>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height:460px;overflow-y:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Round</th><th class="num">Cat A</th><th class="num">Cat B</th><th class="num">Cat E</th>
+              <th class="num">B vs. A Spread</th><th class="num">Cat B Quota</th><th class="num">Cat B Bids</th><th class="num">B Bid/Quota</th>
+            </tr>
+          </thead>
+          <tbody id="coeTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 <!-- MODALS -->
 <div class="modal-backdrop" id="syncModal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
@@ -364,7 +457,7 @@
 const DEFAULT_PRICES_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/prices.json";
 const DEFAULT_LTA_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/lta_m03.json";
 const DEFAULT_HIST_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/price_history.json";
-const COE_API_URL="https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&sort=_id%20desc&limit=40";
+const COE_API_URL="https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&sort=_id%20desc&limit=250";
 const STORAGE_KEY="jlr_pricing_lta_studio_v6";
 const DEFAULT_COE={label:"23 Dec 2026 (2nd Bid)",catA:115001,deltaA:-13789,catB:90001,deltaB:-38988,catE:117042,deltaE:-11847};
 // 1 Jan 2027 Singapore VES & EEAI net ARF delta vs 2026
@@ -643,7 +736,7 @@ async function fetchPricesFeed(applyNow){
   try{
     const data=await fetchJsonWithFallback(state.pricesUrl,"./prices.json");
     if(!data||!Array.isArray(data.models))throw new Error("Invalid prices.json");
-    if(applyNow){state.pricesFeed=data;recomputeMatches();renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
+    if(applyNow){state.pricesFeed=data;recomputeMatches();renderPricingView();const parsedH=parseCoeRecords(json?.result?.records||[]);if(parsedH.length>=4)coeHistory=parsedH;if(state.tab==="lta")renderLtaBubbleChart();if(state.tab==="coe")renderCoeView();}
     renderDiffPreview(data);renderRawFeedTable(data);
     diag.className=data.models.length?"banner ok":"banner";
     diag.innerHTML=data.models.length?`<span>Connected to <strong>prices.json</strong> (${esc(data.last_updated||"")}) &mdash; <strong>${data.models.length}</strong> entries.</span>`:`<span>0 models in prices.json. Re-run tablet scraper.</span>`;
@@ -687,6 +780,131 @@ function populateTrendMakeSelect(){
   s.innerHTML=mks.map(m=>`<option value="${esc(m)}" ${m===state.ltaTrendMake?"selected":""}>${esc(m)}</option>`).join("");
 }
 
+
+let coeHistory=[
+  {k:"2026-10-B1",label:"2026-10 B1",catA:128105,catB:141000,catE:140009,qB:921,bB:1380},
+  {k:"2026-10-B2",label:"2026-10 B2",catA:132500,catB:138889,catE:139500,qB:921,bB:1310},
+  {k:"2026-11-B1",label:"2026-11 B1",catA:139001,catB:135000,catE:136889,qB:951,bB:1290},
+  {k:"2026-11-B2",label:"2026-11 B2",catA:131889,catB:129889,catE:131000,qB:951,bB:1215},
+  {k:"2026-12-B1",label:"2026-12 B1",catA:128790,catB:128989,catE:128889,qB:951,bB:1139},
+  {k:"2026-12-B2",label:"2026-12 B2",catA:115001,catB:90001,catE:117042,qB:951,bB:1138}
+];
+let coeSpan=24, liveCoeBackup=null, lastCoeForecast={catA:118000,catB:106000,catE:119000};
+
+function setCoeSpan(n){
+  coeSpan=n;
+  document.querySelectorAll("#coeSpanGroup button").forEach(b=>b.classList.toggle("active",Number(b.dataset.s)===n));
+  renderCoeView();
+}
+
+function parseCoeRecords(recs){
+  const g={};
+  for(const r of recs){
+    const k=`${r.month}-B${r.bidding_no}`;
+    if(!g[k])g[k]={k,label:`${r.month} B${r.bidding_no}`,month:r.month,bid:r.bidding_no,catA:0,catB:0,catE:0,qB:0,bB:0};
+    const p=parseInt(String(r.premium||"0").replace(/[^\d]/g,""),10)||0;
+    const q=parseInt(String(r.quota||"0").replace(/[^\d]/g,""),10)||0;
+    const b=parseInt(String(r.bids_received||"0").replace(/[^\d]/g,""),10)||0;
+    if(r.vehicle_class==="Category A")g[k].catA=p;
+    if(r.vehicle_class==="Category B"){g[k].catB=p;g[k].qB=q;g[k].bB=b;}
+    if(r.vehicle_class==="Category E")g[k].catE=p;
+  }
+  return Object.values(g).filter(x=>x.catB>0).sort((a,b)=>a.k.localeCompare(b.k));
+}
+
+function computeCoeForecast(){
+  const arr=coeHistory; if(!arr.length)return null;
+  const last=arr[arr.length-1], prev=arr[arr.length-2]||last;
+  const last6=arr.slice(-6);
+  const pqpA=Math.round(last6.reduce((s,x)=>s+x.catA,0)/last6.length);
+  const pqpB=Math.round(last6.reduce((s,x)=>s+x.catB,0)/last6.length);
+  const pqpE=Math.round(last6.reduce((s,x)=>s+x.catE,0)/last6.length);
+  const ratioB=last.qB>0?(last.bB/last.qB):1.2;
+
+  // Mean reversion (35% pull toward 6-round PQP after sharp shocks) + Bid/Quota elasticity
+  const revB=(pqpB-last.catB)*0.35, revA=(pqpA-last.catA)*0.25, revE=(pqpE-last.catE)*0.25;
+  const pressureB=(ratioB-1.25)*14000;
+
+  const ms=document.getElementById("catMotorshow")?.checked?1:0;
+  const vh=document.getElementById("catVesHangover")?.checked?1:0;
+  const qu=document.getElementById("catQuotaUp")?.checked?1:0;
+
+  const catAdjB=(ms*8000)-(vh*4000)-(qu*5000);
+  const catAdjA=(ms*5000)-(vh*2500)-(qu*3500);
+  const catAdjE=(ms*6000)-(vh*3000)-(qu*4000);
+
+  const baseB=Math.round((last.catB+revB+pressureB+catAdjB)/500)*500;
+  const baseA=Math.round((last.catA+revA+catAdjA)/500)*500;
+  const baseE=Math.round((last.catE+revE+catAdjE)/500)*500;
+  lastCoeForecast={catA:baseA,catB:baseB,catE:baseE,pqpA,pqpB,pqpE,ratioB,last,prev};
+  return lastCoeForecast;
+}
+
+function applyForecastToPricing(){
+  if(!liveCoeBackup)liveCoeBackup={...state.coe};
+  const f=computeCoeForecast(); if(!f)return;
+  state.coe={...state.coe,label:"FORECAST (6 Jan 2027)",catA:f.catA,deltaA:f.catA-f.last.catA,catB:f.catB,deltaB:f.catB-f.last.catB,catE:f.catE,deltaE:f.catE-f.last.catE};
+  renderCoeBar();renderPricingView();switchTab("pricing");
+}
+function restoreLiveCoeToPricing(){
+  if(liveCoeBackup){state.coe={...liveCoeBackup};liveCoeBackup=null;renderCoeBar();renderPricingView();}
+}
+
+function renderCoeView(){
+  const f=computeCoeForecast(); if(!f)return;
+  const {last,pqpA,pqpB,ratioB}=f;
+  const spreadBA=last.catB-last.catA;
+  const bidVsPqp=last.catB-pqpB;
+
+  document.getElementById("coeKpis").innerHTML=`
+    <div class="kpi-card"><div class="kpi-label">Latest Cat B (${esc(last.label)})</div><div class="kpi-val gold">${fmtSgd(last.catB)}</div><div class="kpi-foot">vs Cat A: <strong style="color:${spreadBA<0?"#34d399":"#fb7185"}">${spreadBA>=0?"+":"-"}${fmtSgd(Math.abs(spreadBA))}</strong> ${spreadBA<0?"(Inverted)":""}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Cat B Bid-to-Quota</div><div class="kpi-val" style="color:${ratioB>1.4?"var(--rd)":"var(--bl)"}">${ratioB.toFixed(2)}x</div><div class="kpi-foot">${fmtInt(last.bB)} bids / ${fmtInt(last.qB)} quota</div></div>
+    <div class="kpi-card"><div class="kpi-label">Cat B 3M PQP (Renewal)</div><div class="kpi-val">${fmtSgd(pqpB)}</div><div class="kpi-foot">Live bid is <strong style="color:${bidVsPqp<0?"#34d399":"#fb7185"}">${bidVsPqp>=0?"+":"-"}${fmtSgd(Math.abs(bidVsPqp))}</strong> vs PQP</div></div>
+    <div class="kpi-card"><div class="kpi-label">Cat A / Cat E Latest</div><div class="kpi-val" style="font-size:20px">${fmtSgd(last.catA)} <span style="color:var(--mu);font-size:14px">/ ${fmtSgd(last.catE)}</span></div><div class="kpi-foot">Cat A 3M PQP: <strong>${fmtSgd(pqpA)}</strong></div></div>`;
+
+  const card=(title,base,cur,col)=>`<div class="kpi-card"><div class="kpi-label">${title} (Base Forecast)</div><div class="kpi-val" style="color:${col}">${fmtSgd(base)}</div><div class="kpi-foot">Range: <strong>${fmtSgd(base-6000)}</strong> – <strong>${fmtSgd(base+6000)}</strong> &middot; ${base>=cur?"+":"-"}${fmtSgd(Math.abs(base-cur))}</div></div>`;
+  document.getElementById("coeForecastCards").innerHTML=
+    card("Cat B Forecast",f.catB,last.catB,"var(--gdb)")+
+    card("Cat A Forecast",f.catA,last.catA,"var(--bl)")+
+    card("Cat E Forecast",f.catE,last.catE,"var(--pr)")+
+    `<div class="kpi-card"><div class="kpi-label">JLR Pricing Implication</div><div class="kpi-val" style="font-size:18px;color:${f.catB>last.catB?"#fb7185":"#34d399"}">${f.catB>last.catB?"Rebound Risk":"Softening"}</div><div class="kpi-foot">w/o COE rivals (Porsche, BMW G65, Lotus) shift by <strong>${f.catB>=last.catB?"+":"-"}${fmtSgd(Math.abs(f.catB-last.catB))}</strong> OTR</div></div>`;
+
+  const slice=coeHistory.slice(-coeSpan);
+  // Trend SVG
+  const allV=[...slice.flatMap(x=>[x.catA,x.catB,x.catE]),f.catB].filter(Boolean);
+  const minV=Math.min(...allV)*0.92, maxV=Math.max(...allV)*1.06;
+  const W=580,H=240,pL=48,pR=24,pT=18,pB=30,iW=W-pL-pR,iH=H-pT-pB;
+  const sx=i=>pL+(i/Math.max(1,slice.length))*iW, sy=v=>pT+iH-((v-minV)/Math.max(1,maxV-minV))*iH;
+  let g="";
+  for(let i=0;i<=4;i++){const y=pT+(iH*i)/4,v=maxV-((maxV-minV)*i)/4;g+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#1f293a"/><text x="${pL-6}" y="${y+3}" text-anchor="end" fill="#7c8ca3" font-size="9.5">$${Math.round(v/1000)}k</text>`;}
+  const poly=(fn,col,dash="")=>`<polyline fill="none" stroke="${col}" stroke-width="2" ${dash} points="${slice.map((x,i)=>`${sx(i)},${sy(fn(x,i))}`).join(" ")}"/>`;
+  const pqpLine=slice.map((_,i)=>{const idx=coeHistory.length-slice.length+i;const w=coeHistory.slice(Math.max(0,idx-5),idx+1);return w.reduce((s,z)=>s+z.catB,0)/w.length;});
+  const fx=sx(slice.length), fy=sy(f.catB), lx=sx(slice.length-1), ly=sy(last.catB);
+  const xl=slice.map((x,i)=>(i===0||i===slice.length-1||i%Math.max(1,Math.floor(slice.length/5))===0)?`<text x="${sx(i)}" y="${H-8}" text-anchor="middle" fill="#7c8ca3" font-size="9">${esc(x.label.slice(2))}</text>`:"").join("");
+  document.getElementById("coeTrendWrap").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}${poly(x=>x.catA,"#38bdf8")}${poly(x=>x.catE,"#a78bfa")}${poly((_,i)=>pqpLine[i],"#f59e0b",'stroke-dasharray="4,3"')}${poly(x=>x.catB,"#eccb5c")}<line x1="${lx}" y1="${ly}" x2="${fx}" y2="${fy}" stroke="#eccb5c" stroke-dasharray="3,3" stroke-width="1.8"/><circle cx="${fx}" cy="${fy}" r="4.5" fill="#eccb5c" stroke="#fff" stroke-width="1.5"><title>Forecast Cat B: ${fmtSgd(f.catB)}</title></circle>${xl}</svg>`;
+
+  // Demand vs Quota SVG
+  const maxQ=Math.max(1,...slice.map(x=>Math.max(x.qB||0,x.bB||0)))*1.12;
+  const bw=Math.max(4,Math.min(18,(iW/Math.max(1,slice.length))*0.55));
+  let dg="",db="",dp="";
+  for(let i=0;i<=4;i++){const y=pT+(iH*i)/4;dg+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#1f293a"/><text x="${pL-6}" y="${y+3}" text-anchor="end" fill="#7c8ca3" font-size="9.5">${Math.round(maxQ*(1-i/4))}</text>`;}
+  const dPts=[];
+  slice.forEach((x,i)=>{
+    const cx=pL+(i+0.5)*(iW/Math.max(1,slice.length));
+    const hq=((x.qB||0)/maxQ)*iH, yq=pT+iH-hq, yb=pT+iH-((x.bB||0)/maxQ)*iH;
+    db+=`<rect x="${cx-bw/2}" y="${yq}" width="${bw}" height="${Math.max(0,hq)}" rx="2" fill="#334155"><title>${x.label}: Quota ${x.qB} | Bids ${x.bB} (${x.qB?(x.bB/x.qB).toFixed(2):"—"}x)</title></rect>`;
+    if(x.bB>0)dPts.push(`${cx},${yb}`);
+  });
+  dp=`<polyline fill="none" stroke="#f43f5e" stroke-width="2" points="${dPts.join(" ")}"/>`;
+  document.getElementById("coeDemandWrap").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${dg}${db}${dp}${xl}</svg>`;
+
+  // Ledger Table
+  document.getElementById("coeTableBody").innerHTML=[...slice].reverse().map(x=>{
+    const sp=x.catB-x.catA, rt=x.qB>0?(x.bB/x.qB):null;
+    return`<tr><td><strong>${esc(x.label)}</strong></td><td class="num">${fmtSgd(x.catA)}</td><td class="num" style="color:var(--gdb);font-weight:700">${fmtSgd(x.catB)}</td><td class="num">${fmtSgd(x.catE)}</td><td class="num" style="color:${sp<0?"#34d399":"#fb7185"}">${sp>=0?"+":"-"}${fmtSgd(Math.abs(sp))}</td><td class="num">${x.qB?fmtInt(x.qB):"—"}</td><td class="num">${x.bB?fmtInt(x.bB):"—"}</td><td class="num" style="color:${rt&&rt>1.4?"#fb7185":"var(--mu)"};font-weight:600">${rt?rt.toFixed(2)+"x":"—"}</td></tr>`;
+  }).join("");
+}
+
 async function syncCOE(){
   const btn=document.getElementById("btnSyncCoe");btn.disabled=true;btn.textContent="Syncing...";
   try{
@@ -699,7 +917,7 @@ async function syncCOE(){
 function renderDeltaSpan(id,d){const el=document.getElementById(id);if(!el)return;if(!d){el.className="delta-flat";el.textContent="—";return;}el.className=d<0?"delta-down":"delta-up";el.innerHTML=`${d<0?"&#x25bc;":"&#x25b2;"}${Math.abs(d).toLocaleString("en-SG")}`;}
 function renderCoeBar(){document.getElementById("coeRoundLabel").textContent=state.coe.label;document.getElementById("coeCatA").textContent=fmtSgd(state.coe.catA);document.getElementById("coeCatB").textContent=fmtSgd(state.coe.catB);document.getElementById("coeCatE").textContent=fmtSgd(state.coe.catE);renderDeltaSpan("coeDeltaA",state.coe.deltaA);renderDeltaSpan("coeDeltaB",state.coe.deltaB);renderDeltaSpan("coeDeltaE",state.coe.deltaE);}
 
-function switchTab(t){state.tab=t;["pricing","lta","intel"].forEach(k=>{document.getElementById("tabBtn"+k[0].toUpperCase()+k.slice(1)).classList.toggle("active",t===k);document.getElementById("view"+k[0].toUpperCase()+k.slice(1)).classList.toggle("hidden",t!==k);});if(t==="lta")renderLtaView();if(t==="intel")renderIntelView();}
+function switchTab(t){state.tab=t;["pricing","lta","intel","coe"].forEach(k=>{document.getElementById("tabBtn"+k[0].toUpperCase()+k.slice(1)).classList.toggle("active",t===k);document.getElementById("view"+k[0].toUpperCase()+k.slice(1)).classList.toggle("hidden",t!==k);});if(t==="lta")renderLtaView();if(t==="intel")renderIntelView();if(t==="coe")renderCoeView();}
 function setBasis(b){state.basis=b;document.getElementById("basisOtr").classList.toggle("active",b==="otr");document.getElementById("basisListed").classList.toggle("active",b==="listed");renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
 function setTaxMode(m){state.taxMode=m;document.getElementById("tax2026").classList.toggle("active",m==="2026");document.getElementById("tax2027").classList.toggle("active",m==="2027");renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
 function setPricingMode(m){state.pricingMode=m;document.getElementById("modeComp").classList.toggle("active",m==="comp");document.getElementById("modeWalk").classList.toggle("active",m==="walk");renderPricingView();}
@@ -1005,7 +1223,7 @@ function applySmartPaste(){
   state.ltaFeed=OFFLINE_LTA_FALLBACK;indexLtaMakes(OFFLINE_LTA_FALLBACK);
   populateYearSelect(["2026"]);populateTrendMakeSelect();
   recomputeMatches();renderAll();
-  if(state.autoSync)syncAllFeeds(false);
+  if(state.autoSync)syncAllFeeds(false);syncCOE();
 })();
 </script>
 </body>
