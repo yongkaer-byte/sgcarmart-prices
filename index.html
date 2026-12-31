@@ -457,7 +457,7 @@
 const DEFAULT_PRICES_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/prices.json";
 const DEFAULT_LTA_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/lta_m03.json";
 const DEFAULT_HIST_URL="https://raw.githubusercontent.com/yongkaer-byte/sgcarmart-prices/refs/heads/main/price_history.json";
-const COE_API_URL="https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&sort=_id%20desc&limit=250";
+const COE_API_URL="https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&sort=_id%20desc&limit=300";
 const STORAGE_KEY="jlr_pricing_lta_studio_v6";
 const DEFAULT_COE={label:"23 Dec 2026 (2nd Bid)",catA:115001,deltaA:-13789,catB:90001,deltaB:-38988,catE:117042,deltaE:-11847};
 // 1 Jan 2027 Singapore VES & EEAI net ARF delta vs 2026
@@ -736,7 +736,7 @@ async function fetchPricesFeed(applyNow){
   try{
     const data=await fetchJsonWithFallback(state.pricesUrl,"./prices.json");
     if(!data||!Array.isArray(data.models))throw new Error("Invalid prices.json");
-    if(applyNow){state.pricesFeed=data;recomputeMatches();renderPricingView();const parsedH=parseCoeRecords(json?.result?.records||[]);if(parsedH.length>=4)coeHistory=parsedH;if(state.tab==="lta")renderLtaBubbleChart();if(state.tab==="coe")renderCoeView();}
+    if(applyNow){state.pricesFeed=data;recomputeMatches();renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
     renderDiffPreview(data);renderRawFeedTable(data);
     diag.className=data.models.length?"banner ok":"banner";
     diag.innerHTML=data.models.length?`<span>Connected to <strong>prices.json</strong> (${esc(data.last_updated||"")}) &mdash; <strong>${data.models.length}</strong> entries.</span>`:`<span>0 models in prices.json. Re-run tablet scraper.</span>`;
@@ -906,13 +906,26 @@ function renderCoeView(){
 }
 
 async function syncCOE(){
-  const btn=document.getElementById("btnSyncCoe");btn.disabled=true;btn.textContent="Syncing...";
+  const btn=document.getElementById("btnSyncCoe");if(btn){btn.disabled=true;btn.textContent="Syncing...";}
   try{
     const json=await(await fetch(COE_API_URL,{cache:"no-store"})).json();
-    const g={};for(const r of(json?.result?.records||[])){const k=`${r.month}-B${r.bidding_no}`;if(!g[k])g[k]={month:r.month,bid:r.bidding_no,cats:{}};g[k].cats[r.vehicle_class]=parseInt(String(r.premium||"0").replace(/[^\d]/g,""),10);}
-    const ks=Object.keys(g).sort().reverse(),c=g[ks[0]],p=g[ks[1]]||c;
-    if(c&&c.cats["Category B"]){state.coe={label:`${c.month} (${c.bid==1?"1st":"2nd"} Bid)`,catA:c.cats["Category A"]||state.coe.catA,deltaA:(c.cats["Category A"]||0)-(p.cats["Category A"]||0),catB:c.cats["Category B"]||state.coe.catB,deltaB:(c.cats["Category B"]||0)-(p.cats["Category B"]||0),catE:c.cats["Category E"]||state.coe.catE,deltaE:(c.cats["Category E"]||0)-(p.cats["Category E"]||0)};saveSettings();renderCoeBar();renderPricingView();if(state.tab==="lta")renderLtaBubbleChart();}
-  }catch(e){alert("COE sync failed: "+e.message);}finally{btn.disabled=false;btn.textContent="Sync Live COE";}
+    const recs=json?.result?.records||[];
+    const parsedH=parseCoeRecords(recs);
+    if(parsedH.length>=4){
+      coeHistory=parsedH;
+      const cur=parsedH[parsedH.length-1],prev=parsedH[parsedH.length-2]||cur;
+      state.coe={
+        label:`${cur.month} (${cur.bid==1?"1st":"2nd"} Bid)`,
+        catA:cur.catA||state.coe.catA,deltaA:(cur.catA||0)-(prev.catA||0),
+        catB:cur.catB||state.coe.catB,deltaB:(cur.catB||0)-(prev.catB||0),
+        catE:cur.catE||state.coe.catE,deltaE:(cur.catE||0)-(prev.catE||0)
+      };
+      saveSettings();renderCoeBar();renderPricingView();
+      if(state.tab==="lta")renderLtaBubbleChart();
+      if(state.tab==="coe")renderCoeView();
+    }
+  }catch(e){console.warn("COE sync failed:",e);}
+  finally{if(btn){btn.disabled=false;btn.textContent="Sync Live COE";}}
 }
 function renderDeltaSpan(id,d){const el=document.getElementById(id);if(!el)return;if(!d){el.className="delta-flat";el.textContent="—";return;}el.className=d<0?"delta-down":"delta-up";el.innerHTML=`${d<0?"&#x25bc;":"&#x25b2;"}${Math.abs(d).toLocaleString("en-SG")}`;}
 function renderCoeBar(){document.getElementById("coeRoundLabel").textContent=state.coe.label;document.getElementById("coeCatA").textContent=fmtSgd(state.coe.catA);document.getElementById("coeCatB").textContent=fmtSgd(state.coe.catB);document.getElementById("coeCatE").textContent=fmtSgd(state.coe.catE);renderDeltaSpan("coeDeltaA",state.coe.deltaA);renderDeltaSpan("coeDeltaB",state.coe.deltaB);renderDeltaSpan("coeDeltaE",state.coe.deltaE);}
