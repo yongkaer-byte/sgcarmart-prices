@@ -314,7 +314,7 @@
         <button data-s="24" class="active" onclick="setCoeSpan(24)">1Y (24 Rounds)</button>
         <button data-s="48" onclick="setCoeSpan(48)">2Y (48 Rounds)</button>
       </div>
-      <span class="mini-note">Next Exercise: <strong>4–6 Jan 2027</strong> &bull; LTA Quota: <strong>Nov 2026–Jan 2027 (5,707 Cat B)</strong></span>
+      <span class="mini-note">Next Exercise: <strong id="coeNextLabel">Auto</strong> &bull; Latest Cat B Quota: <strong id="coeQuotaNote">—</strong></span>
       <span class="spacer"></span>
       <button class="btn-sm btn-green" onclick="syncCOE()">&#x21bb; Sync Live COE History</button>
     </div>
@@ -325,7 +325,7 @@
     <div class="card" style="margin-bottom:14px;border-color:rgba(212,175,55,.4);background:linear-gradient(180deg,rgba(212,175,55,.06),var(--panel))">
       <div class="card-header" style="margin-bottom:8px">
         <div>
-          <div class="card-title">Next-Round COE Forecast &amp; Catalyst Simulator (6 Jan 2027)</div>
+          <div class="card-title">Next-Round COE Forecast &amp; Catalyst Simulator (<span id="coeNextTitle">Next Round</span>)</div>
           <div class="card-sub">Blends 6-round PQP mean reversion, bid-to-quota pressure, and Singapore market catalysts</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -334,9 +334,9 @@
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;padding:8px 10px;background:#0d1118;border:1px solid var(--bds);border-radius:8px">
-        <label class="check-label"><input type="checkbox" id="catMotorshow" checked onchange="renderCoeView()" /> SG Motorshow 2027 Demand (+S$8k Cat B / +S$5k Cat A)</label>
-        <label class="check-label"><input type="checkbox" id="catVesHangover" checked onchange="renderCoeView()" /> 1 Jan 2027 VES/EEAI Pull-Forward Hangover (-S$4k)</label>
-        <label class="check-label"><input type="checkbox" id="catQuotaUp" onchange="renderCoeView()" /> Feb–Apr 2027 LTA Quota Expansion (-S$5k)</label>
+        <label class="check-label"><input type="checkbox" id="catMotorshow" checked onchange="renderCoeView()" /> Major Motorshow / Promo Push (+S$8k Cat B / +S$5k Cat A)</label>
+        <label class="check-label"><input type="checkbox" id="catVesHangover" checked onchange="renderCoeView()" /> Post-Tax / Holiday Demand Lull (-S$4k)</label>
+        <label class="check-label"><input type="checkbox" id="catQuotaUp" onchange="renderCoeView()" /> Next-Quarter LTA Quota Expansion (-S$5k)</label>
       </div>
       <div class="kpi-grid" id="coeForecastCards" style="margin-bottom:0"></div>
     </div>
@@ -812,6 +812,13 @@ function parseCoeRecords(recs){
   return Object.values(g).filter(x=>x.catB>0).sort((a,b)=>a.k.localeCompare(b.k));
 }
 
+function nextRoundLabel(last){
+  if(!last||!last.month)return "Next Round";
+  const [y,m]=last.month.split("-").map(Number);
+  if(Number(last.bid)===1)return `${y}-${String(m).padStart(2,"0")} B2`;
+  const nm=m===12?1:m+1, ny=m===12?y+1:y;
+  return `${ny}-${String(nm).padStart(2,"0")} B1`;
+}
 function computeCoeForecast(){
   const arr=coeHistory; if(!arr.length)return null;
   const last=arr[arr.length-1], prev=arr[arr.length-2]||last;
@@ -843,7 +850,7 @@ function computeCoeForecast(){
 function applyForecastToPricing(){
   if(!liveCoeBackup)liveCoeBackup={...state.coe};
   const f=computeCoeForecast(); if(!f)return;
-  state.coe={...state.coe,label:"FORECAST (6 Jan 2027)",catA:f.catA,deltaA:f.catA-f.last.catA,catB:f.catB,deltaB:f.catB-f.last.catB,catE:f.catE,deltaE:f.catE-f.last.catE};
+  state.coe={...state.coe,label:`FORECAST (${nextRoundLabel(f.last)})`,catA:f.catA,deltaA:f.catA-f.last.catA,catB:f.catB,deltaB:f.catB-f.last.catB,catE:f.catE,deltaE:f.catE-f.last.catE};
   renderCoeBar();renderPricingView();switchTab("pricing");
 }
 function restoreLiveCoeToPricing(){
@@ -853,6 +860,9 @@ function restoreLiveCoeToPricing(){
 function renderCoeView(){
   const f=computeCoeForecast(); if(!f)return;
   const {last,pqpA,pqpB,ratioB}=f;
+  const nxt=nextRoundLabel(last);
+  const elN1=document.getElementById("coeNextLabel"), elN2=document.getElementById("coeNextTitle"), elQ=document.getElementById("coeQuotaNote");
+  if(elN1)elN1.textContent=nxt; if(elN2)elN2.textContent=nxt; if(elQ)elQ.textContent=last.qB?`${fmtInt(last.qB)} / round`:"—";
   const spreadBA=last.catB-last.catA;
   const bidVsPqp=last.catB-pqpB;
 
